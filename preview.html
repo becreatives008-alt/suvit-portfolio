@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Draft preview</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#000;color:#f5f5f7;font:500 16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+form{width:min(420px,88vw);display:grid;gap:12px}h1{margin:0;font-size:24px;letter-spacing:-.02em}p{margin:0;color:#a1a1a6;font-size:14px}
+input{padding:12px 14px;border-radius:12px;border:1px solid #3a3a3c;background:#1d1d1f;color:#f5f5f7;font:inherit}button{padding:12px;border:0;border-radius:12px;background:#f5f5f7;color:#000;font:700 15px inherit;cursor:pointer}
+.err{color:#ff6b6b}</style><style id="sd-noscrollbar">html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}</style></head>
+<body><form id="f" hidden><h1>Draft preview</h1><p>Paste your preview key (a "Viewer" token from Sanity). It is saved only in this browser.</p>
+<input id="k" type="password" placeholder="Preview key" autocomplete="off" required><button>Show draft</button><p class="err" id="e"></p></form>
+<p id="w">Loading the draft…</p>
+<script type="module">
+// Shows the real page with your unpublished (draft) content. Nothing here changes the live site.
+import {renderHome, renderProject, PROJECT_ID, DATASET} from '/cms/render.mjs';
+const q = new URLSearchParams(location.search);
+let type = q.get('type'), id = q.get('id');
+// keep the address clean (no ?type=…): remember what is being previewed for this tab, so a reload still works
+if (type) { try { sessionStorage.setItem('sd:pvType', type); sessionStorage.setItem('sd:pvId', id || ''); } catch(e){} try { history.replaceState(null, '', location.pathname); } catch(e){} }
+else { try { type = sessionStorage.getItem('sd:pvType') || 'home'; id = sessionStorage.getItem('sd:pvId') || null; } catch(e){ type = 'home'; } }
+const KEY = 'sd:previewKey', f = document.getElementById('f'), w = document.getElementById('w');
+async function load(key){
+  const query = `{"home": *[_id == "homePage"][0], "settings": *[_id == "siteSettings"][0], "projects": *[_type == "project"]{..., "palette": showcaseImage.asset->metadata.palette}}`;
+  const r = await fetch(`https://${PROJECT_ID}.api.sanity.io/v2024-01-01/data/query/${DATASET}?query=${encodeURIComponent(query)}&perspective=previewDrafts`, {headers: {Authorization: 'Bearer ' + key}});
+  if (r.status === 401 || r.status === 403) throw new Error('That key did not work. Make a "Viewer" token in Sanity and paste it again.');
+  if (!r.ok) throw new Error('Sanity answered ' + r.status);
+  const data = (await r.json()).result;
+  data.projects = (data.projects || []).map((p) => ({...p, _id: p._id.replace(/^drafts\./, '')}));
+  const tpl = await (await fetch(type === 'project' ? '/_tpl/project.html' : '/_tpl/index.html')).text();
+  const doc = new DOMParser().parseFromString(tpl, 'text/html');
+  const ctx = {...data, site: location.origin};
+  if (type === 'project'){ const p = data.projects.find((x) => x._id === id); if (!p) throw new Error('Project not found.'); renderProject(doc, {...ctx, project: p}); }
+  else renderHome(doc, ctx);
+  const bar = doc.createElement('div');
+  bar.setAttribute('style', 'position:fixed;right:14px;bottom:14px;z-index:2147483647;padding:8px 14px;border-radius:999px;background:#c02324;color:#fff;font:700 13px/1 system-ui,sans-serif;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.35)');
+  bar.textContent = 'Draft preview · not live';
+  doc.body.appendChild(bar);
+  document.open(); document.write('<!DOCTYPE html>' + doc.documentElement.outerHTML); document.close();
+}
+function ask(msg){ w.hidden = true; f.hidden = false; document.getElementById('e').textContent = msg || ''; }
+f.addEventListener('submit', (e) => { e.preventDefault(); const k = document.getElementById('k').value.trim(); try { localStorage.setItem(KEY, k); } catch(err){} f.hidden = true; w.hidden = false; load(k).catch((er) => { try { localStorage.removeItem(KEY); } catch(x){} ask(er.message); }); });
+let key = null; try { key = localStorage.getItem(KEY); } catch(e){}
+if (key) load(key).catch((er) => { try { localStorage.removeItem(KEY); } catch(x){} ask(er.message); }); else ask();
+</script></body></html>

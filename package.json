@@ -1,0 +1,7 @@
+{
+  "name": "suvit-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {"build": "node cms/build.mjs"},
+  "dependencies": {"linkedom": "^0.18.5"}
+}

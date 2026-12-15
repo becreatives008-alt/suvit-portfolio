@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var n=sessionStorage.getItem('sd:return');var P=(window.SD||{}).paths||{},pa=location.pathname.replace(/^\/+|\/+$/g,''),hit=false;for(var k in P)if(P[k]===pa)hit=true;if(n||hit||/^#(about|showcase|connect)$/.test(location.hash))document.documentElement.classList.add('sd-return');if(n&&JSON.parse(n).zoom!=null)document.documentElement.classList.add('sd-black')}catch(e){}</script>
+<style>html::after{content:'';position:fixed;inset:0;z-index:2147483647;background:#000;opacity:0;pointer-events:none;transition:opacity .22s ease}html.sd-black::after{opacity:1}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suvit Dashora — Packaging Design</title>
+<meta name="description" content="Suvit Dashora — graphic and packaging designer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero/character.webp">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:#fff;color:#17131c;font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #c02324;outline-offset:3px;border-radius:4px}
+h1,h2,h3,p{margin:0}
+/* ================= PRESS ENTER HERO ================= */
+.ph{--red:#c02324;--ink2:#17131c;position:relative;height:max(100svh,600px);overflow:hidden;background:#fdf9fb;color:var(--ink2);font-family:"Plus Jakarta Sans",Inter,sans-serif}
+.ph-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:clamp(14px,2.4vw,30px) clamp(16px,3vw,44px);z-index:5}
+.ph-logo{font-weight:800;font-size:clamp(22px,2vw,30px);letter-spacing:-.04em;line-height:1;display:inline-flex;align-items:center;gap:.08em}
+.ph-logo i{width:.24em;height:.24em;border-radius:50%;background:var(--red);display:inline-block;align-self:flex-end;margin-bottom:.1em}
+.ph-copy{position:absolute;left:0;right:0;top:0;text-align:center;padding:0 20px;z-index:4}
+.ph-h{margin:0 auto;font-weight:800;font-size:clamp(38px,min(5.6vw,9.2vh),92px);line-height:1.02;letter-spacing:-.045em}
+.ph-h .ln{display:block}
+.ph-h .w{display:inline-block;white-space:nowrap}
+.ph-h .c{display:inline-block;transform-origin:50% 100%;will-change:transform}
+.ph-h .hl{position:relative;color:var(--red)}
+.ph-sub{margin:clamp(12px,1.4vw,20px) auto 0;font-weight:500;font-size:clamp(15px,min(1.25vw,2.3vh),20px);line-height:1.5;color:#5d5766;max-width:46ch}
+.ph-sub .sw{display:inline-block}
+.ph-stage{position:absolute;bottom:0;left:0;width:1000px;aspect-ratio:2880/1320;z-index:2}
+.ph-stage > *, .ph-body > *{position:absolute;display:block;max-width:none}
+.ph-stage img{height:auto}
+.ph-body{inset:0;transform-origin:50% 80%}
+.ph-char{left:22.049%;top:4.015%;width:54.097%}
+.ph-arm{pointer-events:none;left:46.944%;top:29.773%;width:29.271%;height:auto;aspect-ratio:843/740}
+.ph-kb{left:-52.083%;top:10.606%;width:204.167%}
+.ph-enter .kg{position:absolute;inset:0;width:100%;filter:drop-shadow(0 0 6px #ff2d2d) drop-shadow(0 0 18px #ff2d2d) drop-shadow(0 0 40px #ff3b3b);opacity:.35;animation:kglow 2.2s ease-in-out infinite;pointer-events:none}
+.ph-enter .kt{position:relative}
+.ph-enter:hover .kg,.ph-enter:focus-visible .kg{animation-duration:1s}
+@keyframes kglow{50%{opacity:1}}
+.ph-enter{left:31.319%;top:80.227%;width:36.667%;padding:0;margin:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ph-enter img{width:100%;height:auto;display:block;pointer-events:none}
+.ph-enter:focus-visible{outline:3px solid var(--red);outline-offset:4px;border-radius:24px}
+.ph-ring{left:50%;top:88%;width:20%;aspect-ratio:1;margin:-10% 0 0 -10%;border-radius:50%;border:3px solid var(--red);opacity:0;pointer-events:none}
+.ph-wipe{position:fixed;inset:0;z-index:100;background:var(--red,#c02324);pointer-events:none;clip-path:circle(0 at 50% 50%);display:grid;place-items:center}
+.ph-wipe span{font:800 clamp(28px,4vw,56px)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;color:#fff;opacity:0}
+.ph.ready .ph-stage,.ph.ready .ph-copy{visibility:visible}
+.ph:not(.ready) .ph-stage,.ph:not(.ready) .ph-copy{visibility:hidden}
+html.ph-locked,html.ph-locked body{overflow:hidden;height:100%;overscroll-behavior:none}
+.ph.entered{display:none}
+@media (max-width:600px){.ph-h{font-size:clamp(40px,12.4vw,60px)}.ph-sub{font-size:16px}}
+@media (min-aspect-ratio:8/5) and (min-width:900px){
+  .ph-h{font-size:clamp(38px,min(4.6vw,9vh),96px)}
+  .ph-h .ln{display:inline}.ph-h .ln + .ln{margin-left:.28em}
+  .ph-sub{max-width:72ch}
+}
+.ph.side{height:100svh;min-height:320px}
+.ph.side .ph-copy{right:auto;width:48%;text-align:left;padding-left:clamp(16px,4vw,48px)}
+.ph.side .ph-sub{margin-left:0}
+.ph.side .ph-h{font-size:clamp(30px,min(5.4vw,11.5vh),108px)}
+.ph.side .ph-sub{font-size:clamp(14px,min(1.25vw,2.6vh),21px)}
+.ph.side .ph-copy{max-width:50%}
+.ph.side .ph-kb{-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 45%);mask-image:linear-gradient(90deg,transparent 30%,#000 45%)}
+html.sd-return .ph,html.sd-return .ph-wipe{display:none}
+/* ================= NAV (shown after ENTER) ================= */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:clamp(12px,1.8vw,22px) clamp(16px,3vw,44px);transform:translateY(-110%);font-family:"Plus Jakarta Sans",sans-serif}
+.nav.on{transform:none;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+/* the frosted background sits on its own layer, so it never changes how the full-screen menu is placed */
+.nav::before{content:"";position:absolute;inset:0 0 -14px;z-index:-1;background:linear-gradient(#fff 0,#fff calc(100% - 22px),rgba(255,255,255,.85) calc(100% - 11px),rgba(255,255,255,0));pointer-events:none}
+.nav-logo{font-weight:800;font-size:clamp(22px,2vw,28px);letter-spacing:-.04em;line-height:1;display:inline-flex;align-items:center;gap:.08em;color:#17131c}
+.nav-logo i{width:.24em;height:.24em;border-radius:50%;background:#c02324;display:inline-block;align-self:flex-end;margin-bottom:.1em}
+.nav-links{position:relative;display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.nav-links a{position:relative;z-index:1;display:block;padding:9px 18px;border-radius:999px;font-weight:600;font-size:15px;color:#3b3644;transition:color .3s}
+.nav-links a:hover,.nav-links a.active{color:#17131c}
+.nav-pill{position:absolute;top:0;left:0;height:100%;border:1.5px solid #17131c;border-radius:999px;pointer-events:none;transition:transform .5s cubic-bezier(.3,1.4,.4,1),width .5s cubic-bezier(.3,1.4,.4,1)}
+.nav-burger{display:none;width:44px;height:44px;border:1.5px solid #17131c;border-radius:999px;background:#fff;align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer}
+.nav-burger span{display:block;width:16px;height:2px;border-radius:2px;background:#17131c;transition:transform .3s,opacity .3s}
+.nav.open .nav-burger span:first-child{transform:translateY(3.5px) rotate(45deg)}
+.nav.open .nav-burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.nav-foot{display:none}
+@media (max-width:760px){
+  .nav-burger{display:flex;position:relative;z-index:2}
+  .nav-logo{position:relative;z-index:2}
+  /* full-screen menu */
+  .nav-links{position:fixed;inset:0;z-index:1;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(4px,1.6vh,14px);padding:90px 22px 60px;background:#fff;
+    clip-path:circle(0 at calc(100% - 38px) 38px);visibility:hidden;transition:clip-path .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s}
+  .nav.open .nav-links{clip-path:circle(150vmax at calc(100% - 38px) 38px);visibility:visible;transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+  .nav-links li{overflow:hidden;padding:4px}
+  .nav-links a{padding:.08em .42em .12em;font-weight:800;font-size:clamp(38px,11.5vw,58px);line-height:1.1;letter-spacing:-.045em;color:#17131c;
+    transform:translateY(110%);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+  .nav-links a.active{color:#c02324}
+  .nav.open .nav-links a{transform:none;transition:transform .7s cubic-bezier(.2,.8,.2,1) calc(.22s + var(--i) * .07s)}
+  .nav-pill{border-width:2px;transition:opacity .15s;opacity:0}
+  .nav.open .nav-pill{opacity:1;transition:opacity .4s .65s}
+  .nav-foot{display:block;position:absolute;left:30px;right:30px;bottom:34px;font-weight:500;font-size:14px;color:#625d6b;opacity:0;transition:opacity .15s}
+  .nav.open .nav-foot{opacity:1;transition:opacity .5s .6s}
+  html.menu-open,html.menu-open body{overflow:hidden}
+}
+
+/* ================= ABOUT ================= */
+.ab{--red:#c02324;--ink:#17131c;--mute:#625d6b;position:relative;background:#fff;color:var(--ink);font-family:"Plus Jakarta Sans",sans-serif;min-height:max(100svh,720px);display:flex;flex-direction:column;justify-content:center;padding-top:clamp(96px,12vh,128px);overflow:hidden}
+.ab-head{position:relative;z-index:6;flex:none;display:flex;justify-content:flex-start;flex-direction:column;align-items:center;text-align:center;padding:0 20px}
+/* selection box, like an object selected in Illustrator */
+.ab-box{position:relative;margin-bottom:clamp(26px,4vh,44px)}
+.ab-box.is-name{padding:.22em .42em .26em;font-size:var(--fs,clamp(32px,4.4vw,68px))}
+.ab-box.is-desc{padding:clamp(16px,2vw,26px) clamp(18px,2.4vw,34px)}
+.ab-box.is-name .ab-desc,.ab-box.is-desc .nm{display:none}
+.ab-clip{display:flex;justify-content:center;align-items:flex-start}
+.ab-box.sizing{padding:0!important}
+.ab-box.sizing .ab-clip{position:absolute;inset:0;overflow:hidden}
+.ab-box.sizing.is-name .ab-clip{align-items:center;font-size:var(--fs)}
+.ab-box.sizing.is-desc .ab-clip{padding:clamp(16px,2vw,26px) clamp(18px,2.4vw,34px)}
+.nm{transform-origin:50% 50%;will-change:transform}
+.ab-box.sizing .ab-clip>*{flex:none}
+.nm{font-weight:800;line-height:1.04;letter-spacing:-.045em;white-space:nowrap}
+.ab-box .frame{position:absolute;inset:0;border:1.5px solid var(--red);pointer-events:none}
+.ab-box .hd{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;background:#fff;border:1.5px solid var(--red);pointer-events:none}
+.ab-box .hd.tl{left:0;top:0}.ab-box .hd.tr{left:100%;top:0}.ab-box .hd.bl{left:0;top:100%}.ab-box .hd.br{left:100%;top:100%}
+.ab-box .nm{display:inline-block}
+.ab-box .nm .w{display:inline-block}
+.ab-box .nm .c{display:inline-block}
+.ab-box .nm .hl{color:var(--red)}
+.ab-cursor{position:absolute;left:0;top:0;width:34px;height:34px;z-index:7;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(192,35,36,.35))}
+.ab-desc{width:min(62ch,calc(100vw - 110px));margin:0;font-weight:400;font-size:clamp(15px,min(1.15vw,2vh),18px);line-height:1.65;color:var(--mute)}
+.ab-desc .dw{display:inline-block}
+
+/* stage: character, icon cards, dashed pockets (sizes follow the stage height) */
+.ab-stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;z-index:5;pointer-events:none;background:linear-gradient(rgba(255,255,255,0),#fff 80%)}
+.ab-scene{position:absolute;left:0;right:0;bottom:0;height:calc(var(--u) * 100)}
+.ab-stage{position:relative;overflow:hidden;flex:none;--u:5px;margin-top:clamp(10px,2vh,24px)}
+.ab-char{position:absolute;left:50%;top:calc(var(--u) * 2);width:calc(calc(var(--u) * 165) * 535 / 1644);height:calc(var(--u) * 98);margin-left:calc(calc(var(--u) * 165) * -535 / 1644 / 2);overflow:hidden;z-index:4}
+.ab-char img{width:100%;height:auto;max-width:none}
+.ab-pocket{position:absolute;top:calc(var(--u) * 50);width:calc(var(--u) * 36);height:calc(var(--u) * 56);z-index:3;border-radius:calc(var(--u) * 5);background:linear-gradient(#f6f6f8,#ececf0);box-shadow:0 calc(var(--u) * 2) calc(var(--u) * 5) calc(var(--u) * -2) rgba(23,19,28,.18),inset 0 1px 0 #fff}
+.ab-pocket::before{content:"";position:absolute;inset:calc(var(--u) * 2.4);border:2px dashed #cdccd4;border-radius:calc(var(--u) * 3.4)}
+.ab-pocket.l{left:calc(50% - calc(var(--u) * 47));rotate:-5deg}
+.ab-pocket.r{left:calc(50% + calc(var(--u) * 11));rotate:5deg}
+.ab-slot{position:absolute;left:calc(50% + var(--x) * var(--k,1) - calc(var(--u) * 12.5));top:var(--y);width:calc(var(--u) * 25);aspect-ratio:1;z-index:2;rotate:var(--r)}
+.ab-card{width:100%;height:100%;border-radius:calc(var(--u) * 4.6);background:#fff;display:grid;place-items:center;box-shadow:0 calc(var(--u) * 2.4) calc(var(--u) * 5) calc(var(--u) * -2) rgba(23,19,28,.28),0 0 0 1px rgba(23,19,28,.04);transition:transform .45s cubic-bezier(.3,1.6,.5,1),box-shadow .45s;cursor:default}
+.ab-card img{width:60%;height:auto;border-radius:22%}
+.ab-slot:hover .ab-card{transform:translateY(calc(var(--u) * -2.5)) scale(1.04);box-shadow:0 calc(var(--u) * 4) calc(var(--u) * 7) calc(var(--u) * -2) rgba(23,19,28,.32),0 0 0 1px rgba(23,19,28,.04)}
+.ab-skills{position:absolute;left:calc(50% - calc(var(--u) * 74));top:calc(var(--u) * 8);z-index:5;display:flex;align-items:flex-start;gap:6px;font-weight:500;font-size:clamp(18px,calc(var(--u) * 4.2),26px);line-height:1.15;color:var(--ink)}
+.ab-skills svg{width:clamp(54px,calc(var(--u) * 13),86px);height:auto;margin-top:.9em;overflow:visible}
+.ab-skills path{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* experience (left) and education (right) */
+.ab-bgs{display:contents}
+.ab-col{position:absolute;bottom:calc(var(--bgap,0px) + clamp(20px,5vh,56px));z-index:6;width:min(29vw,400px)}
+.ab-col.l{left:clamp(16px,3.2vw,56px)}
+.ab-col.r{right:clamp(16px,3.2vw,56px)}
+.ab-col h3{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-weight:800;font-size:clamp(18px,1.5vw,22px);letter-spacing:-.02em}
+.ab-col h3 svg{width:22px;height:22px;flex:none}
+.ab-col ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.ab-col li{position:relative;padding-left:16px}
+.ab-col li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.ab-col .t{display:block;font-weight:500;font-size:clamp(15px,1.1vw,17px);color:var(--ink);line-height:1.35}
+.ab-col .m{display:block;font-weight:400;font-size:14px;color:var(--mute);line-height:1.5}
+
+/* hidden until the intro runs (so nothing flashes) */
+.ab:not(.played) .ab-box,.ab:not(.played) .ab-desc,.ab:not(.played) .ab-scene>*,.ab:not(.played) .ab-col,.ab:not(.played) .ab-cursor{visibility:hidden}
+
+/* tablets and phones: stack everything */
+@media (max-width:1100px){
+  .ab{min-height:0;padding-bottom:24px}
+  .ab-stage{flex:none;height:calc(var(--u) * 100);min-height:0}
+  .ab-skills{left:max(16px,calc(50% - var(--u) * 62));right:auto;top:calc(var(--u) * 1);font-size:clamp(15px,calc(var(--u) * 4.4),22px)}
+  .ab-bgs{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;width:100%;max-width:860px;margin:32px auto 0;padding:0 32px}
+  .ab-col{position:relative;left:auto!important;right:auto!important;bottom:auto;width:auto;margin:0;padding:0;text-align:center}
+  .ab-col h3{justify-content:center}
+  .ab-col li{padding-left:0}
+  .ab-col li::before{display:none}
+}
+@media (max-width:560px){
+  .ab-stage{--k:.8}
+  .ab-box{max-width:calc(100vw - 32px)}
+  .nm{white-space:normal}
+  .ab-desc{width:calc(100vw - 72px)}
+  .ab-bgs{grid-template-columns:1fr;padding:0 24px;gap:36px;margin-top:8px}
+  .ab-skills{right:auto;left:16px;top:0;flex-direction:column;gap:0}
+  .ab-skills svg{margin:2px 0 0 30px;width:50px}
+  .ab-desc{font-size:15px}
+}
+/* ================= SHOWCASE (iPad held in his hands) ================= */
+.pj{position:relative;z-index:1;background:transparent;overflow:hidden;padding-top:clamp(28px,4.5vh,52px);font-family:"Plus Jakarta Sans",sans-serif;color:#17131c}
+.pj.zooming{overflow:visible;z-index:90}
+.pj.zooming .pj-device,.pj.zooming .pj-art{will-change:transform}
+html.zoom-active .nav{opacity:0;transition:opacity .2s}
+html.zoom-active .nav::before{-webkit-backdrop-filter:none;backdrop-filter:none}
+.pj.zooming .pj-art{z-index:5}
+/* soft shadow at the bottom so the device feels held above a surface */
+.pj::after{content:"";position:absolute;left:50%;bottom:-8%;width:min(1100px,90vw);height:34%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(23,19,28,.16),rgba(23,19,28,0));pointer-events:none;z-index:0}
+.pj-art{--W:calc(var(--lcaw,60vw) * 1.59);position:relative;z-index:1;width:var(--W);aspect-ratio:3086/1400;margin:0 0 0 calc(50% - var(--W) / 2);container-type:inline-size}
+.pj-device{position:absolute;inset:0;transform-origin:50% 100%;will-change:transform}
+.pj-device>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.pj-shadow{z-index:3}
+.pj-hands{z-index:4}
+/* the screen sits exactly on the grey area of the iPad, under the thumbs */
+.pj-screen{position:absolute;z-index:2;left:calc(24.466% - 1px);top:calc(10.857% - 1px);width:calc(51.134% + 2px);height:calc(71.286% + 2px);border-radius:1.4cqw;overflow:hidden;background:#fff;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.pj-screen.drag{cursor:grabbing}
+.pj-track{display:flex;height:100%;will-change:transform}
+.pj-slide{position:relative;flex:0 0 100%;height:100%}
+.pj-thumb{position:absolute;left:7cqw;top:4cqw;width:18cqw;height:25cqw;border-radius:1.3cqw;overflow:hidden;background:#f1eff3;box-shadow:0 .6cqw 1.6cqw -.6cqw rgba(23,19,28,.35)}
+.pj-thumb,.pj-text{will-change:transform}
+/* iPad details: status bar, home bar, glass, wake-up */
+.pj-status{position:absolute;left:0;top:0;z-index:5;width:640px;height:24px;transform-origin:0 0;transform:scale(var(--ss,1));display:flex;align-items:center;justify-content:space-between;padding:0 20px;font:600 12px/1 "Plus Jakarta Sans",sans-serif;color:#17131c;pointer-events:none;font-variant-numeric:tabular-nums;box-sizing:border-box}
+/* (drawn at a fixed design size and scaled as a whole, exactly like the mail's status bar, so phones can't enlarge the tiny text and break the battery) */
+.pj-status .l{display:flex;gap:.55em}.pj-status .l span+span{font-weight:500;color:#4a4552}
+.pj-status .r{display:flex;align-items:center;gap:5px}
+.pj-status svg{height:10px;width:auto}
+/* battery with the percentage inside, rounded like iPadOS */
+.pj-batt{display:inline-flex;align-items:center;gap:1px}
+.pj-batt b{display:grid;place-items:center;min-width:23px;height:11px;padding:0 1px;border-radius:3.5px;background:linear-gradient(90deg,var(--bc,#17131c) var(--lvl,100%),rgba(23,19,28,.38) var(--lvl,100%));color:#fff;font:700 8px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em}
+.pj-batt b span{display:block;line-height:1;transform:translateY(var(--dy,0))}
+.pj-batt.low{--bc:#e5352b}
+.pj-batt i{width:1.5px;height:4px;border-radius:0 9px 9px 0;background:#17131c;opacity:.45}
+.pj-homebar{position:absolute;left:50%;bottom:.65cqw;z-index:5;width:7.4cqw;height:max(3px,.38cqw);margin-left:-3.7cqw;border-radius:9px;background:#17131c;opacity:.85;pointer-events:none}
+.pj-glass{position:absolute;inset:0;z-index:6;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.22) 42%,rgba(255,255,255,0) 52%,rgba(255,255,255,0) 64%,rgba(255,255,255,.1) 70%,rgba(255,255,255,0) 76%);opacity:.8}
+.pj-screen::before{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;box-shadow:inset 0 0 1.2cqw rgba(0,0,0,.08)}
+.pj-app{position:absolute;left:0;top:0;width:100%;height:100%;z-index:4;background:#fff;display:none;transform-origin:0 0;will-change:transform;border-radius:1.3cqw}
+.pj-app-in{position:absolute;transform-origin:0 0;pointer-events:none}
+.pj-app-in .pj-page{opacity:1}
+.pj-wake{position:absolute;inset:0;z-index:7;background:#0c0b0f;pointer-events:none}
+.pj-thumb img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pj-ph{width:100%;height:100%;display:grid;place-items:center;font-weight:800;font-size:5.2cqw;letter-spacing:-.05em;color:#fff}
+.pj-ph.c0{background:linear-gradient(150deg,#c02324,#7a0f12)}
+.pj-ph.c1{background:linear-gradient(150deg,#2b2635,#0f0c14)}
+.pj-ph.c2{background:linear-gradient(150deg,#e9a23b,#c4581b)}
+.pj-text{position:absolute;left:28cqw;right:4.4cqw;top:5.4cqw}
+/* invisible shape on the right: text above the thumb uses the full width, text lower down wraps clear of the right thumb */
+.pj-text::before{content:"";float:right;width:0;height:11.4cqw}
+.pj-text .tz{float:right;clear:right;width:1.9cqw;height:8.2cqw}
+.pj-text h3{margin:0;font-weight:800;font-size:calc(max(15px,2.05cqw) * var(--k,1));line-height:1.08;letter-spacing:-.04em}
+.pj-text h3 .t1{white-space:nowrap}
+.pj-text h3 .t2{display:block}
+.pj-text p{margin:.9cqw 0 0;font-weight:400;font-size:calc(max(11px,1.08cqw) * var(--k,1));line-height:1.5;color:#625d6b}
+.pj-go{margin-top:1.5cqw;display:inline-flex;align-items:center;gap:.6em;padding:.62cqw 1.5cqw;min-height:calc(24px * var(--k,1));border:1.5px solid #17131c;border-radius:999px;background:#fff;color:#17131c;font:600 calc(max(11px,1.02cqw) * var(--k,1))/1 "Plus Jakarta Sans",sans-serif;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.pj-go:hover,.pj-go:focus-visible{background:#c02324;border-color:#c02324;color:#fff}
+.pj-go svg{width:1em;height:1em}
+.pj-arrow{position:absolute;top:42%;z-index:4;width:max(28px,2.7cqw);height:max(28px,2.7cqw);margin-top:calc(max(28px,2.7cqw) / -2);display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 .3cqw 1cqw -.3cqw rgba(23,19,28,.4);color:#17131c;cursor:pointer;transition:opacity .25s,transform .25s}
+.pj-arrow:hover{transform:scale(1.08)}
+.pj-arrow svg{width:46%;height:46%}
+.pj-arrow.prev{left:1cqw}.pj-arrow.next{right:1cqw}
+.pj-arrow[disabled]{opacity:0;pointer-events:none}
+/* touch tablets swipe, like phones: no arrows */
+@media (hover:none) and (pointer:coarse){.pj-arrow{display:none}}
+.pj-dots{position:absolute;left:50%;bottom:2.2cqw;z-index:4;display:flex;gap:.6cqw;transform:translateX(-50%)}
+.pj-dots i{width:.55cqw;height:.55cqw;min-width:5px;min-height:5px;border-radius:9px;background:#d6d3db;transition:width .35s,background .35s}
+.pj-dots i.on{width:1.7cqw;min-width:14px;background:#c02324}
+/* zoom into a project ("coming soon" until the project pages are built) */
+.pj-zoom{position:fixed;inset:0;z-index:95;background:#fff;overflow:hidden;display:none}
+.pj-zoom.on{display:block}
+.pj-page{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;opacity:0}
+.pj-back{position:absolute;top:clamp(16px,3vw,32px);left:clamp(16px,3vw,44px);display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:1.5px solid #17131c;border-radius:999px;background:#fff;font:600 15px/1 "Plus Jakarta Sans",sans-serif;color:#17131c;cursor:pointer}
+.pj-back:hover{background:#17131c;color:#fff}
+.pj-page .k{font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#c02324}
+.pj-page h2{font-weight:800;font-size:clamp(36px,7vw,96px);line-height:1;letter-spacing:-.05em}
+.pj-page p{max-width:40ch;color:#625d6b;font-size:clamp(15px,1.3vw,18px)}
+/* phones: the screen fills the width, the arms run off both sides */
+@media (max-width:1100px) and (orientation:portrait){
+}
+@media (max-width:760px){
+  .pj{padding-top:24px}
+  .pj-thumb{left:5.4cqw;top:4.6cqw;width:16.4cqw;height:22.8cqw}
+  .pj-text{left:24.6cqw;right:3.6cqw}
+  .pj-dots{left:13.6cqw;bottom:2cqw}
+  .pj-go{margin-top:1.1cqw}
+  .pj-arrow{display:none}
+  .pj-text{top:4.6cqw}
+  .pj-text h3 .t1{white-space:normal}
+  .pj-text h3 .t2{display:inline}
+  .pj-text h3{font-size:calc(max(12px,2.05cqw) * var(--k,1))}
+  .pj-text p{font-size:calc(max(9px,1.08cqw) * var(--k,1));margin-top:.7cqw}
+  .pj-go{font-size:calc(max(9px,1.02cqw) * var(--k,1));min-height:calc(19px * var(--k,1));padding:.45cqw 1.3cqw}
+}
+
+/* ===== LET'S CONNECT ===== */
+html.locked,html.locked body{overflow:hidden}
+.lc{position:relative;z-index:2;margin-top:0;background:#fff;padding:clamp(28px,5vh,70px) 20px clamp(70px,12vh,140px);overflow:hidden}
+.lc-stage{position:relative;z-index:1;width:min(1080px,100%);margin:0 auto;perspective:1600px}
+.lc-stage::before{content:"";position:absolute;left:50%;bottom:-8%;width:84%;height:30%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(23,19,28,.07),rgba(23,19,28,0));pointer-events:none}
+.lc-hint{display:flex;align-items:flex-end;gap:10px;margin:0 auto 4px;width:min(1000px,96%,calc((100svh - 150px) * 997 / 938));font-weight:500;font-size:clamp(17px,1.7vw,24px);line-height:1.2}
+.lc-hint svg{width:clamp(70px,9vw,120px);height:auto;overflow:visible;transform:translateY(18px)}
+.lc-hint path{fill:none;stroke:#17131c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lc-art{position:relative;width:min(1000px,96%,calc((100svh - 150px) * 997 / 938));margin:0 auto;aspect-ratio:1941/1829}
+.lc-tilt{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 90%;will-change:transform}
+.lc-kbL,.lc-padL{position:absolute;inset:0;pointer-events:none;transform-origin:0 0}
+.lc-kbL{z-index:2}
+.lc-padL{z-index:3}
+.lc-padL>*,.lc-kbL>*{pointer-events:auto}
+.lc-tilt .ly{position:absolute;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.lc-shadow{position:absolute;z-index:1;pointer-events:none;border-radius:50%}
+.lc-floor{position:absolute;z-index:0;left:6%;right:6%;bottom:-9%;height:9%;pointer-events:none;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(52,60,86,.34),rgba(52,60,86,.12) 55%,rgba(52,60,86,0));filter:blur(9px);transform-origin:50% 50%;will-change:transform,opacity}
+.lc-tilt{translate:0 -2.6%}
+.lc-big{margin-top:0}
+.lc-screen{position:absolute;z-index:3;left:9.3251%;top:7.3811%;width:81.2983%;height:54.5653%;border-radius:calc(var(--k,1) * 40px);overflow:hidden;background:#fff}
+.lc-screen>.sheet,.lc-screen>.ghost{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--ps,1))}
+.lc-screen .ghost{pointer-events:none}
+.lc-glass{position:absolute;z-index:4;left:9.3251%;top:7.3811%;width:81.2983%;height:54.5653%;border-radius:calc(var(--k,1) * 40px);pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,0) calc(30% + var(--gx,0%)),rgba(255,255,255,.22) calc(41% + var(--gx,0%)),rgba(255,255,255,0) calc(52% + var(--gx,0%)))}
+.lc-keys{position:absolute;inset:0;z-index:3;pointer-events:none}
+.lc-keys i{position:absolute;border-radius:calc(var(--k,1) * 6px);opacity:0;background:rgba(10,8,12,.35);box-shadow:inset 0 0 0 1.5px rgba(255,90,90,.85),0 0 calc(var(--k,1) * 14px) rgba(255,60,60,.65);transition:opacity .35s ease-out}
+.lc-keys i.on{opacity:1;transition:none}
+.lc-env{position:absolute;z-index:5;width:120px;height:80px;left:0;top:0;pointer-events:none;opacity:0;transform-style:preserve-3d;perspective:600px;will-change:transform}
+.lc-env .bd{position:absolute;inset:0;border-radius:6px;background:#fff;box-shadow:0 18px 40px -12px rgba(23,19,28,.4),0 0 0 1px rgba(23,19,28,.08)}
+.lc-env .bd::before{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(to top right,transparent 49.4%,rgba(23,19,28,.09) 50%,transparent 50.6%),linear-gradient(to top left,transparent 49.4%,rgba(23,19,28,.09) 50%,transparent 50.6%)}
+.lc-env .fl{position:absolute;left:0;right:0;top:0;height:62%;transform-origin:50% 0;background:linear-gradient(#f5f3f6,#ebe8ee);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:6px 6px 0 0}
+.lc{background:#fff radial-gradient(circle at 50% 46%,rgba(192,35,36,.06),rgba(192,35,36,0) 42%)}
+.lc-art{position:relative;z-index:3;margin:0 auto;width:min(760px,66vw,calc((100svh - 150px) * 997 / 938))}
+.lc-hint{width:auto!important;margin:0 0 6px calc(50% - min(380px,33vw,calc((100svh - 150px) * 997 / 938 / 2)))!important}
+.lc{--aw:min(1100px,80vw,calc((100svh - 40px) / .97))}
+.lc-art{margin-top:calc(var(--aw) * .118);width:var(--aw)!important}
+.lc-tilt{z-index:1}
+.lc-depth{position:absolute;z-index:1;left:5%;right:5%;top:-4.5%;height:12%;pointer-events:none;
+  background:radial-gradient(58% 70% at 50% 72%,rgba(23,19,28,.42),rgba(23,19,28,.16) 50%,rgba(23,19,28,0) 100%);filter:blur(8px)}
+@media (max-width:760px){
+.lc-depth{filter:blur(6px)}
+}
+.lc-big{position:absolute;z-index:0;left:50%;top:0;width:calc(var(--aw) * .74);transform:translateX(-50%);pointer-events:none;will-change:translate}
+.lc-big #lcBigSvg{display:block;width:100%;height:auto;overflow:visible}
+.lc-big path{fill:#c02324;stroke:none}
+.lc-big .w0 path{fill:#17131c}
+.lc-big .sel{display:none!important;position:absolute;inset:calc(var(--aw) * -.016) calc(var(--aw) * -.028) calc(var(--aw) * -.02);pointer-events:none}
+.lc-big .sel .frame{position:absolute;inset:0;border:1.5px solid #c02324;transform-origin:50% 50%}
+.lc-big .sel .hdl{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;background:#fff;border:1.5px solid #c02324}
+.lc-big .sel .tl{left:0;top:0}
+.lc-big .sel .tr{left:100%;top:0}
+.lc-big .sel .bl{left:0;top:100%}
+.lc-big .sel .br{left:100%;top:100%}
+.lc-envs{position:absolute;inset:0;z-index:1;pointer-events:none}
+:where(.lc,.lc-bottom) .fe{position:absolute;width:var(--s);aspect-ratio:3/2;will-change:transform}
+:where(.lc,.lc-bottom) .fe svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 8px rgba(23,19,28,.09))}
+:where(.lc,.lc-bottom) .fe.near svg{filter:blur(1.5px) drop-shadow(0 5px 10px rgba(23,19,28,.06))}
+:where(.lc,.lc-bottom) .fe{opacity:1;--eb:rgba(23,19,28,.12);--el:rgba(23,19,28,.22);--el2:rgba(23,19,28,.13)}
+:where(.lc,.lc-bottom) .fe.far{opacity:.9}
+:where(.lc,.lc-bottom) .fe.red{--ef:#d4373a;--eb:transparent;--el:rgba(255,255,255,.4);--el2:rgba(255,255,255,.22);opacity:.75!important}
+:where(.lc,.lc-bottom) .fe.red svg{filter:blur(3.5px)}
+.lc{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:clamp(34px,5vh,60px)!important;padding-bottom:calc(6px + var(--aw) * .085)!important}
+.lc-cap{display:none}
+@media (max-width:759px){
+.lc-cap{display:flex;align-items:center;justify-content:center;gap:8px;margin:calc(var(--aw) * .1) 0 0;font:600 15px/1.2 "Plus Jakarta Sans",sans-serif;color:#5d5764;transition:opacity .3s}
+.lc-cap svg{width:20px;height:20px;color:#c02324;animation:lcNudge 2.2s ease-in-out infinite}
+.lc-cap.off{opacity:0}
+
+}
+@keyframes lcNudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.lc-plain{position:relative;z-index:4;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin:calc(var(--aw) * .085 + 26px) auto 0;font:500 15px/1.3 "Plus Jakarta Sans",sans-serif;color:#6e6874;text-align:center}
+.lc-plain a{color:#17131c;font-weight:700;text-decoration:none;border-bottom:1.5px solid rgba(192,35,36,.35);transition:border-color .2s}
+.lc-plain a:hover{border-color:#c02324}
+.lc-plain button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid #e4e1e7;background:#fff;color:#17131c;font:600 13px/1 "Plus Jakarta Sans",sans-serif;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.lc-plain button:hover{border-color:#c9c4cd}
+.lc-plain button svg{width:15px;height:15px}
+.lc-plain button.ok{background:#17131c;border-color:#17131c;color:#fff}
+@media (max-width:760px){
+.lc-plain{margin-top:14px;font-size:14px}
+}
+:where(.lc,.lc-bottom) .tips{position:absolute;inset:0;pointer-events:none;z-index:6}
+:where(.lc,.lc-bottom) .ghost .tips{display:none}
+:where(.lc,.lc-bottom) .tip-ring{position:absolute;border-radius:50%;border:2px solid var(--acc);opacity:0;transition:opacity .3s}
+:where(.lc,.lc-bottom) .tip-ring::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid var(--acc);animation:tipPulse 1.6s ease-out infinite}
+:where(.lc,.lc-bottom) .tip{position:absolute;width:max-content;max-width:300px;padding:7px 11px;border-radius:9px;background:#1c1c1e;color:#fff;font-size:12.5px;font-weight:500;line-height:1.25;box-shadow:0 6px 18px rgba(0,0,0,.18);opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s}
+:where(.lc,.lc-bottom) .tip::before{content:"";position:absolute;width:10px;height:10px;background:#1c1c1e;border-radius:2px;transform:rotate(45deg)}
+:where(.lc,.lc-bottom) .tip.up::before{top:-4px;left:var(--ax,20px)}
+:where(.lc,.lc-bottom) .tip.down::before{bottom:-4px;left:var(--ax,20px)}
+:where(.lc,.lc-bottom) .tip.left::before{left:-4px;top:calc(50% - 5px)}
+:where(.lc,.lc-bottom) .tip kbd{display:inline-block;font:600 11px/1 inherit;font-family:inherit;padding:3px 6px 2px;margin:0 2px;border-radius:5px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);border-bottom-width:2px}
+:where(.lc,.lc-bottom) .tip small{display:block;opacity:.6;font-size:11px;margin-top:2px}
+:where(.lc,.lc-bottom) .tips.show .tip,:where(.lc,.lc-bottom) .tips.show .tip-ring{opacity:1;transform:none}
+:where(.lc,.lc-bottom) .tips.show .tip{pointer-events:auto;cursor:pointer}
+:where(.lc,.lc-bottom) .tip:active{transform:scale(.97)!important}
+:where(.lc,.lc-bottom) .sheet.sent .tips,.lc.focus .tips{display:none}
+@media (max-width:759px){
+.lc-screen .tips{display:none}
+}
+.lc.off *,.lc.off *::before,.lc.off *::after{animation-play-state:paused!important}
+@keyframes tipPulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+.lc-stage{transform-origin:0 0}
+.lc-stage.anim{transition:transform .5s cubic-bezier(.22,.8,.24,1)}
+.lc-fbg{position:fixed;inset:-50vh 0;z-index:5;background:#fff;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.lc.focus{overflow:visible;overflow-x:clip;z-index:90}
+html:has(.lc.focus),html:has(.lc.focus) body{overflow-x:hidden}
+.lc.focus .lc-fbg{opacity:1;visibility:visible;transition:opacity .4s}
+.lc.focus .lc-stage{z-index:6}
+.lc.focus .lc-envs{opacity:0;transition:opacity .3s}
+.lc.focus .lc-floor{opacity:0!important}
+@media (pointer:coarse){
+:where(.lc,.lc-bottom) .sheet .row,:where(.lc,.lc-bottom) .sheet .body textarea{font-size:16px}
+}
+:where(.lc,.lc-bottom) .sheet{--acc:#c02324;position:relative;width:640px;height:405px;background:#fff;color:#1c1c1e;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Plus Jakarta Sans",sans-serif;display:flex;flex-direction:column;overflow:hidden;text-align:left}
+:where(.lc,.lc-bottom) .sb{height:24px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-size:12px;font-weight:600;flex:none}
+:where(.lc,.lc-bottom) .sb .r{display:flex;align-items:center;gap:5px}
+:where(.lc,.lc-bottom) .sb .bt{display:inline-flex;align-items:center;gap:1px}
+:where(.lc,.lc-bottom) .sb .bt b{display:grid;place-items:center;min-width:23px;height:11px;border-radius:3.5px;background:linear-gradient(90deg,var(--bc,#1c1c1e) var(--lvl,100%),rgba(28,28,30,.38) var(--lvl,100%));color:#fff;font-size:8px;font-weight:700;line-height:1}
+:where(.lc,.lc-bottom) .sb .bt i{width:1.5px;height:4px;border-radius:0 9px 9px 0;background:#1c1c1e;opacity:.45}
+:where(.lc,.lc-bottom) .sb .bt.low{--bc:#e5352b}
+:where(.lc,.lc-bottom) .hd{position:relative;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;flex:none}
+:where(.lc,.lc-bottom) .hd .cancel{font-size:15px;color:var(--acc);background:none;border:0;padding:6px 4px;cursor:pointer;font-family:inherit}
+:where(.lc,.lc-bottom) .hd h2{position:absolute;left:50%;transform:translateX(-50%);margin:0;font-size:15px;font-weight:600}
+:where(.lc,.lc-bottom) .send{width:30px;height:30px;border-radius:50%;border:0;background:var(--acc);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .15s}
+:where(.lc,.lc-bottom) .send:active{transform:scale(.9)}
+:where(.lc,.lc-bottom) .send svg{width:14px;height:14px}
+:where(.lc,.lc-bottom) .row{display:flex;align-items:center;gap:8px;min-height:40px;margin:0 20px;border-bottom:1px solid #e5e5ea;font-size:15px;flex:none}
+:where(.lc,.lc-bottom) .row label{color:#8e8e93;flex:none}
+:where(.lc,.lc-bottom) .row input{flex:1;min-width:0;border:0;outline:0;font:inherit;color:#1c1c1e;background:none;padding:8px 0;caret-color:var(--acc)}
+:where(.lc,.lc-bottom) .row input::placeholder{color:#c7c7cc}
+:where(.lc,.lc-bottom) .chip{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;background:#fbe9e9;color:var(--acc);font-weight:500;font-size:14px}
+:where(.lc,.lc-bottom) .chip svg{width:11px;height:11px;opacity:.7}
+:where(.lc,.lc-bottom) .row .err{font-size:12px;color:var(--acc);display:none;white-space:nowrap}
+:where(.lc,.lc-bottom) .row.bad .err{display:block}
+:where(.lc,.lc-bottom) .row.bad input{color:var(--acc)}
+:where(.lc,.lc-bottom) .body{flex:1;margin:0 20px;padding:10px 0;display:flex;flex-direction:column;gap:10px;min-height:0}
+:where(.lc,.lc-bottom) .body textarea{flex:1;border:0;outline:0;resize:none;font:inherit;font-size:15px;line-height:1.5;color:#1c1c1e;background:none;padding:0;min-height:40px;caret-color:var(--acc)}
+:where(.lc,.lc-bottom) .body textarea::placeholder{color:#c7c7cc}
+:where(.lc,.lc-bottom) .body.bad textarea::placeholder{color:var(--acc)}
+:where(.lc,.lc-bottom) .att{display:none;align-self:flex-start;align-items:center;gap:10px;padding:8px 10px 8px 8px;border:1px solid #e5e5ea;border-radius:12px;max-width:100%}
+:where(.lc,.lc-bottom) .att.on{display:flex}
+:where(.lc,.lc-bottom) .att .ic{width:32px;height:38px;border-radius:5px;background:#f2f2f7;display:grid;place-items:center;color:var(--acc);font-size:9px;font-weight:700;text-transform:uppercase;flex:none}
+:where(.lc,.lc-bottom) .att .nm{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+:where(.lc,.lc-bottom) .att .sz{font-size:11px;color:#8e8e93}
+:where(.lc,.lc-bottom) .att .x{width:24px;height:24px;border-radius:50%;border:0;background:#e5e5ea;color:#3a3a3c;cursor:pointer;font-size:14px;line-height:1;flex:none}
+:where(.lc,.lc-bottom) .attErr{font-size:12px;color:var(--acc);display:none}
+:where(.lc,.lc-bottom) .attErr.on{display:block}
+:where(.lc,.lc-bottom) .tb{height:44px;display:flex;align-items:center;gap:4px;padding:0 12px;border-top:1px solid #e5e5ea;background:#f9f9fb;flex:none}
+:where(.lc,.lc-bottom) .tb button{width:34px;height:34px;border-radius:9px;border:0;background:none;color:#3a3a3c;display:grid;place-items:center;cursor:pointer}
+:where(.lc,.lc-bottom) .tb button:hover{background:#ececf1}
+:where(.lc,.lc-bottom) .tb button.real{color:var(--acc)}
+:where(.lc,.lc-bottom) .tb svg{width:19px;height:19px}
+:where(.lc,.lc-bottom) .tb .sp{flex:1}
+:where(.lc,.lc-bottom) .tb .full{margin-left:6px}
+:where(.lc,.lc-bottom) .tb .full .i-small,.lc-bottom .tb .full .i-full{display:none}
+.lc-bottom .tb .full .i-small{display:contents}
+:where(.lc,.lc-bottom) .tb .full span{display:contents}
+:where(.lc,.lc-bottom) .tb .hint{font-size:11.5px;color:#8e8e93;white-space:nowrap}
+:where(.lc,.lc-bottom) .tb .hint b{font-weight:600;color:#3a3a3c}
+:where(.lc,.lc-bottom) .done{position:absolute;inset:0;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px}
+:where(.lc,.lc-bottom) .sheet.sent .done{display:flex}
+:where(.lc,.lc-bottom) .done .ok{width:58px;height:58px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:#fff}
+:where(.lc,.lc-bottom) .done .ok svg{width:28px;height:28px}
+:where(.lc,.lc-bottom) .done h3{margin:6px 0 0;font-size:22px;font-weight:700}
+:where(.lc,.lc-bottom) .done p{margin:0;color:#6e6e73;font-size:14px;max-width:32ch}
+:where(.lc,.lc-bottom) .done button{margin-top:10px;border:1px solid #e5e5ea;background:#fff;border-radius:999px;padding:7px 16px;font:inherit;font-size:13px;font-weight:600;color:#1c1c1e;cursor:pointer}
+:where(.lc,.lc-bottom) .sheet:not(.ready) .caret{display:none}
+:where(.lc,.lc-bottom) .caret{display:inline-block;width:1.5px;height:1.05em;background:var(--acc);vertical-align:-2px;margin-left:1px;animation:blink 1.05s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lc-back{position:fixed;inset:0;z-index:85;background:rgba(23,19,28,.35);opacity:0;pointer-events:none;transition:opacity .35s}
+.lc-back.on{opacity:1;pointer-events:auto}
+.lc-bottom{position:fixed;left:0;right:0;bottom:0;z-index:86;height:calc(100% - 44px);border-radius:16px 16px 0 0;overflow:hidden;background:#fff;transform:translateY(105%);box-shadow:0 -10px 40px rgba(23,19,28,.25)}
+.lc-bottom .sheet{width:100%;height:100%;transform:none}
+@media (min-width:760px){
+.lc-bottom{left:calc(50% - min(390px,47vw));right:auto;width:min(780px,94vw);height:calc(100% - 36px)}
+}
+.lc-bottom .sb{display:none}
+.lc-bottom .hd{height:54px}
+.lc-bottom .row,.lc-bottom .body textarea{font-size:16px}
+.lc-bottom .att .nm{max-width:52vw}
+.lc-bottom::before{content:"";position:absolute;left:50%;top:6px;width:36px;height:5px;margin-left:-18px;border-radius:9px;background:#d1d1d6;z-index:2}
+.lc-bottom{touch-action:none;cursor:auto}
+.lc-bottom .sheet .body,.lc-bottom textarea{touch-action:auto}
+.lc-bottom .hd{cursor:grab}
+.lc-bottom .hd:active{cursor:grabbing}
+@media (max-width:760px){
+:where(.lc,.lc-bottom) .fe.hide-m{display:none}
+.lc{--aw:calc(100vw - 40px)}
+.lc-art{margin-top:calc(var(--aw) * .34)}
+.lc-big{width:calc(var(--aw) * .62);margin-top:calc(var(--aw) * .01)}
+.lc-big .sel{inset:-10px -14px -12px}
+.lc-art{width:100%}
+.lc-hint{margin:0 0 4px 2%!important}
+.lc{min-height:0;padding-top:40px!important;padding-bottom:calc(56px + 18vw)!important}
+.lc-hint{font-size:17px;margin-left:2%}
+.lc-art{width:100%}
+.lc-screen{cursor:pointer}
+
+}
+@media (prefers-reduced-motion:reduce){
+}
+
+
+/* main site: no sheet, no shadow — calm white space between sections instead */
+:root{--sec-gap:clamp(96px,15vh,180px)}
+/* computers: a longer scroll for the move, so 'Liked what you saw?' and 'Let's make the next one together.' each get time on screen */
+@media (min-width:761px){.lc-bridge .lc{margin-top:calc(var(--sec-gap) + 45vh)!important}}
+@media (max-width:760px){:root{--sec-gap:12px}}
+
+.lc{margin-top:var(--sec-gap)!important;border-radius:0!important;box-shadow:none!important}
+/* Showcase's hands are cut at the bottom on purpose: let them melt into white instead of ending on a hard line */
+.pj::after{content:"";position:absolute;left:0;right:0;bottom:0;width:auto;transform:none;border-radius:0;height:clamp(120px,18vh,200px);z-index:8;pointer-events:none;
+  background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.8) 55%,#fff 90%)}
+.pj.zooming::after,.pj:has(.pj-zoom.on)::after{opacity:0}
+/* one size for the iPad screen everywhere: Showcase uses the same measure, so the iPad never changes size as it travels */
+:root{--lcaw:min(1100px,80vw,calc((100svh - 76px - 56px) / 1.047))}   /* computers: heading + iPad + keyboard + email line fill exactly one screen, so the page ends where the iPad lands */
+@media (max-width:760px){:root{--lcaw:min(calc(100vw - 40px), calc((100svh - 250px) / 1.33))}}
+/* main site: leave room for the fixed nav above the heading */
+@media (max-width:760px){ .lc{padding-top:96px!important;padding-bottom:28px!important;--aw:var(--lcaw)!important} }   /* the whole section fits one phone screen, so the heading never slides under the menu */
+@media (min-width:761px){
+  /* everything — heading, iPad, keyboard and the email line — fits on one screen below the menu bar */
+  .lc{--nav:76px;padding-top:var(--nav)!important;padding-bottom:20px!important;--aw:var(--lcaw)}
+  .lc-art{margin-top:calc(var(--aw) * .105)!important}   /* the pencil sits just under the heading */
+  .lc{min-height:100svh!important;padding-bottom:14px!important}
+  .lc-plain{margin-top:6px!important}   /* the email line sits right under the keyboard, still on the same screen */
+}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== Showcase → Let's Connect: one pinned scene =====
+   Both sections live in one full-screen scene that the browser keeps still while you scroll (position:sticky).
+   Scrolling only drives what happens inside it, so nothing can lag behind the scroll. */
+.duo{position:relative;z-index:1}
+.duo-pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.duo-pin>.pj{position:absolute!important;left:0;right:0;bottom:0;margin:0!important;padding:0!important;overflow:hidden;z-index:1}
+.duo-pin>.lc{position:absolute!important;inset:0;margin:0!important;z-index:2;background:transparent!important;
+  box-sizing:border-box;min-height:0!important;height:100%;overflow:hidden;
+  padding:calc(var(--navh,76px) + 10px) 20px 12px!important;display:flex;flex-direction:column;align-items:center}
+.duo-pin>.lc>.lc-stage{width:100%}
+.duo .pj::after{display:none!important}
+
+/* the size of the iPad comes from the scene's own height, so heading + iPad + keyboard + email line always fit below the menu */
+.duo{--lcaw:min(1100px,80vw,calc((100svh - var(--navh,76px) - 128px) / 1.05))}
+.duo .lc{--aw:var(--lcaw)!important}
+.duo .lc-art{margin-top:calc(var(--aw) * .105)!important}
+.duo .lc-plain{position:static!important;margin:calc(var(--aw) * .075) 0 0!important}
+@media (max-width:760px){
+  .duo{--lcaw:min(calc(100vw - 40px), calc((100svh - var(--navh,64px) - 250px) / 1.12))}
+  .duo .lc-art{margin-top:calc(var(--aw) * .3)!important}
+  .duo .lc-plain{margin-top:10px!important}
+}
+
+/* until the iPad is in its keyboard, Let's Connect shows only what the move itself brings in */
+.duo.wait .lc,.duo.wait .lc *{pointer-events:none!important}
+.duo.wait .lc-big{visibility:hidden!important}
+.duo.wait .lc-depth,.duo.wait .lc-cap,.duo.wait .lc-plain,.duo.wait .tips,.duo.wait .lc-stage::before{opacity:0!important}
+.duo .lc-depth,.duo .lc-cap,.duo .lc-plain{transition:opacity .5s ease}
+.duo:not(.wait) .pj{pointer-events:none}
+.duo.moving .pj{pointer-events:none}
+
+/* the words on the screen while it travels */
+.st-cover{position:absolute;inset:0;z-index:1;display:grid;place-items:center;background:#fff;pointer-events:none;font-family:"Plus Jakarta Sans",sans-serif;text-align:center}
+.st-cover p{grid-area:1/1;margin:0;padding:0 11%;font-weight:800;letter-spacing:-.035em;line-height:1.12;color:#17131c;opacity:0}
+.st-cover em{font-style:normal;color:#c02324}
+/* when the mail opens full screen (or zooms above the on-screen keyboard), the scene rises above the menu bar */
+html.locked .duo,.duo:has(.lc.focus){z-index:300}
+.duo:has(.lc.focus) .duo-pin,.duo-pin>.lc.focus{overflow:visible!important}
+.duo:has(.lc.focus) .pj{visibility:hidden}
+/* (clip, never hidden: hidden on the page would turn it into a second scroller and un-pin the scene) */
+html:has(.lc.focus),html:has(.lc.focus) body{overflow-x:clip!important}
+
+/* PC and laptop: tighter edges so the iPad can be a little bigger (the email line still clears the shadow) */
+.duo.big .duo-pin>.lc{padding:calc(var(--navh,76px) + 4px) 20px 6px!important}
+.duo.big .lc-plain{margin-top:calc(var(--aw) * .062)!important}
+
+/* ---------- readable iPad screens: bigger status bar, mail content raised to keep the hierarchy ----------
+   --sk: status bar (time, date, Wi-Fi, battery). --ck: the mail page under it. Both iPads use the same
+   640px-wide design space, so the bars match exactly at the swap. Only the small screen inside the iPad
+   changes; the full-size phone mail sheet is left as it is. */
+.duo{--sk:1.28;--ck:1.12}
+@media (max-width:760px){.duo{--sk:1.5;--ck:1.22}}
+/* Showcase iPad */
+.duo .pj-status{height:calc(24px * var(--sk));padding:0 calc(20px * var(--sk));font-size:calc(12px * var(--sk))}
+.duo .pj-status .r{gap:calc(5px * var(--sk))}
+.duo .pj-status svg{height:calc(10px * var(--sk))}
+.duo .pj-batt{gap:calc(1px * var(--sk))}
+.duo .pj-batt b{min-width:calc(23px * var(--sk));height:calc(11px * var(--sk));border-radius:calc(3.5px * var(--sk));font-size:calc(8px * var(--sk))}
+.duo .pj-batt i{width:calc(1.5px * var(--sk));height:calc(4px * var(--sk))}
+/* Let's Connect iPad: status bar */
+.duo .lc .sb{height:calc(24px * var(--sk));padding:0 calc(20px * var(--sk));font-size:calc(12px * var(--sk))}
+.duo .lc .sb .r{gap:calc(5px * var(--sk))}
+.duo .lc .sb svg{width:calc(14px * var(--sk));height:calc(10px * var(--sk))}
+.duo .lc .sb .bt{gap:calc(1px * var(--sk))}
+.duo .lc .sb .bt b{min-width:calc(23px * var(--sk));height:calc(11px * var(--sk));border-radius:calc(3.5px * var(--sk));font-size:calc(8px * var(--sk))}
+.duo .lc .sb .bt i{width:calc(1.5px * var(--sk));height:calc(4px * var(--sk))}
+/* Let's Connect iPad: the mail page, a step up so the title stays above the status bar */
+.duo .lc .hd{height:calc(46px * var(--ck));padding:0 calc(16px * var(--ck))}
+.duo .lc .hd .cancel,.duo .lc .hd h2{font-size:calc(15px * var(--ck))}
+.duo .lc .send{width:calc(30px * var(--ck));height:calc(30px * var(--ck))}
+.duo .lc .send svg{width:calc(14px * var(--ck));height:calc(14px * var(--ck))}
+.duo .lc .row{min-height:calc(40px * var(--ck));margin:0 calc(20px * var(--ck));gap:calc(8px * var(--ck));font-size:calc(15px * var(--ck))}
+.duo .lc .chip{font-size:calc(14px * var(--ck));padding:calc(2px * var(--ck)) calc(9px * var(--ck))}
+.duo .lc .chip svg{width:calc(11px * var(--ck));height:calc(11px * var(--ck))}
+.duo .lc .row .err{font-size:calc(12px * var(--ck))}
+.duo .lc .body{margin:0 calc(20px * var(--ck));padding:calc(10px * var(--ck)) 0}
+.duo .lc .body textarea{font-size:calc(15px * var(--ck))}
+.duo .lc .att .nm{font-size:calc(13px * var(--ck))}
+.duo .lc .att .sz{font-size:calc(11px * var(--ck))}
+.duo .lc .tb{height:calc(44px * var(--ck));padding:0 calc(12px * var(--ck))}
+.duo .lc .tb button{width:calc(34px * var(--ck));height:calc(34px * var(--ck))}
+.duo .lc .tb svg{width:calc(19px * var(--ck));height:calc(19px * var(--ck))}
+.duo .lc .tb .hint{font-size:calc(11.5px * var(--ck))}
+.duo .lc .tip{font-size:calc(12.5px * var(--ck));padding:calc(7px * var(--ck)) calc(11px * var(--ck))}
+.duo .lc .done h3{font-size:calc(22px * var(--ck))}
+.duo .lc .done p{font-size:calc(14px * var(--ck))}
+.duo .lc .done button{font-size:calc(13px * var(--ck))}
+
+/* date beside the time on the Let's Connect iPad (same look as the Showcase iPad) */
+.duo .lc .sb .l{display:flex;gap:.55em}
+.duo .lc .sb .dt{font-weight:500;color:#4a4552}
+/* phones: the red envelopes were hidden (one under the nav bar, one switched off); place both where they show */
+@media (max-width:760px){
+.duo #lcEnvs .fe:nth-child(1){left:-2%!important;top:25%!important;--s:44px!important}
+.duo #lcEnvs .fe:nth-child(4){display:block!important;left:86%!important;top:16%!important;--s:38px!important}
+}
+/* PC and laptop: clear air between the nav bar and "Let's Connect" */
+@media (min-width:761px){.duo .duo-pin>.lc,.duo.big .duo-pin>.lc{padding-top:calc(var(--navh,76px) + clamp(16px, 3.2vh, 34px))!important}}
+/* the email address: no underline (red on hover instead) */
+.lc-plain a{border-bottom:0!important;padding-bottom:0}
+.lc-plain a:hover{color:#c02324}
+/* Click Here zoom, same as the main site: while the iPad zooms in or out, nothing trims it and it sits above
+   About and the nav, so its screen can grow to fill the whole browser */
+html.zoom-active .duo:has(.pj.zooming){z-index:300}
+.duo-pin>.pj.zooming{overflow:visible!important}   /* the scene itself still holds it: the iPad is fully in view first */
+html.zoom-active .duo .lc{visibility:hidden}
+/* the soft floor shadow under Let's Connect ends inside the scene, so no hard line where the next section starts */
+.duo .lc-stage::before{bottom:0;height:24%}
+
+/* ================= FOOTER: text on the left, Suvit climbing out of the Esc key on the right ================= */
+.fs2{position:relative;z-index:2;background:#fff;color:#17131c;font-family:"Plus Jakarta Sans",sans-serif;overflow:hidden;overflow:clip}
+.fs2-in{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-areas:'a b' 'c b';grid-template-rows:1fr auto;align-items:end;min-height:min(100svh,880px);max-width:1600px;margin:0 auto;padding:clamp(90px,12vh,120px) 0 0 clamp(24px,6vw,96px)}
+.fs2-copy{position:relative;z-index:2;grid-area:a}
+.fs2-end{grid-area:c;padding-bottom:clamp(30px,6vh,60px)}
+.fs2-art{grid-area:b}
+.fs2-kick{margin:0 0 14px;font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#c02324}
+.fs2-title{margin:0;font-weight:800;font-size:clamp(46px,5.4vw,92px);line-height:.98;letter-spacing:-.045em}
+.fs2-title em{font-style:normal;color:#c02324}
+.fs2-sub{margin:20px 0 0;font-size:clamp(16px,1.35vw,20px);font-weight:500;color:#6e6874;max-width:36ch;line-height:1.45}
+.fs2-social{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
+.fs2-social a{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px 0 7px;border-radius:999px;border:1px solid #e7e3ea;background:#fff;font-size:15px;font-weight:600;color:#2b2630;transition:border-color .2s,color .2s,transform .2s}
+.fs2-social a:hover{border-color:#c02324;color:#c02324;transform:translateY(-2px)}
+.fs2-social b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#17131c;color:#fff;font-size:12px;font-weight:800}
+.fs2-social a:hover b{background:#c02324}
+.fs2-social b.ig svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2.2}
+.fs2-social b.ig svg .dot{fill:#fff;stroke:none}
+.fs2-hint{display:flex;align-items:center;gap:12px;margin:clamp(30px,5vh,56px) 0 0;font-size:15px;color:#8a8490;font-weight:500}
+.fs2-hint kbd{font:700 13px/1 "Plus Jakarta Sans",sans-serif;padding:8px 11px 7px;border-radius:8px;background:linear-gradient(#ecebfd,#cfccf6);color:#5b55a8;box-shadow:0 3px 0 #9d98e2}
+.fs2-hint .m{display:none}
+@media (hover:none),(pointer:coarse){.fs2-hint .pc{display:none}.fs2-hint .m{display:inline}}
+.fs2-sign{display:flex;align-items:center;gap:16px;margin:18px 0 0;padding-top:18px;border-top:1px solid #eeeaf0;max-width:440px}
+.fs2-sign p{margin:0;font-size:14px;color:#9a94a0}
+.fs2-logo{font-weight:800;font-size:26px;letter-spacing:-.04em;color:#17131c}
+.fs2-logo i{font-style:normal;color:#c02324}
+/* the render: anchored to the bottom-right corner, running off the edge like in the artwork */
+.fs2-art{position:relative;align-self:end;margin-right:calc(-1 * max(0px, (100vw - 1600px) / 2));line-height:0}
+.fs2-art img{display:block;width:100%;height:auto}
+.fs2-esc{position:absolute;left:38.6%;top:35%;width:35.9%;height:24%;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+.fs2-esc:focus-visible{outline:2px solid #c02324;outline-offset:4px;border-radius:14px}
+/* a calm entrance: the words rise in, the render settles up */
+.fs2 .fs2-copy>*{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.fs2 .fs2-art{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.fs2.on .fs2-copy>*,.fs2.on .fs2-art{opacity:1;transform:none}
+.fs2.on .fs2-copy>:nth-child(2){transition-delay:.08s}.fs2.on .fs2-copy>:nth-child(3){transition-delay:.16s}
+.fs2.on .fs2-copy>:nth-child(4){transition-delay:.24s}.fs2.on .fs2-copy>:nth-child(5){transition-delay:.32s}.fs2.on .fs2-copy>:nth-child(6){transition-delay:.4s}
+.fs2.on .fs2-art{transition-delay:.15s}
+@media (prefers-reduced-motion:reduce){.fs2 .fs2-copy>*,.fs2 .fs2-art{opacity:1;transform:none;transition:none}}
+/* phones and narrow screens: words on top, the render below, full width */
+@media (max-width:900px){
+  .fs2-in{grid-template-columns:1fr;grid-template-areas:'a' 'c' 'b';grid-template-rows:auto;min-height:0;padding:84px 0 0}
+  .fs2-copy{padding:0 22px 10px;text-align:center;display:flex;flex-direction:column;align-items:center}
+  .fs2-end{padding:6px 22px 6px}
+  .fs2-sub{max-width:28ch}
+  .fs2-social{justify-content:center}
+  .fs2-hint{margin-top:0}
+  .fs2-sign{margin-top:14px}
+  .fs2-art{margin:6px 0 0;margin-right:0}
+}
+/* phones: the three socials on one line, the sign-off on one line */
+@media (max-width:600px){
+  .fs2-social{flex-wrap:nowrap;gap:7px;margin-top:20px}
+  .fs2-social a{height:38px;gap:6px;padding:0 11px 0 5px;font-size:clamp(12px,3.4vw,14px)}
+  .fs2-social b{width:27px;height:27px;font-size:10.5px}
+  .fs2-social b.ig svg{width:14px;height:14px}
+  .fs2-sign{gap:10px;justify-content:center}
+  .fs2-sign p{font-size:clamp(10.5px,3vw,13px);white-space:nowrap}
+  .fs2-logo{font-size:20px}
+  .fs2-hint{gap:8px;font-size:clamp(11.5px,3.4vw,14px);white-space:nowrap;justify-content:center}
+  .fs2-hint kbd{padding:6px 8px 5px;font-size:11px}
+}
+
+</style>
+<style id="sd-noscrollbar">html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}</style></head>
+<body>
+<main>
+<section class="ph" id="hero" aria-label="Intro">
+  <header class="ph-top"><a class="ph-logo" href="#" id="phLogo">SD<i></i></a></header>
+  <div class="ph-copy" id="phCopy">
+    <h1 class="ph-h" id="phTitle"></h1>
+    <p class="ph-sub" id="phSub"></p>
+  </div>
+  <div class="ph-stage" id="phStage">
+    <div class="ph-body" id="phBody">
+      <img class="ph-char" src="assets/hero/character.webp" alt="Illustrated Suvit sitting behind a giant keyboard" width="1558" height="1020" fetchpriority="high">
+    </div>
+    <img class="ph-kb" src="assets/hero/keyboard.webp" alt="" width="4410" height="885">
+        <button class="ph-enter" id="phEnter" type="button" aria-label="Press Enter to go to the About section"><img class="kg" src="assets/hero/enter.webp" alt="" width="1056" height="261"><img class="kt" src="assets/hero/enter.webp" alt="" width="1056" height="261"></button>
+    <canvas class="ph-arm" id="phArm" width="843" height="740" aria-hidden="true"></canvas>
+    <span class="ph-ring" id="phRing"></span>
+  </div>
+</section>
+<div class="ph-wipe" id="phWipe" aria-hidden="true"><span>About me</span></div>
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="nav-logo" href="#about" data-go="top">SD<i></i></a>
+  <button class="nav-burger" id="navBurger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about" style="--i:0" data-go="top">Home</a></li>
+    <li><a href="#about" style="--i:1" data-sec="about">About Me</a></li>
+    <li><a href="#showcase" style="--i:2" data-sec="showcase">Showcase</a></li>
+    <li><a href="#connect" style="--i:3" data-sec="connect">Let's Connect</a></li>
+    <span class="nav-pill" id="navPill" aria-hidden="true"></span>
+    <li class="nav-foot" aria-hidden="true">Suvit Dashora · Graphic &amp; Packaging Designer</li>
+  </ul>
+</nav>
+
+<section class="ab" id="about" aria-label="About me">
+  <div class="ab-head">
+    <div class="ab-box is-desc" id="abBox">
+      <span class="frame"></span>
+      <span class="hd tl"></span><span class="hd tr"></span><span class="hd bl"></span><span class="hd br"></span>
+      <div class="ab-clip" id="abClip">
+        <h2 class="nm" id="abName"></h2>
+        <p class="ab-desc" id="abDesc"></p>
+      </div>
+    </div>
+    <svg class="ab-cursor" id="abCursor" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 3 L29 15 L18 18 L14 30 Z" fill="#c02324" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div class="ab-stage" id="abStage">
+    <div class="ab-scene">
+    <div class="ab-skills" id="abSkills"><span id="abSkillsText"></span>
+      <svg viewBox="0 0 90 70" aria-hidden="true"><path id="abSquiggle" d="M4 8 C 30 2, 44 18, 30 30 C 18 40, 30 54, 46 44 C 58 36, 48 24, 40 34 C 34 44, 52 60, 84 62 M 74 54 L 84 62 L 72 67"/></svg>
+    </div>
+    <div class="ab-slot" style="--x:calc(var(--u) * -40);--y:calc(var(--u) * 34);--r:-18deg"><div class="ab-card"><img src="assets/about/ai.webp" alt="Adobe Illustrator" width="400" height="400"></div></div>
+    <div class="ab-slot" style="--x:calc(var(--u) * -24);--y:calc(var(--u) * 14);--r:-9deg"><div class="ab-card"><img src="assets/about/id.webp" alt="Adobe InDesign" width="400" height="390"></div></div>
+    <div class="ab-slot" style="--x:calc(var(--u) * 24);--y:calc(var(--u) * 14);--r:9deg"><div class="ab-card"><img src="assets/about/ps.webp" alt="Adobe Photoshop" width="400" height="390"></div></div>
+    <div class="ab-slot" style="--x:calc(var(--u) * 40);--y:calc(var(--u) * 34);--r:18deg"><div class="ab-card"><img src="assets/about/cdr.webp" alt="CorelDRAW" width="288" height="288"></div></div>
+    <div class="ab-pocket l"></div>
+    <div class="ab-pocket r"></div>
+    <div class="ab-char" id="abChar"><img src="assets/about/character.webp" alt="Illustrated Suvit holding a tablet and stylus" width="535" height="1644"></div>
+    </div>
+  </div>
+
+  <div class="ab-bgs">
+    <div class="ab-col l" id="abExp"></div>
+    <div class="ab-col r" id="abEdu"></div>
+  </div>
+</section>
+<div class="duo" id="duo"><div class="duo-pin"><section class="pj" id="showcase" aria-label="Showcase">
+  <div class="pj-art" id="pjArt">
+    <div class="pj-device" id="pjDevice">
+      <img src="assets/showcase2/ipad.webp" alt="" width="2400" height="1089" loading="lazy">
+      <div class="pj-screen" id="pjScreen" aria-roledescription="carousel" aria-label="Projects">
+        <div class="pj-track" id="pjTrack"></div>
+        <div class="pj-status" aria-hidden="true">
+          <div class="l"><span id="pjTime">9:41</span><span id="pjDate">Sat 5 Dec</span></div>
+          <div class="r">
+            <svg viewBox="0 0 18 13"><path d="M9 12.2 11.4 9.4a3.4 3.4 0 0 0-4.8 0Z M4.2 7 5.9 8.8a4.4 4.4 0 0 1 6.2 0L13.8 7a6.9 6.9 0 0 0-9.6 0Z M1 3.8 2.7 5.6a8.9 8.9 0 0 1 12.6 0L17 3.8a11.4 11.4 0 0 0-16 0Z" fill="currentColor"/></svg>
+            <span class="pj-batt"><b><span id="pjBatt">100</span></b><i></i></span>
+          </div>
+        </div>
+        <div class="pj-homebar" aria-hidden="true"></div>
+        <div class="pj-glass" aria-hidden="true"></div>
+        <div class="pj-app" id="pjApp" aria-hidden="true"><div class="pj-app-in" id="pjAppIn"></div></div>
+        <div class="pj-wake" id="pjWake" aria-hidden="true"></div>
+        <button class="pj-arrow prev" id="pjPrev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="pj-arrow next" id="pjNext" type="button" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="pj-dots" id="pjDots" aria-hidden="true"></div>
+      </div>
+      <img class="pj-shadow" src="assets/showcase2/shadow.webp" alt="" width="2400" height="1089" loading="lazy">
+      <img class="pj-hands" src="assets/showcase2/hands.webp" alt="Suvit's hands holding an iPad" width="2400" height="1089" loading="lazy">
+    </div>
+  </div>
+</section>
+<section class="lc" id="connect" aria-label="Let's connect">
+  <div class="lc-envs" id="lcEnvs" aria-hidden="true"></div>
+  <div class="lc-fbg" id="lcFbg" aria-hidden="true"></div>
+  <div class="lc-stage">
+    <div class="lc-big" id="lcBig" aria-hidden="true"><svg id="lcBigSvg"></svg><span class="sel"><span class="frame"></span><i class="hdl tl"></i><i class="hdl tr"></i><i class="hdl bl"></i><i class="hdl br"></i></span></div>
+    <div class="lc-art" id="lcArt">
+      <span class="lc-floor" id="lcFloor" aria-hidden="true"></span>
+      <div class="lc-tilt" id="lcTilt">
+        <span class="lc-depth" aria-hidden="true"></span>
+        <div class="lc-kbL" id="lcKb"><img class="ly" src="assets/connect/kb.webp" alt="" style="left:0.3606%;top:64.5708%;width:99.2787%;height:34.9918%"><div class="lc-keys" id="lcKeys" aria-hidden="true"></div></div>
+        <div class="lc-padL" id="lcPad">
+          <img class="ly" src="assets/connect/pad.webp" alt="iPad on a keyboard with Mail open" style="left:6.1309%;top:3.9913%;width:87.5837%;height:61.2903%">
+          <img class="ly" src="assets/connect/pen.webp" alt="" style="left:24.5750%;top:0.4921%;width:54.8686%;height:3.7179%">
+          <div class="lc-screen" id="lcScreen"><div class="lc-env" id="lcEnv" aria-hidden="true"><div class="bd"></div><div class="fl"></div></div></div>
+          <span class="lc-glass" id="lcGlass"></span>
+        </div>
+      </div>
+    </div>
+    <p class="lc-cap" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10l4.2.9a2 2 0 0 1 1.6 2.3l-.8 4.6A3 3 0 0 1 14 20.3h-2.6a3 3 0 0 1-2.4-1.2l-3.2-4.3a1.4 1.4 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Tap the screen to write to me</p>
+    <p class="lc-plain">Prefer your own mail app? <a id="lcMailto" href="#"></a>
+      <button type="button" id="lcCopy" aria-label="Copy email address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Copy</span></button></p>
+  </div>
+</section>
+
+<div class="lc-back" id="lcBack"></div>
+<div class="lc-bottom" id="lcBottom" role="dialog" aria-modal="true" aria-label="New message"></div>
+</div></div><div class="pj-zoom" id="pjZoom" role="dialog" aria-modal="true" aria-label="Project">
+  <div class="pj-page" id="pjPage">
+    <button class="pj-back" id="pjBack" type="button"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>
+    <span class="k">Coming soon</span>
+    <h2 id="pjPageTitle"></h2>
+    <p>This project page is being put together. Check back soon.</p>
+  </div>
+</div>
+
+<footer class="fs2" id="footer">
+  <div class="fs2-in">
+    <div class="fs2-copy">
+      <p class="fs2-kick">Thanks for scrolling</p>
+      <h2 class="fs2-title">Think outside<br><em>the box.</em></h2>
+      <p class="fs2-sub">Let’s make something people can’t wait to open.</p>
+      <nav class="fs2-social" aria-label="Social links">
+        <a href="#" aria-label="Behance (link to add)"><b>Bē</b>Behance</a>
+        <a href="#" aria-label="LinkedIn (link to add)"><b>in</b>LinkedIn</a>
+        <a href="#" aria-label="Instagram (link to add)"><b class="ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle class="dot" cx="17.3" cy="6.7" r="1.25"/></svg></b>Instagram</a>
+      </nav>
+    </div>
+    <div class="fs2-copy fs2-end">
+      <p class="fs2-hint"><kbd>esc</kbd><span class="pc">Press Esc or click the key to go back to the start</span><span class="m">Tap the esc key to go back to the start</span></p>
+      <div class="fs2-sign"><a class="fs2-logo" href="#about" aria-label="Back to the start">SD<i>.</i></a><p>© 2026 Suvit Dashora · Packaging Designer</p></div>
+    </div>
+    <div class="fs2-art">
+      <img src="assets/footer/esc_art.webp" srcset="assets/footer/esc_art_s.webp 1200w, assets/footer/esc_art.webp 2180w" sizes="(max-width:900px) 100vw, 62vw"
+           alt="Suvit climbing out of the open Esc key of a lavender keyboard" width="2180" height="1286" decoding="async">
+      <button class="fs2-esc" id="fs2Esc" type="button" aria-label="Esc: back to the start"></button>
+    </div>
+  </div>
+</footer>
+
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+/* ===== PRESS ENTER HERO ===== */
+{
+const heroContent = Object.assign({           // each value becomes an editable CMS field
+  title: "Press Enter. Let's Create.",
+  highlight: ["Enter.", "Create."],      // words shown in red
+  sub: "Step into my world of creative ideas, thoughtful designs, and unexpected possibilities.",
+  target: "#about"
+}, (window.SD || {}).hero);   // Sanity content (baked in at build) replaces the defaults
+if (matchMedia('(hover:none) and (pointer:coarse)').matches) heroContent.title = String(heroContent.title).replace(/^Press\b/i, 'Tap');   // phones and tablets have no Enter key
+const $ = s => document.querySelector(s);
+const hero = $('#hero'), stage = $('#phStage'), copy = $('#phCopy'), arm = $('#phArm'), key = $('#phEnter'), body = $('#phBody');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// build headline: words -> chars, highlighted word in red
+// each sentence on its own line ("Press Start." / "Let's Create.")
+const lines = heroContent.title.match(/[^.!?]+[.!?]*/g).map(l => l.trim()).filter(Boolean);
+$('#phTitle').innerHTML = lines.map(l => '<span class="ln">' + l.split(' ').map(w =>
+  `<span class="w${heroContent.highlight.includes(w) ? ' hl' : ''}">${[...w].map(c => `<span class="c">${esc(c)}</span>`).join('')}</span>`).join(' ') + '</span>').join('');
+$('#phSub').innerHTML = heroContent.sub.split(' ').map(w => `<span class="sw">${esc(w)}</span>`).join(' ');
+
+// the page stays on the hero until ENTER is pressed
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+scrollTo(0, 0);
+document.documentElement.classList.add('ph-locked');
+let entered = false;
+const block = e => { if (!entered) e.preventDefault(); };
+addEventListener('wheel', block, {passive:false});
+addEventListener('touchmove', block, {passive:false});
+addEventListener('keydown', e => { if (!entered && [' ','PageDown','PageUp','ArrowDown','ArrowUp','Home','End'].includes(e.key)) e.preventDefault(); });
+// once inside, the hero is removed so scrolling up cannot bring it back
+function enterSite(){
+  entered = true;
+  hero.classList.add('entered');
+  document.documentElement.classList.remove('ph-locked');
+  scrollTo({top:0, behavior:'instant'});
+  document.documentElement.dataset.entered = '1';
+  dispatchEvent(new Event('site:entered'));   // starts the About intro
+}
+window.sdEnter = () => { if (!entered) enterSite(); };   // coming back from a project page: straight in, no Press Enter
+$('#phLogo').addEventListener('click', e => { e.preventDefault(); scrollTo({top:0, behavior:'smooth'}); });
+$('#phTitle').setAttribute('aria-label', heroContent.title);
+
+// layout: text on top, art fills the rest, centred on the character
+const ART_CX = 1430 / 2880, RATIO = 2880 / 1320;
+function layout(){
+  if (entered) return;
+  const ar = innerWidth / innerHeight;
+  const side = ar > 1.45 && innerHeight < 560;   // phones held sideways
+  hero.classList.toggle('side', side);
+  const vw = hero.clientWidth, vh = hero.clientHeight;
+  copy.style.paddingTop = '0px';
+  if (side){
+    const W = Math.min(vh * .97 * RATIO, vw * .5 / .54);
+    const cx = vw * .71;
+    stage.style.width = Math.max(W, (vw - cx) / (1 - ART_CX) * 1.04) + 'px';   // keyboard always runs off the right edge
+    stage.style.left = (cx - stage.offsetWidth * ART_CX) + 'px';
+    copy.style.paddingTop = Math.max(56, (vh - copy.offsetHeight) / 2) + 'px';
+    return;
+  }
+  const top = Math.max(64, vh * .09);
+  const textH = copy.offsetHeight;
+  const avail = vh - top - textH - Math.max(12, vh * .02);
+  const portrait = vw < vh;
+  let W = Math.min(avail * RATIO, vw * (portrait ? 2.15 : 1.6));
+  W = Math.max(W, Math.min(vw * 1.15, 520));
+  const H = W / RATIO;
+  const free = Math.max(0, vh - top - textH - H);
+  copy.style.paddingTop = (top + free * .45) + 'px';
+  stage.style.width = W + 'px';
+  stage.style.left = (vw / 2 - W * ART_CX) + 'px';
+}
+layout();
+addEventListener('resize', layout);
+if (document.fonts) document.fonts.ready.then(layout);
+
+const g = window.gsap;
+if (!g){ hero.classList.add('ready'); }
+// arm: pre-rendered bend frames from the PSD (sleeve stays joined at the body, hand bends)
+// frame 2 = the PSD pose (finger resting on ENTER), 12 = fully lifted, 0 = pushed into the key
+const ARM_N = 13, ARM_REST = 2, frames = [], actx = arm.getContext('2d'), armState = {f:ARM_REST};
+const loadFrame = i => new Promise(r => { const im = new Image(); im.onload = im.onerror = () => r(); im.src = `assets/hero/arm_${String(i).padStart(2,'0')}.webp`; frames[i] = im; });
+function drawArm(){ const im = frames[Math.round(armState.f)]; if (im && im.complete && im.naturalWidth){ actx.clearRect(0,0,arm.width,arm.height); actx.drawImage(im,0,0); } }
+const armReady = loadFrame(ARM_REST).then(drawArm);
+let busy = false;
+
+function intro(){
+  hero.classList.add('ready');
+  g.set(key, {filter:'brightness(1)'});
+  for (let i = 0; i < ARM_N; i++) if (i !== ARM_REST) loadFrame(i);   // preload the press frames
+  if (reduce) return;
+  const tl = g.timeline({defaults:{ease:'power4.out'}});
+  tl.from('.ph-h .c', {yPercent:110, rotationX:-85, opacity:0, duration:.9, stagger:.028})
+    .from('.ph-sub .sw', {y:14, opacity:0, filter:'blur(6px)', duration:.6, stagger:.025}, .35)
+    .from('.ph-kb', {yPercent:40, opacity:0, duration:1.1}, .1)
+    .from([body, arm], {yPercent:i => i ? 14 * 1320 / 740 : 14, opacity:0, duration:1.1}, .25)          // body + arm move as one piece
+    .from(key, {yPercent:60, opacity:0, duration:.9, ease:'back.out(2.2)'}, .55);
+}
+
+function press(){
+  if (busy || entered) return; busy = true;
+  if (!g || reduce){ enterSite(); busy = false; return; }
+  const r = key.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  const wipe = $('#phWipe');
+  const tl = g.timeline({onComplete:() => { busy = false; }});
+  tl.to(armState, {f:ARM_N - 1, duration:.2, ease:'power2.out', onUpdate:drawArm})       // lift the hand
+    .to(armState, {f:0, duration:.13, ease:'power4.in', onUpdate:drawArm})                // strike
+    .to(key, {yPercent:5.6, filter:'brightness(.85)', duration:.13, ease:'power4.in'}, '<')
+    .add('hit')
+    .fromTo('#phRing', {scale:.2, opacity:1}, {scale:4, opacity:0, duration:.7, ease:'power2.out'}, 'hit')
+    .to(stage, {y:4, duration:.05, yoyo:true, repeat:3, ease:'none'}, 'hit')
+    .to('.ph-h .c', {keyframes:[{yPercent:-22, duration:.16, ease:'power2.out'},{yPercent:0, duration:.32, ease:'bounce.out'}], stagger:{each:.018, from:'center'}}, 'hit')
+    .to(key, {yPercent:0, filter:'brightness(1)', duration:.25, ease:'back.out(3)'}, 'hit+=.12')
+    .to(armState, {f:ARM_REST, duration:.3, ease:'power2.out', onUpdate:drawArm}, 'hit+=.12')
+    .set(wipe, {clipPath:`circle(0px at ${cx}px ${cy}px)`}, 'hit+=.15')
+    .to(wipe, {clipPath:`circle(${Math.hypot(innerWidth, innerHeight) * 1.05}px at ${cx}px ${cy}px)`, duration:.7, ease:'power3.inOut'}, 'hit+=.15')
+    .to('#phWipe span', {opacity:1, y:0, duration:.3}, '-=.2')
+    .add(enterSite)
+    .to('#phWipe span', {opacity:0, duration:.2}, '+=.15')
+    .to(wipe, {clipPath:`circle(0px at 50% 50%)`, duration:.6, ease:'power3.inOut'})
+}
+key.addEventListener('click', press);
+addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.target.closest && e.target.closest('button,a,input,textarea,select,[contenteditable]')) return;
+  if (entered) return;
+  e.preventDefault(); press();
+});
+
+if (g){
+  const imgs = [...hero.querySelectorAll('img')];
+  Promise.all([armReady, ...imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))])
+    .then(() => (document.fonts ? document.fonts.ready : 0)).then(() => { layout(); intro(); });
+}
+}
+</script>
+<script>
+/* ===== NAV + ABOUT ===== */
+{
+const aboutContent = Object.assign({          // each value becomes an editable CMS field
+  name: "I am Suvit Dashora",
+  highlight: ["Suvit", "Dashora"],
+  description: "Hi, I’m Suvit Dashora. I love bringing creativity and fresh ideas into my work. For me, design isn’t just about making things look good - it’s about making them meaningful and right for the client. Outside of design, I enjoy music, movies, and video games, which often inspire new ideas in my projects.",
+  skillsLabel: "Skills I know",
+  experienceTitle: "Professional Background",
+  experience: [
+    {title: "Jr. Graphic Designer", place: "Loyka, Navi Mumbai (Maharashtra)", dates: "June 2024 - Present"},
+    {title: "Jr. Graphic Designer", place: "Surbhi Plast Industries, Jaipur (Rajasthan)", dates: "Aug 2023 - May 2024"}
+  ],
+  educationTitle: "Academic Background",
+  education: [
+    {title: "Graphic Design Course", place: "Zee Institute of Creative Arts, Jaipur (Rajasthan)", dates: "June 2022 - Aug 2023"},
+    {title: "Bachelor of Computer Application", place: "Sangam University, Bhilwara (Rajasthan)", dates: "Aug 2018 - Aug 2021"}
+  ]
+}, (window.SD || {}).about);   // Sanity content (baked in at build) replaces the defaults
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const g = window.gsap, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ab = $('#about'), box = $('#abBox'), cursor = $('#abCursor'), head = $('.ab-head');
+
+// ---- content ----
+$('#abName').innerHTML = aboutContent.name.split(' ').map(w =>
+  `<span class="w${aboutContent.highlight.includes(w) ? ' hl' : ''}">${[...w].map(c => `<span class="c">${esc(c)}</span>`).join('')}</span>`).join(' ');
+$('#abDesc').innerHTML = aboutContent.description.split(' ').map(w => `<span class="dw">${esc(w)}</span>`).join(' ');
+$('#abSkillsText').textContent = aboutContent.skillsLabel;
+const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 8 V18 H8" fill="none" stroke="#c02324" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const list = (title, items) => `<h3>${arrow}${esc(title)}</h3><ul>${items.map(i =>
+  `<li><span class="t">${esc(i.title)}</span><span class="m">${esc(i.place)}</span><span class="m">${esc(i.dates)}</span></li>`).join('')}</ul>`;
+$('#abExp').innerHTML = list(aboutContent.experienceTitle, aboutContent.experience);
+$('#abEdu').innerHTML = list(aboutContent.educationTitle, aboutContent.education);
+
+// ---- stage unit: 1% of the stage height (sizes of character, cards and pockets follow it) ----
+const stageEl = $('#abStage');
+let introDone = false;
+const sizeStage = () => {
+  const w = stageEl.clientWidth, side = innerWidth > 1100;   // on desktop the lists sit beside the cards
+  const head = $('.ab-head');
+  if (introDone && sizeStage.w !== innerWidth) head.style.minHeight = '';   // re-measure only when the width really changes
+  sizeStage.w = innerWidth;
+  let u;
+  if (side){
+    const cs = getComputedStyle(ab);
+    const avail = Math.max(innerHeight, 720) - parseFloat(cs.paddingTop) - head.offsetHeight - parseFloat(getComputedStyle(stageEl).marginTop) - 8;
+    u = Math.max(3, Math.min(avail / 100, w / 345));
+    stageEl.style.height = u * 100 + 'px';
+  } else {
+    u = Math.min(w / 120, 6.2);
+    stageEl.style.height = '';
+  }
+  stageEl.style.setProperty('--u', u + 'px');
+  // the lists line up with the bottom of the character, wherever it ends up
+  requestAnimationFrame(() => ab.style.setProperty('--bgap', Math.max(0, ab.getBoundingClientRect().bottom - stageEl.getBoundingClientRect().bottom) + 'px'));
+};
+sizeStage(); addEventListener('resize', sizeStage);
+
+// ---- nav ----
+const nav = $('#nav'), pill = $('#navPill'), links = $$('#navLinks a');
+function setActive(sec){
+  if (document.documentElement.dataset.entered) showPath(sec);
+  links.forEach(a => a.classList.toggle('active', a.dataset.sec === sec));
+  const a = links.find(a => a.dataset.sec === sec);
+  pill.style.opacity = a ? '' : '0';                                              // no section of the menu (the footer): no pill
+  if (!a) return;
+  pill.style.width = a.offsetWidth + 'px';
+  pill.style.height = a.offsetHeight + 'px';
+  pill.style.transform = `translate(${a.offsetLeft}px, ${a.offsetTop}px)`;
+}
+let current = 'about';
+// clean addresses: the address bar follows the section you are in (/about-me, /showcase, /lets-connect)
+const SDP = (window.SD || {}).paths;
+function showPath(sec){
+  if (!SDP || !history.replaceState || location.protocol === 'file:' || /\/preview\.html$/.test(location.pathname)) return;   // (the draft preview keeps its own address)
+  const p = sec && SDP[sec] ? '/' + SDP[sec] : '/';
+  if (location.pathname !== p || location.search) try { history.replaceState(null, '', p); } catch(e){}
+}
+addEventListener('resize', () => setActive(current));
+links.concat($$('.nav-logo')).forEach(a => a.addEventListener('click', e => {
+  e.preventDefault(); setMenu(false);
+  if (a.dataset.go === 'top'){ try { sessionStorage.removeItem('sd:return'); } catch(err){} return location.assign('/'); }   // Home = back to the Press Enter page
+  const t = document.getElementById(a.dataset.sec);
+  const custom = window.navTarget && window.navTarget(a.dataset.sec);         // a section can say where it rests best
+  if (t) scrollTo({top: custom != null ? custom : a.dataset.sec === 'about' ? 0 : t.getBoundingClientRect().top + scrollY - nav.offsetHeight + 4, behavior:'smooth'});
+}));
+function setMenu(open){
+  nav.classList.toggle('open', open);
+  document.documentElement.classList.toggle('menu-open', open);
+  $('#navBurger').setAttribute('aria-expanded', open);
+  $('#navBurger').setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+  requestAnimationFrame(() => setActive(current));
+}
+$('#navBurger').addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) setMenu(false); });
+addEventListener('resize', () => { if (innerWidth > 760 && nav.classList.contains('open')) setMenu(false); });
+// highlight the section on screen: the last section whose top has passed the middle of the screen
+// (at the very bottom of the page, the last section counts, even if it is short)
+const spyIds = ['about','showcase','connect'];
+let spyRaf = 0;
+function spyCheck(){
+  spyRaf = 0;
+  const els = spyIds.map(id => document.getElementById(id)).filter(el => el && el.offsetParent !== null);
+  if (!els.length) return;
+  let on = els[0].id;
+  els.forEach(el => { if (el.getBoundingClientRect().top <= innerHeight * .5) on = el.id; });
+  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) on = els[els.length - 1].id;
+  { const o = window.navActive && window.navActive(); if (o) on = o; }
+  if (on !== current){ current = on; setActive(current); }
+}
+addEventListener('scroll', () => { if (!spyRaf) spyRaf = requestAnimationFrame(spyCheck); }, {passive:true});
+addEventListener('resize', spyCheck);
+addEventListener('site:entered', () => setTimeout(spyCheck, 50));
+
+// ---- cursor sits on the bottom-right handle of the box ----
+function cursorAtCorner(dx = 0, dy = 0){
+  const h = box.querySelector('.hd.br').getBoundingClientRect(), r = head.getBoundingClientRect();
+  const x = h.left - r.left + h.width / 2 - 4 + dx;
+  return {x: Math.min(x, r.width - 34 - 6), y: h.top - r.top + h.height / 2 - 3 + dy};   // whole cursor stays on screen
+}
+addEventListener('resize', () => { if (ab.classList.contains('played') && g && !box.classList.contains('sizing') && !box.classList.contains('is-name')) g.set(cursor, cursorAtCorner(14, 14)); });
+
+// ---- intro (runs once, right after ENTER) ----
+let played = false;
+if (document.fonts) document.fonts.ready.then(sizeStage);
+function intro(){
+  // wait for the font, so every size below is measured with the real text
+  if (document.fonts && document.fonts.status !== 'loaded'){ document.fonts.ready.then(intro); return; }
+  if (played) return; played = true;
+  nav.classList.add('on'); setActive(current);
+  ab.classList.add('played');
+  if (!g || reduce){ if (g) g.set(cursor, cursorAtCorner(14, 14)); return; }
+  const slots = $$('.ab-slot'), sq = $('#abSquiggle'), len = sq.getTotalLength();
+  g.set(sq, {strokeDasharray: len, strokeDashoffset: len});
+  // measure the open description box, then start with the name
+  const openW = box.offsetWidth, openH = box.offsetHeight;
+  const headEl = $('.ab-head'), descHeadH = headEl.getBoundingClientRect().height;
+  box.classList.replace('is-desc', 'is-name');
+  const nameFs = parseFloat(getComputedStyle(box).fontSize);
+  const fitFs = Math.min(nameFs * 1.25, nameFs * (innerWidth - 40) / box.offsetWidth);
+  g.set(box, {'--fs': fitFs + 'px'});
+  // lock the space above the character so it never moves while the box changes
+  headEl.style.height = Math.max(descHeadH, headEl.getBoundingClientRect().height) + 'px';
+  const follow = () => g.set(cursor, cursorAtCorner());
+  const rest = () => cursorAtCorner(14, 14);
+  const tl = g.timeline({defaults:{ease:'power3.out'}, delay:.35});
+  const nm = $('#abName');
+  let nW = 0, nH = 0;
+  tl.from(box.querySelector('.frame'), {clipPath:'inset(50% 50% 50% 50%)', duration:.6, ease:'power3.inOut'})
+    .from(box.querySelectorAll('.hd'), {scale:0, duration:.35, stagger:.06, ease:'back.out(3)'}, '-=.25')
+    .from('#abName .c', {yPercent:100, opacity:0, duration:.6, stagger:.03}, '-=.2')
+    // the character arrives together with the name
+    .from('#abChar', {yPercent:10, opacity:0, duration:1.1}, '<')
+    // cursor grabs the corner...
+    .fromTo(cursor, {...cursorAtCorner(220, 140), opacity:0}, {x:() => cursorAtCorner().x, y:() => cursorAtCorner().y, opacity:1, duration:.7, ease:'power2.inOut'}, '+=.3')
+    .to(cursor, {scale:.82, duration:.12})
+    .add(() => {                     // freeze the box at its size so it can be resized smoothly
+      nW = box.offsetWidth; nH = box.offsetHeight;
+      g.set(nm, {width: nm.offsetWidth});          // keep the same line breaks while it shrinks
+      box.classList.add('sizing');
+      g.set(box, {width:nW, height:nH});
+    })
+    // ...shrinks it until the name is gone...
+    .to(box, {width:14, height:14, duration:.8, ease:'power2.in', onUpdate(){
+      g.set(nm, {scale:Math.max(.02, box.offsetWidth / nW)}); follow(); }})
+    .to(nm, {opacity:0, duration:.2, ease:'none'}, '-=.2')
+    .add(() => {                     // ...and, without letting go, drags it open with the description
+      box.classList.replace('is-name', 'is-desc');
+      g.set('#abDesc .dw', {opacity:0, y:8});
+    })
+    .to(box, {width:openW, height:openH, duration:.95, ease:'power2.out', onUpdate:follow})
+    .to('#abDesc .dw', {opacity:1, y:0, duration:.4, stagger:.006}, '-=.75')
+    .add(() => { box.classList.remove('sizing'); g.set(box, {clearProps:'width,height'}); introDone = true; headEl.style.minHeight = headEl.style.height; headEl.style.height = ''; g.set(nm, {clearProps:'width'}); })
+    .to(cursor, {scale:1, duration:.15})
+    .to(cursor, {x:() => rest().x, y:() => rest().y, duration:.4, ease:'power2.out'})
+    .to(cursor, {opacity:() => innerWidth < 560 ? 0 : 1, duration:.3}, '<')
+    // everything else arrives together with the description
+    .addLabel('rest', '-=1.0')
+    .from('.ab-pocket', {yPercent:30, opacity:0, duration:.8, stagger:.08}, 'rest')
+    .from(slots, {yPercent:110, rotation:i => (i < 2 ? 14 : -14), scale:.7, opacity:0, duration:.9, stagger:{each:.08, from:'center'}, ease:'back.out(1.6)'}, 'rest+=.1')
+    .from('.ab-col h3, .ab-col li', {y:16, opacity:0, duration:.55, stagger:.06}, 'rest+=.1')
+    .from('#abSkillsText', {x:-12, opacity:0, duration:.5}, 'rest+=.4')
+    .to(sq, {strokeDashoffset:0, duration:.8, ease:'power2.inOut'}, 'rest+=.6')
+    .add(() => slots.forEach((s, i) => g.to(s, {y:'-=10', rotation:(i % 2 ? 1.6 : -1.6), duration:2.4 + i * .35, ease:'sine.inOut', yoyo:true, repeat:-1})));
+}
+addEventListener('site:entered', intro);
+// if the hero is not on the page (or already passed), run straight away
+if (!document.getElementById('hero')) intro();
+}
+
+/* ===== SHOWCASE ===== */
+{
+const showcaseContent = Object.assign({        // each value becomes an editable CMS field
+  button: "Click Here",
+  projects: [
+    {title: "Tanishq Box Packaging", description: "Jewellery-inspired chocolate gift box in elegant navy with intricate geometric detailing.", thumb: "assets/showcase/tanishq.webp", url: "tanishq.html"},
+    {title: "Creme Cocoa Packaging", description: "Elegant chocolate packaging with intricate mandala patterns and rich colours.", thumb: "assets/showcase/cremecocoa.webp"},
+    {title: "Puffkins Makhana Packaging", description: "Vibrant, flavour-coded makhana packaging with bold type and Indian-inspired patterns.", thumb: "assets/showcase/puffkins.webp"}
+  ]
+}, (window.SD || {}).showcase);   // Sanity content (baked in at build) replaces the defaults
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const g = window.gsap, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const P = showcaseContent.projects, N = P.length;
+const sec = $('#showcase'), screen = $('#pjScreen'), track = $('#pjTrack'), device = $('#pjDevice');
+const arrowIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+// title: on tablets and computers the last word ("Packaging") gets its own line, the rest stays together
+const titleHTML = t => { const w = t.trim().split(/\s+/); if (w.length < 2) return esc(t);
+  const last = w.pop(); return `<span class="t1">${esc(w.join(' '))}</span> <span class="t2">${esc(last)}</span>`; };
+track.innerHTML = P.map((p, i) => `<article class="pj-slide" aria-label="${i + 1} of ${N}"${i ? ' aria-hidden="true"' : ''}>
+  <div class="pj-thumb">${p.thumb ? `<img src="${esc(p.thumb)}" alt="${esc(p.title)}" loading="lazy" draggable="false">` : `<div class="pj-ph c${i % 3}">${String(i + 1).padStart(2, '0')}</div>`}</div>
+  <div class="pj-text"><span class="tz" aria-hidden="true"></span><h3>${titleHTML(p.title)}</h3><p>${esc(p.description)}</p>
+  <button class="pj-go" type="button" data-i="${i}"${i ? ' tabindex="-1"' : ''}>${esc(matchMedia('(hover:none) and (pointer:coarse)').matches ? String(showcaseContent.button).replace(/^Click\b/i, 'Tap') : showcaseContent.button)}${arrowIcon}</button></div>
+</article>`).join('');
+$('#pjDots').innerHTML = P.map(() => '<i></i>').join('');
+const slides = [...track.children], dots = [...$('#pjDots').children];
+
+// status bar shows the visitor's real time and date, like a real iPad
+function clock(){
+  const d = new Date();
+  $('#pjTime').textContent = d.toLocaleTimeString('en-GB', {hour:'numeric', minute:'2-digit', hour12:true}).replace(/\s?[ap]m$/i, '');
+  $('#pjDate').textContent = d.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'}).replace(',', '');
+}
+clock();
+// tick exactly on the minute, so it never lags behind the device clock
+(function tick(){ setTimeout(() => { clock(); tick(); }, 60000 - Date.now() % 60000 + 30); })();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) clock(); });
+// centre the battery digits by their actual ink, not the font box (digits sit high in most fonts)
+function centreBatt(){
+  const el = $('#pjBatt'), cs = getComputedStyle(el), fs = parseFloat(cs.fontSize);
+  const c = document.createElement('canvas').getContext('2d');
+  c.font = `${cs.fontWeight} ${fs}px ${cs.fontFamily}`;
+  const m = c.measureText(el.textContent);
+  if (!m.fontBoundingBoxAscent) return;
+  const A = m.fontBoundingBoxAscent, D = m.fontBoundingBoxDescent;
+  const baseline = (fs - (A + D)) / 2 + A;                       // where the baseline sits in a line-height:1 box
+  const inkMid = baseline - (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+  el.style.setProperty('--dy', (fs / 2 - inkMid).toFixed(2) + 'px');
+}
+// battery: starts at a believable level and slowly drains while the visitor stays (same on every device)
+const batt = $('.pj-batt');
+let level;
+try { level = +sessionStorage.getItem('pjBatt'); } catch(_){}
+if (!(level > 0)) level = 70 + Math.floor(Math.random() * 26);
+function drawBatt(){
+  $('#pjBatt').textContent = level;
+  batt.style.setProperty('--lvl', level + '%');
+  batt.classList.toggle('low', level < 20);
+  try { sessionStorage.setItem('pjBatt', level); } catch(_){}
+}
+drawBatt();
+if (level < 20){ level = 100; drawBatt(); }
+setInterval(() => { level--; if (level < 20) level = 100; drawBatt(); }, 120000);   // never below 20%: it 'charges' back to full
+// the status bar is drawn at a 640px design width and scaled to the screen (same as the mail's)
+const sizeStatus = () => document.querySelectorAll('.pj-screen').forEach(s => s.style.setProperty('--ss', s.offsetWidth / 640));
+sizeStatus(); addEventListener('resize', sizeStatus); if (window.ResizeObserver) new ResizeObserver(sizeStatus).observe($('#pjScreen'));
+centreBatt(); if (document.fonts) document.fonts.ready.then(centreBatt);
+addEventListener('resize', centreBatt);
+
+// depth while swiping: the thumbnail travels a little faster than the text
+const texts = slides.map(s => s.querySelector('.pj-text')), thumbs = slides.map(s => s.querySelector('.pj-thumb'));
+function parallax(){
+  if (!g || reduce) return;
+  const pos = -g.getProperty(track, 'xPercent') / 100, w = screen.clientWidth;
+  slides.forEach((s, k) => { const d = k - pos; g.set(thumbs[k], {x:d * w * .055}); });
+}
+// keep every project's text above the dots and home bar: shrink the type a little only when needed
+function fitText(){
+  const sh = screen.clientHeight, limit = $('.pj-homebar').offsetTop - 8;   // stay clear of the home bar
+  texts.forEach(t => {
+    const btn = t.querySelector('.pj-go'), bottom = () => t.offsetTop + btn.offsetTop + btn.offsetHeight;
+    let k = 1; t.style.setProperty('--k', k);
+    while (k > .8 && bottom() > limit){ k -= .04; t.style.setProperty('--k', k.toFixed(2)); }
+  });
+}
+fitText(); addEventListener('resize', fitText); if (document.fonts) document.fonts.ready.then(fitText);
+
+
+let idx = 0;
+function show(i, dir){
+  idx = Math.max(0, Math.min(N - 1, i));
+  const x = -idx * 100;
+  if (g && !reduce) g.to(track, {xPercent:x, duration:.6, ease:'power3.out', onUpdate:parallax}); else track.style.transform = `translateX(${x}%)`;
+  slides.forEach((s, k) => { s.setAttribute('aria-hidden', k !== idx); s.querySelector('.pj-go').tabIndex = k === idx ? 0 : -1; });
+  dots.forEach((d, k) => d.classList.toggle('on', k === idx));
+  $('#pjPrev').disabled = idx === 0;
+  $('#pjNext').disabled = idx === N - 1;
+  // the hands give a small tilt in the direction of the swipe, then settle
+  if (dir && g && !reduce) g.timeline().to(device, {rotation:dir * -1.4, x:dir * -6, duration:.22, ease:'power2.out'}).to(device, {rotation:0, x:0, duration:.7, ease:'elastic.out(1,.55)'});
+}
+$('#pjPrev').addEventListener('click', () => show(idx - 1, -1));
+$('#pjNext').addEventListener('click', () => show(idx + 1, 1));
+show(0);
+
+// tuck the Showcase up under About: the Pencil sits a fixed distance below the last visible thing in About
+function tuck(){ if (document.getElementById('duo')) return;
+  sec.style.marginTop = '0px';
+  const about = document.getElementById('about'); if (!about || about.offsetParent === null) return;
+  const lis = [...about.querySelectorAll('.ab-col li')].map(e => e.getBoundingClientRect().bottom);
+  const st = about.querySelector('.ab-stage').getBoundingClientRect();
+  const visible = Math.max(...lis, st.top + st.height * .8);         // the character fades out over its last fifth
+  const ar = $('#pjArt').getBoundingClientRect(), pencil = ar.top + ar.height * .019;
+  const want = innerWidth < 760 ? 44 : 56;   // a tight, even gap between About and Showcase   // calm breathing room between sections
+  sec.style.marginTop = Math.min(0, want - (pencil - visible)) + 'px';
+}
+addEventListener('resize', tuck); addEventListener('site:entered', () => setTimeout(tuck, 60));
+if (document.fonts) document.fonts.ready.then(tuck);
+new ResizeObserver(tuck).observe(document.getElementById('about'));
+
+// swipe / drag on the screen
+let sx = 0, sy = 0, dx = 0, dragging = false, moved = false, w = 1;
+screen.addEventListener('pointerdown', e => {
+  if (e.button || e.target.closest('.pj-arrow')) return;
+  dragging = true; moved = false; sx = e.clientX; sy = e.clientY; dx = 0; w = screen.clientWidth;
+  if (g) g.killTweensOf(track);
+});
+addEventListener('pointermove', e => {
+  if (!dragging) return;
+  dx = e.clientX - sx;
+  if (!moved && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(e.clientY - sy)){ moved = true; screen.classList.add('drag'); try { screen.setPointerCapture(e.pointerId); } catch(_){} }
+  if (!moved) return;
+  const atEdge = (idx === 0 && dx > 0) || (idx === N - 1 && dx < 0);
+  const off = (atEdge ? dx * .3 : dx) / w * 100;
+  if (g){ g.set(track, {xPercent:-idx * 100 + off}); parallax(); } else track.style.transform = `translateX(${-idx * 100 + off}%)`;
+});
+const end = () => {
+  if (!dragging) return; dragging = false; screen.classList.remove('drag');
+  if (!moved) return;
+  if (dx < -w * .15 && idx < N - 1) show(idx + 1, 1);
+  else if (dx > w * .15 && idx > 0) show(idx - 1, -1);
+  else show(idx);
+};
+addEventListener('pointerup', end); addEventListener('pointercancel', end);
+screen.addEventListener('click', e => { if (moved){ e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+
+// keyboard arrows while the showcase is on screen
+let inView = false;
+new IntersectionObserver(es => es.forEach(e => inView = e.isIntersecting), {threshold:.5}).observe(sec);
+addEventListener('keydown', e => {
+  if (!inView || busyZoom || zoom.classList.contains('on') || e.target.closest('input,textarea')) return;
+  if (e.key === 'ArrowRight' && idx < N - 1){ e.preventDefault(); show(idx + 1, 1); }
+  if (e.key === 'ArrowLeft' && idx > 0){ e.preventDefault(); show(idx - 1, -1); }
+});
+
+// Click Here, like opening an app on a real iPad:
+// the button presses in, the project page grows out of the thumbnail to fill the iPad screen,
+// then the view moves in towards the iPad until its screen fills the browser (hands slide out of view).
+// Back plays the same in reverse.
+const zoom = $('#pjZoom'), page = $('#pjPage'), app = $('#pjApp'), appIn = $('#pjAppIn'), art = $('#pjArt');
+const chrome = ['.pj-status', '.pj-homebar', '.pj-glass', '.pj-arrow', '.pj-dots'];
+const frame = ['.pj-hands', '.pj-shadow', '.pj-device > img:first-child'];
+let cam = null, busyZoom = false, usedKeys = false;
+const holdScroll = e => { if (busyZoom) e.preventDefault(); };
+addEventListener('wheel', holdScroll, {passive:false}); addEventListener('touchmove', holdScroll, {passive:false});
+addEventListener('keydown', e => { if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ') usedKeys = true; });
+addEventListener('pointerdown', () => usedKeys = false);
+function measure(i){
+  g.set(device, {rotation:0, x:0, y:0, scale:1});
+  const sr = screen.getBoundingClientRect(), ar = art.getBoundingClientRect(), tr = thumbs[i].getBoundingClientRect();
+  const vw = innerWidth, vh = innerHeight, S = Math.max(vw / (sr.width * .72), vh / sr.height) * 1.01;   // thumbs end up outside the window
+  const rad = parseFloat(getComputedStyle(screen).borderRadius) || 0;
+  return {S, vw, vh,
+    origin: `${sr.left - ar.left + sr.width / 2}px ${sr.top - ar.top + sr.height / 2}px`,
+    dx: vw / 2 - (sr.left + sr.width / 2), dy: vh / 2 - (sr.top + sr.height / 2),
+    thumb: {x:tr.left - sr.left, y:tr.top - sr.top, scaleX:tr.width / sr.width, scaleY:tr.height / sr.height},
+    full: {x:0, y:0, scaleX:1, scaleY:1},
+    box: {left:(sr.width - vw / S) / 2, top:(sr.height - vh / S) / 2, width:vw, height:vh, scale:1 / S}};
+}
+function openProject(i){
+  if (busyZoom || zoom.classList.contains('on')) return;
+  $('#pjPageTitle').textContent = P[i].title;
+  document.documentElement.classList.add('zoom-active');
+  if (!g || reduce){ document.documentElement.classList.add('menu-open'); zoom.classList.add('on'); g ? g.set(page, {opacity:1}) : page.style.opacity = 1; $('#pjBack').focus(); return; }
+  busyZoom = true;
+  cam = measure(i); cam.i = i;
+  appIn.innerHTML = '';
+  g.set(app, {display:'block', opacity:1, ...cam.thumb});
+  const btn = slides[i].querySelector('.pj-go');
+  const go = P[i].url;                                                                       // a finished project page: zoom into a black screen, then open it
+  if (go) g.set(app, {background:'#000'});
+  g.timeline({onComplete(){
+      if (go){ try { sessionStorage.setItem('sd:from', String(i)); } catch(e){} location.href = go; return; }
+      g.set(page, {opacity:0}); zoom.classList.add('on'); document.documentElement.classList.add('menu-open'); g.to(page, {opacity:1, duration:.35}); g.set(zoom, {clearProps:'all'});   // swap to the real page, pixel for pixel
+      g.set(art, {clearProps:'transform,transformOrigin'}); sec.classList.remove('zooming');
+      g.set(app, {display:'none'}); g.set(chrome, {clearProps:'opacity'});
+      busyZoom = false; $('#pjBack').focus({preventScroll:true});
+    }})
+    .to(btn, {scale:.93, duration:.09, ease:'power2.out'})
+    .to(btn, {scale:1, duration:.22, ease:'back.out(3)'})
+    .to(app, {...cam.full, duration:.42, ease:'power3.out', force3D:true}, '-=.16')      // white screen grows out of the thumbnail
+    .add(() => { sec.classList.add('zooming'); g.set(art, {transformOrigin:cam.origin}); }, '-=.24')
+    .to(art, {scale:cam.S, x:cam.dx, y:cam.dy, duration:.8, ease:'power2.inOut', force3D:true}, '<')   // and the view moves in at the same time
+    .to(chrome, {opacity:0, duration:.25}, '<+.1');
+}
+function closeProject(){
+  if (busyZoom || !zoom.classList.contains('on')) return;
+  const root = document.documentElement;
+  const unlock = () => { const y = scrollY; root.classList.remove('menu-open', 'zoom-active'); if (Math.abs(scrollY - y) > 1) scrollTo({top:y, behavior:'instant'}); if (usedKeys) slides[idx].querySelector('.pj-go').focus({preventScroll:true}); };
+  if (!g || reduce || !cam){ zoom.classList.remove('on'); g && g.set(page, {opacity:0}); unlock(); return; }
+  busyZoom = true;
+  g.timeline({onComplete(){
+      g.set(art, {clearProps:'transform,transformOrigin'}); sec.classList.remove('zooming');
+      g.set(app, {display:'none', opacity:1}); g.set(chrome, {clearProps:'opacity'});
+      busyZoom = false; unlock();
+    }})
+    .to(page, {opacity:0, duration:.18, ease:'power1.out'})                              // page text goes first
+    .add(() => {                                                                          // swap to the iPad's own white screen, pixel for pixel
+      const y = scrollY;                                                                  // (phones can jump to the top when the page unlocks: keep the place)
+      root.classList.remove('menu-open');
+      if (Math.abs(scrollY - y) > 1) scrollTo({top:y, behavior:'instant'});
+      cam = Object.assign(measure(cam.i), {i:cam.i});
+      g.set(app, {display:'block', opacity:1, ...cam.full});
+      g.set(chrome, {opacity:0});
+      sec.classList.add('zooming');
+      g.set(art, {transformOrigin:cam.origin, scale:cam.S, x:cam.dx, y:cam.dy});
+      zoom.classList.remove('on');
+    })
+    .to(art, {scale:1, x:0, y:0, duration:.8, ease:'power2.inOut', force3D:true})        // pull back: the hands come in from the edges, in front of the screen
+    .to(chrome, {opacity:1, duration:.3}, '-=.35')
+    .to(app, {...cam.thumb, duration:.42, ease:'power3.inOut', force3D:true}, '-=.22')     // white screen goes back into the thumbnail
+    .to(app, {opacity:0, duration:.12}, '-=.1');
+}
+track.addEventListener('click', e => { const b = e.target.closest('.pj-go'); if (b) openProject(+b.dataset.i); });
+// back from a project page: start zoomed in on the black screen and pull back out to the iPad in the hands
+addEventListener('pageshow', e => {                                                     // browser Back into a page left zoomed in: pull back out
+  if (e.persisted && cam && sec.classList.contains('zooming')){ busyZoom = false; window.pjZoomOut(cam.i); } });
+window.pjShow = i => { if (i !== idx && i >= 0 && i < N) show(i, i > idx ? 1 : -1); };
+window.pjZoomOut = i => {
+  if (!g || reduce){ return; }
+  busyZoom = true; document.documentElement.classList.add('zoom-active'); g.set(device, {rotation:0, x:0, y:0, scale:1});
+  cam = Object.assign(measure(i), {i});
+  g.set(app, {display:'block', opacity:1, background:'#000', ...cam.full});
+  g.set(chrome, {opacity:0});
+  sec.classList.add('zooming');
+  g.set(art, {transformOrigin:cam.origin, scale:cam.S, x:cam.dx, y:cam.dy});
+  g.timeline({delay:.04, onComplete(){
+      g.set(art, {clearProps:'transform,transformOrigin'}); sec.classList.remove('zooming');
+      g.set(app, {display:'none', opacity:1, clearProps:'background'}); g.set(chrome, {clearProps:'opacity'});
+      busyZoom = false; document.documentElement.classList.remove('zoom-active'); dispatchEvent(new Event('scroll'));   // menu highlights Showcase again
+    }})
+    .to(app, {opacity:0, duration:.45, ease:'power1.out'})                              // the black screen wakes up in place (it never shrinks into the iPad)
+    .to(art, {scale:1, x:0, y:0, duration:.9, ease:'power2.inOut', force3D:true}, 0)
+    .to(chrome, {opacity:1, duration:.3}, '-=.35');
+};
+$('#pjBack').addEventListener('click', closeProject);
+addEventListener('keydown', e => { if (e.key === 'Escape') closeProject(); });
+
+// entrance when it first scrolls into view, with a small nudge that hints the screen can be swiped
+if (!g || reduce) $('#pjWake').style.display = 'none';
+if (g && !reduce){
+  g.set(device, {yPercent:14, opacity:0});
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; io.disconnect();
+    g.timeline()
+      .to(device, {yPercent:0, opacity:1, duration:1.1, ease:'power3.out'})
+      .to('#pjWake', {opacity:0, duration:.7, ease:'power2.inOut'}, '-=.35')              // screen wakes up
+      .from('.pj-status', {opacity:0, duration:.4}, '<+.2')
+      .from(['.pj-slide:first-child .pj-thumb', '.pj-slide:first-child .pj-text > :not(.tz)'], {y:18, opacity:0, duration:.6, stagger:.08, ease:'power3.out'}, '<+.1')
+      .add(() => g.set('#pjWake', {display:'none'}))
+      .to(track, {xPercent:-7, duration:.45, ease:'power2.inOut', onUpdate:parallax}, '+=.3')
+      .to(track, {xPercent:0, duration:.6, ease:'elastic.out(1,.6)', onUpdate:parallax});
+  }), {threshold:.35});
+  io.observe(sec);
+}
+}
+
+</script>
+<script>window.LC_BRIDGE = true;</script>
+<script>
+(() => {
+"use strict";
+
+{
+const content = {             // each value becomes an editable CMS field
+  to: (window.SD || {}).email || "",
+  maxFileMB: 8,
+  replyNote: (window.SD || {}).replyNote || "Thanks for reaching out! I usually reply within a day or two."
+};
+const $ = s => document.querySelector(s), g = window.gsap;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const IMG = {w:1941, h:1829}, SCR = {x:181, y:135, w:1578, h:998};
+const DW = 640, DH = 405;
+const KEYS = [["Escape",208.3,1234.6,113.1,33.2],["F1",326.3,1234.6,109.2,33.2],["F2",442.4,1234.6,109.2,33.2],["F3",558.4,1234.6,109.2,33.2],["F4",674.5,1234.6,109.2,33.2],["F5",790.5,1234.6,109.2,33.2],["F6",906.6,1234.6,109.2,33.2],["F7",1022.7,1234.6,109.2,33.2],["F8",1138.7,1234.6,109.2,33.2],["F9",1254.8,1234.6,109.2,33.2],["F10",1370.8,1234.6,109.2,33.2],["F11",1486.9,1234.6,109.2,33.2],["F12",1603.0,1234.6,109.2,33.2],["LockKey",1723.9,1234.6,117.0,33.2],["Backquote",202.5,1293.1,109.2,50.8],["Digit1",319.9,1293.1,109.2,50.8],["Digit2",437.3,1293.1,109.2,50.8],["Digit3",554.7,1293.1,109.2,50.8],["Digit4",672.2,1293.1,109.2,50.8],["Digit5",789.6,1293.1,109.2,50.8],["Digit6",907.0,1293.1,109.2,50.8],["Digit7",1024.4,1293.1,109.2,50.8],["Digit8",1141.8,1293.1,109.2,50.8],["Digit9",1259.3,1293.1,109.2,50.8],["Digit0",1376.7,1293.1,109.2,50.8],["Minus",1494.1,1293.1,109.2,50.8],["Equal",1611.5,1293.1,109.2,50.8],["Backspace",1729.7,1293.1,136.5,50.8],["Tab",216.1,1349.8,156.0,50.8],["KeyQ",358.5,1349.8,109.2,50.8],["KeyW",475.1,1349.8,109.2,50.8],["KeyE",591.6,1349.8,109.2,50.8],["KeyR",708.0,1349.8,109.2,50.8],["KeyT",824.7,1349.8,109.2,50.8],["KeyY",941.3,1349.8,109.2,50.8],["KeyU",1057.8,1349.8,109.2,50.8],["KeyI",1174.2,1349.8,109.2,50.8],["KeyO",1290.9,1349.8,109.2,50.8],["KeyP",1407.5,1349.8,109.2,50.8],["BracketLeft",1524.0,1349.8,109.2,50.8],["BracketRight",1640.4,1349.8,109.2,50.8],["Backslash",1757.0,1349.8,109.2,50.8],["CapsLock",227.8,1414.2,183.4,50.8],["KeyA",383.9,1414.2,109.2,50.8],["KeyS",500.9,1414.2,109.2,50.8],["KeyD",617.9,1414.2,109.2,50.8],["KeyF",735.0,1414.2,109.2,50.8],["KeyG",852.0,1414.2,109.2,50.8],["KeyH",969.0,1414.2,109.2,50.8],["KeyJ",1086.1,1414.2,109.2,50.8],["KeyK",1203.1,1414.2,109.2,50.8],["KeyL",1320.1,1414.2,109.2,50.8],["Semicolon",1437.2,1414.2,109.2,50.8],["Quote",1554.2,1414.2,109.2,50.8],["Enter",1721.9,1414.2,206.8,50.8],["ShiftLeft",235.6,1476.7,257.5,50.8],["KeyZ",432.6,1476.7,109.2,50.8],["KeyX",550.6,1476.7,109.2,50.8],["KeyC",668.6,1476.7,109.2,50.8],["KeyV",786.6,1476.7,109.2,50.8],["KeyB",904.7,1476.7,109.2,50.8],["KeyN",1022.7,1476.7,109.2,50.8],["KeyM",1140.7,1476.7,109.2,50.8],["Comma",1258.7,1476.7,109.2,50.8],["Period",1376.7,1476.7,109.2,50.8],["Slash",1494.7,1476.7,109.2,50.8],["ShiftRight",1698.5,1476.7,253.6,50.8],["ControlLeft",182.0,1547.0,177.5,50.8],["AltLeft",356.6,1547.0,124.8,50.8],["MetaLeft",493.1,1547.0,117.0,50.8],["Space",885.2,1547.0,639.8,50.8],["MetaRight",1273.3,1547.0,113.1,50.8],["AltRight",1405.9,1547.0,120.9,50.8],["ArrowLeft",1544.4,1547.0,113.1,50.8],["ArrowRight",1780.5,1547.0,113.1,50.8],["ArrowUp",1661.5,1531.4,113.1,23.4],["ArrowDown",1661.5,1560.7,113.1,23.4]];
+const art = $('#lcArt'), tilt = $('#lcTilt'), screenEl = $('#lcScreen'), glass = $('#lcGlass'), sec = $('#connect');
+const bottom = $('#lcBottom'), backdrop = $('#lcBack'), env = $('#lcEnv'), keysEl = $('#lcKeys');
+const isPhone = () => innerWidth < 760;
+const touch = matchMedia('(pointer:coarse)').matches;
+const hoverFine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon = {
+  full:'<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  small:'<svg viewBox="0 0 24 24"><path d="M19 11h-6V5M13 11l7-7M5 13h6v6M11 13l-7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  send:'<svg viewBox="0 0 24 24"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  lock:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>',
+  aa:'<svg viewBox="0 0 24 24"><text x="1" y="18" font-size="15" font-weight="600" font-family="-apple-system,Helvetica,sans-serif" fill="currentColor">Aa</text></svg>',
+  photo:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="m4 17 5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  cam:'<svg viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+  clip:'<svg viewBox="0 0 24 24"><path d="M20 11.5 12.2 19.3a5 5 0 0 1-7.1-7.1l8-8a3.3 3.3 0 0 1 4.7 4.7l-8 8a1.7 1.7 0 0 1-2.4-2.4l7.3-7.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  scan:'<svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  ok:'<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+const clock = () => new Date().toLocaleTimeString('en-GB', {hour:'numeric', minute:'2-digit', hour12:true}).replace(/\s?[ap]m$/i, '');
+const apple = /Mac|iPhone|iPad|iPod/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent);
+const onScreenKeys = touch && !hoverFine;                  // typing on a touch screen keyboard
+const K = apple ? {enter:'return ↵', shift:'⇧ shift'} : {enter:'Enter ↵', shift:'Shift'};
+const sendHint = onScreenKeys ? 'Tap <b>↑</b> to send' : `<b>${K.enter}</b> to send · <b>${K.shift} + ${K.enter}</b> new line`;
+function sheetHTML(){
+  return `<form class="sheet" id="lcForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="company" enctype="multipart/form-data" novalidate>
+    <input type="hidden" name="form-name" value="contact">
+    <p hidden><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></p>
+    <div class="sb" aria-hidden="true"><span class="tm">${clock()}</span><span class="r"><svg width="14" height="10" viewBox="0 0 18 13"><path d="M9 12.2 11.4 9.4a3.4 3.4 0 0 0-4.8 0Z M4.2 7 5.9 8.8a4.4 4.4 0 0 1 6.2 0L13.8 7a6.9 6.9 0 0 0-9.6 0Z M1 3.8 2.7 5.6a8.9 8.9 0 0 1 12.6 0L17 3.8a11.4 11.4 0 0 0-16 0Z" fill="currentColor"/></svg><span class="bt"><b>100</b><i></i></span></span></div>
+    <div class="hd"><button type="button" class="cancel" id="lcCancel">Cancel</button><h2>New Mail</h2>
+      <button type="submit" class="send" id="lcSend" aria-label="Send">${icon.send}</button></div>
+    <div class="row"><label>To:</label><span class="chip">${esc(content.to)}${icon.lock}</span></div>
+    <div class="row" id="lcFromRow"><label for="lcFrom">From:</label><input type="email" name="email" id="lcFrom" placeholder="your@email.com" autocomplete="email" enterkeyhint="next" required><span class="err">Enter a valid email</span></div>
+    <div class="row"><label for="lcSubj">Subject:</label><input type="text" name="subject" id="lcSubj" enterkeyhint="next"></div>
+    <div class="body" id="lcBody">
+      <div class="att" id="lcAtt"><div class="ic" id="lcAttExt">file</div><div><div class="nm" id="lcAttName"></div><div class="sz" id="lcAttSize"></div></div><button type="button" class="x" id="lcAttX" aria-label="Remove attachment">×</button></div>
+      <div class="attErr" id="lcAttErr"></div>
+      <textarea name="message" id="lcMsg" placeholder="Write your message…"></textarea>
+    </div>
+    <div class="tb">
+      <button type="button" class="real" id="lcClip" aria-label="Attach a file">${icon.clip}</button>
+      <button type="button" aria-label="Text format" tabindex="-1">${icon.aa}</button>
+      <button type="button" aria-label="Photos" tabindex="-1">${icon.photo}</button>
+      <button type="button" aria-label="Camera" tabindex="-1">${icon.cam}</button>
+      <button type="button" aria-label="Scan document" tabindex="-1">${icon.scan}</button>
+      <span class="sp"></span><span class="hint">${sendHint}</span>
+      <button type="button" class="real full" id="lcFull" aria-label="Open full screen"><span class="i-full">${icon.full}</span><span class="i-small">${icon.small}</span></button>
+      <input type="file" name="attachment" id="lcFile" hidden>
+    </div>
+    <div class="done"><div class="ok">${icon.ok}</div><h3>Message sent</h3><p>${esc(content.replyNote)}</p><button type="button" id="lcAgain">New message</button></div>
+  </form>`;
+}
+screenEl.insertAdjacentHTML('afterbegin', sheetHTML());
+const sheet = $('#lcForm');
+setInterval(() => document.querySelectorAll('.sb .tm').forEach(t => t.textContent = clock()), 15000);
+// battery: starts at a believable level and drains slowly while the visitor stays — shares its level with the Showcase iPad
+let batt; try { batt = +sessionStorage.getItem('pjBatt'); } catch(_){}
+if (!(batt > 0)) batt = 70 + Math.floor(Math.random() * 26);
+function drawBatt(){
+  document.querySelectorAll('.sb .bt').forEach(b => { b.querySelector('b').textContent = batt; b.style.setProperty('--lvl', batt + '%'); b.classList.toggle('low', batt < 20); });
+  try { sessionStorage.setItem('pjBatt', batt); } catch(_){}
+}
+drawBatt();
+if (batt < 20) batt = 100;
+// with the Showcase iPad on the page it does the counting and this one follows it; on its own it counts by itself (never below 20%)
+setInterval(() => { const own = !document.getElementById('pjBatt'); let s = 0; try { s = +sessionStorage.getItem('pjBatt'); } catch(_){}
+  if (!own && s > 0) batt = s; else { batt--; if (batt < 20) batt = 100; } drawBatt(); }, 30000);
+
+// ---------- sizes ----------
+let k = 1;
+function layout(){
+  k = art.clientWidth / IMG.w;
+  art.style.setProperty('--k', k);
+  screenEl.style.setProperty('--k', k); glass.style.setProperty('--k', k); keysEl.style.setProperty('--k', k);
+  screenEl.style.setProperty('--ps', (SCR.w * k) / DW);
+}
+new ResizeObserver(layout).observe(art); layout();
+
+// ---------- keys on the drawn keyboard ----------
+const keyEl = {};
+KEYS.forEach(([code, cx, cy, w, h]) => {
+  const i = document.createElement('i');
+  i.style.cssText = `left:${(cx - w / 2) / IMG.w * 100}%;top:${(cy - h / 2) / IMG.h * 100}%;width:${w / IMG.w * 100}%;height:${h / IMG.h * 100}%`;
+  keysEl.appendChild(i); keyEl[code] = i;
+});
+// Windows / other keyboards -> the matching key on the iPad keyboard
+const alias = {ControlRight:'ControlLeft', OSLeft:'MetaLeft', OSRight:'MetaRight', NumpadEnter:'Enter', Delete:'Backspace', IntlBackslash:'Backquote',
+  Numpad0:'Digit0', Numpad1:'Digit1', Numpad2:'Digit2', Numpad3:'Digit3', Numpad4:'Digit4', Numpad5:'Digit5', Numpad6:'Digit6', Numpad7:'Digit7', Numpad8:'Digit8', Numpad9:'Digit9',
+  NumpadAdd:'Equal', NumpadSubtract:'Minus', NumpadDecimal:'Period', NumpadDivide:'Slash', NumpadMultiply:'Digit8'};
+const timers = {};
+function press(code){
+  const el = keyEl[alias[code] || code]; if (!el) return;
+  el.classList.add('on'); clearTimeout(timers[code]);
+  timers[code] = setTimeout(() => el.classList.remove('on'), 140);
+}
+// on-screen keyboards don't report physical keys, so map the typed character instead
+const charCode = c => {
+  if (/^[a-z]$/i.test(c)) return 'Key' + c.toUpperCase();
+  if (/^[0-9]$/.test(c)) return 'Digit' + c;
+  return ({' ':'Space', '.':'Period', ',':'Comma', '/':'Slash', ';':'Semicolon', "'":'Quote', '-':'Minus', '=':'Equal', '[':'BracketLeft', ']':'BracketRight', '\\':'Backslash', '`':'Backquote',
+    '@':'Digit2', '!':'Digit1', '?':'Slash', '_':'Minus', '+':'Equal', ':':'Semicolon', '"':'Quote', '#':'Digit3', '$':'Digit4', '%':'Digit5', '&':'Digit7', '*':'Digit8', '(':'Digit9', ')':'Digit0'})[c];
+};
+let lastKeydown = 0;
+sheet.addEventListener('keydown', e => { if (e.code && e.code !== 'Unidentified'){ lastKeydown = performance.now(); press(e.code); if (e.shiftKey && e.code !== 'ShiftLeft' && e.code !== 'ShiftRight') press('ShiftLeft'); } });
+sheet.addEventListener('input', e => {
+  if (performance.now() - lastKeydown < 60) return;     // already lit by keydown
+  if (e.inputType === 'deleteContentBackward') return press('Backspace');
+  if (e.inputType === 'insertLineBreak') return press('Enter');
+  if (e.data){ const c = e.data.slice(-1); const code = charCode(c); if (code){ press(code); if (/[A-Z!@#$%^&*()_+:"?]/.test(c)) press('ShiftLeft'); } }
+});
+
+// ---------- depth: entrance, mouse tilt, moving glass ----------
+let tiltX, tiltY, typing = false;
+if (g && !reduce){
+  tiltX = g.quickTo(tilt, 'rotationX', {duration:.8, ease:'power3.out'});
+  tiltY = g.quickTo(tilt, 'rotationY', {duration:.8, ease:'power3.out'});
+  if (window.LC_BRIDGE){                                   // the Showcase iPad travels down and lands here (bridge script)
+    let landed = false;
+    window.lcLanded = () => { if (!landed){ landed = true; startHover(); sheet.classList.add('ready'); } };
+    window.lcLeft = () => {};                              // the heading has its own, wider trigger in the pinned scene (stage.js)
+  } else {
+  g.set(tilt, {scale:innerWidth < 760 ? 1.16 : 1.1, y:18, opacity:0, transformOrigin:'50% 45%', force3D:true});      // starts a touch zoomed in
+  new IntersectionObserver((es, io) => es.forEach(e => { if (!e.isIntersecting) return; io.disconnect();
+    g.timeline().to(tilt, {opacity:1, duration:.3, ease:'none'}).to(tilt, {scale:1, y:0, duration:1.7, ease:'power2.out'}, 0)   // and settles back, slowly enough to see
+      .add(startHover)
+      .add(() => sheet.classList.add('ready'));
+  }), {threshold:.35}).observe(art);
+  }
+  if (hoverFine){
+    sec.addEventListener('pointermove', e => {
+      if (typing || busy) return;
+      const r = art.getBoundingClientRect();
+      const nx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width * .8)));
+      const ny = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height * .8)));
+      tiltY(nx * 3.5); tiltX(-ny * 2.5); glass.style.setProperty('--gx', (nx * 14).toFixed(1) + '%');
+    });
+    sec.addEventListener('pointerleave', () => { tiltY(0); tiltX(0); glass.style.setProperty('--gx', '0%'); });
+  }
+} else sheet.classList.add('ready');
+// while typing the iPad holds still
+sheet.addEventListener('focusin', () => { typing = true; if (tiltX){ tiltX(0); tiltY(0); } });
+sheet.addEventListener('focusout', () => setTimeout(() => { typing = sheet.contains(document.activeElement); }, 0));
+
+// ---------- tablets: while the on-screen keyboard is open, the drawn screen zooms to fill the space above it ----------
+{
+  const vv = window.visualViewport, stage = document.querySelector('.lc-stage'), fbg = document.querySelector('#lcFbg');
+  let base = vv ? vv.height : innerHeight, on = false, raf = 0, leaveT = 0, keepY = 0, B = null;
+  const kbOpen = () => vv && vv.height < base * .86;
+  const fit = () => {                                   // place the screen inside the visible area, as big as it fits
+    raf = 0; if (!on || !B) return;
+    const dy = scrollY - B.y, dx = scrollX - B.x;                 // measured once untransformed; only the scroll changes after that
+    const st = {left:B.st.left - dx, top:B.st.top - dy}, sc = {left:B.sc.left - dx, top:B.sc.top - dy, width:B.sc.width, height:B.sc.height};
+    const m = Math.max(10, Math.min(24, vv.width * .02));
+    const s = Math.min((vv.width - 2 * m) / sc.width, (vv.height - 2 * m) / sc.height, 3.2);
+    const L = vv.offsetLeft + (vv.width - sc.width * s) / 2, T = vv.offsetTop + Math.max(m, (vv.height - sc.height * s) / 2);
+    const tx = L - st.left - s * (sc.left - st.left), ty = T - st.top - s * (sc.top - st.top);
+    stage.style.transform = `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${s.toFixed(4)})`;
+  };
+  const queue = () => { if (!raf) raf = requestAnimationFrame(fit); };
+  const enter = () => {
+    if (on) return; on = true; keepY = scrollY;
+    stage.classList.remove('anim'); stage.style.transform = '';
+    B = {st:stage.getBoundingClientRect(), sc:screenEl.getBoundingClientRect(), x:scrollX, y:scrollY};
+    sec.classList.add('focus'); stage.classList.add('anim');
+    fit(); setTimeout(() => stage.classList.remove('anim'), 520);
+  };
+  const leave = () => {
+    if (!on) return; on = false;
+    stage.classList.add('anim'); sec.classList.remove('focus'); stage.style.transform = '';
+    if (Math.abs(scrollY - keepY) > 2) scrollTo({top:keepY, behavior:'smooth'});       // back to where you were
+    setTimeout(() => { if (!on) stage.classList.remove('anim'); }, 520);
+  };
+  if (vv && touch && !hoverFine){
+    vv.addEventListener('resize', () => {
+      if (!sheet.contains(document.activeElement)){ if (!on) base = Math.max(base * .5, vv.height); return; }
+      if (kbOpen()) on ? queue() : enter(); else leave();            // keyboard opened, changed size, or was hidden
+    });
+    vv.addEventListener('scroll', () => on && queue());
+    addEventListener('scroll', () => on && queue(), {passive:true});
+    addEventListener('orientationchange', () => { base = 0; setTimeout(() => { base = Math.max(base, vv.height); }, 600); });
+    sheet.addEventListener('focusin', e => {
+      if (isPhone() || sheetOpen || !e.target.matches('input,textarea')) return;
+      clearTimeout(leaveT);
+      setTimeout(() => { if (kbOpen()) on ? queue() : enter(); }, 350);  // a Magic Keyboard shows no on-screen keys, so nothing zooms
+    });
+    sheet.addEventListener('focusout', () => { leaveT = setTimeout(() => { if (!sheet.contains(document.activeElement) && !busy) leave(); }, 250); });
+    fbg.addEventListener('click', () => document.activeElement && document.activeElement.blur());
+    sec._leaveFocus = leave;
+  }
+}
+
+// ---------- tips: one at a time — a ring on the real button and a small label next to it ----------
+{
+  const tips = document.createElement('div'); tips.className = 'tips'; tips.setAttribute('aria-hidden', 'true');
+  tips.innerHTML = '<span class="tip-ring"></span><div class="tip"></div>'; sheet.appendChild(tips);
+  const ring = tips.querySelector('.tip-ring'), lab = tips.querySelector('.tip'), cap = document.querySelector('.lc-cap');
+  const m = sheet.querySelector('#lcMsg'), kbd = t => `<kbd>${t}</kbd>`, empty = () => !m.value.trim();
+  const inSheet = () => sheet.parentNode === bottom;
+  const list = [
+    {id:'type', el:'#lcMsg', when:() => empty() && !sheet.contains(document.activeElement),
+     html:() => onScreenKeys ? 'Tap here to write your message' : 'Click here &amp; start typing'},
+    {id:'send', el:'#lcSend', when:() => true,
+     html:() => onScreenKeys ? 'Tap to send your mail' : `Press ${kbd(K.enter)} to send<small>${K.shift} + ${K.enter} for a new line</small>`},
+    {id:'clip', el:'#lcClip', when:() => true, html:() => 'Attach files<small>up to 8 MB</small>'},
+    {id:'full', el:'#lcFull', when:() => !inSheet(), html:() => 'Open the mail full screen'}
+  ];
+  // where an element sits inside the sheet, in the sheet's own px
+  const box = el => { let x = 0, y = 0, e = el; while (e && e !== sheet){ x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return {x, y, w:el.offsetWidth, h:el.offsetHeight}; };
+  let cur = null;
+  function show(t){
+    cur = t;
+    const b = box(sheet.querySelector(t.el)), SW = sheet.offsetWidth;
+    lab.innerHTML = t.html(); lab.className = 'tip';
+    if (t.id === 'type'){                       // a pointer from the placeholder's start
+      ring.style.cssText = 'opacity:0';
+      lab.classList.add('up'); lab.style.setProperty('--ax', '14px');
+      lab.style.left = (b.x - 4) + 'px'; lab.style.top = (b.y + 34) + 'px';
+    } else {
+      const d = Math.max(b.w, b.h) + 8, cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+      ring.style.cssText = `left:${cx - d / 2}px;top:${cy - d / 2}px;width:${d}px;height:${d}px`;
+      const lw = lab.offsetWidth, lh = lab.offsetHeight;
+      const below = t.id === 'send', left = Math.min(Math.max(8, cx - (t.id === 'clip' ? 20 : lw - 20)), SW - lw - 8);
+      lab.classList.add(below ? 'up' : 'down'); lab.style.setProperty('--ax', (cx - left - 5) + 'px');
+      lab.style.left = left + 'px'; lab.style.top = (below ? cy + d / 2 + 9 : cy - d / 2 - lh - 9) + 'px';
+    }
+  }
+  let i = 0, timer = 0;
+  function next(){
+    clearTimeout(timer);
+    if (!onScreen && !sheetOpen){ timer = setTimeout(next, 1500); return; }
+    if (!sheet.classList.contains('ready') || sheet.classList.contains('sent') || busy){ tips.classList.remove('show'); timer = setTimeout(next, 1200); return; }
+    const pool = list.filter(t => t.when()); if (!pool.length){ timer = setTimeout(next, 1500); return; }
+    // the "start typing" tip comes first whenever it applies
+    const t = pool[i++ % pool.length];
+    tips.classList.remove('show');
+    setTimeout(() => { show(t); tips.classList.add('show'); }, 320);
+    timer = setTimeout(next, 3800);
+  }
+  // the label itself is tappable: it does what it says
+  lab.addEventListener('click', e => {
+    e.preventDefault(); e.stopPropagation(); if (!cur) return;
+    if (cur.id === 'full') $('#lcFull').click();
+    else if (cur.id === 'clip') $('#lcClip').click();
+    else if (cur.id === 'send') $('#lcSend').click();
+    else m.focus();
+  });
+  // the type tip / phone caption: hidden while writing or once there's a message, back when the message is empty again
+  const refresh = () => { if (cap) cap.classList.toggle('off', !empty()); next(); };
+  sheet.addEventListener('focusin', refresh); sheet.addEventListener('focusout', () => setTimeout(refresh, 50));
+  m.addEventListener('input', () => { if (cap) cap.classList.toggle('off', !empty()); });
+  new MutationObserver(() => setTimeout(next, 450)).observe(bottom, {childList:true});        // moved into / out of full screen
+  setTimeout(next, 2200);
+}
+
+// ---------- scroll: layers move at different speeds, like a camera moving past ----------
+if (!reduce){
+  const layers = [['#lcArt', -12], ['#lcBig', 30]].map(([q, d]) => [document.querySelector(q), d]);
+  let raf = 0;
+  const par = () => { raf = 0;
+    const r = sec.getBoundingClientRect(); const p = (innerHeight - r.top) / (innerHeight + r.height) - .5;   // -0.5 .. 0.5
+    if (Math.abs(p) > .7) return;
+    layers.forEach(([el, d]) => el && (el.style.translate = `0 ${(p * d * 2).toFixed(1)}px`));
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(par); }, {passive:true}); par();
+}
+
+// ---------- "Let's Connect": each letter rises out of its baseline, one after another ----------
+// one line on computers and iPads (more room for the iPad), two stacked lines on phones
+{
+  const GL = {"upm":1000,"cap":745,"Let's":{"parts":["M66 0V-745H221V-135H536V0Z","M815.0 12Q728.0 12 664.0 -26.5Q600.0 -65 565.0 -130.0Q530.0 -195 530.0 -274Q530.0 -356 566.5 -420.0Q603.0 -484 665.0 -521.0Q727.0 -558 805.0 -558Q870.0 -558 920.0 -537.5Q970.0 -517 1004.5 -480.0Q1039.0 -443 1057.0 -394.5Q1075.0 -346 1075.0 -289Q1075.0 -273 1073.5 -257.5Q1072.0 -242 1068.0 -231H686.0Q688.0 -210 696.0 -192Q711.0 -157 742.0 -137.5Q773.0 -118 817.0 -118Q857.0 -118 885.5 -134.0Q914.0 -150 930.0 -178L1050.0 -121Q1034.0 -81 999.5 -51.0Q965.0 -21 918.0 -4.5Q871.0 12 815.0 12ZM689.0 -341H916.0Q915.0 -354 911.0 -366Q900.0 -399 872.5 -418.5Q845.0 -438 805.0 -438Q766.0 -438 738.0 -419.0Q710.0 -400 696.0 -363Q692.0 -353 689.0 -341Z","M1376.0 6Q1277.0 6 1222.5 -47.5Q1168.0 -101 1168.0 -197V-416H1076.0V-546H1081.0Q1123.0 -546 1145.5 -567.0Q1168.0 -588 1168.0 -630V-670H1318.0V-546H1446.0V-416H1318.0V-207Q1318.0 -179 1328.0 -160.5Q1338.0 -142 1359.0 -133.0Q1380.0 -124 1411.0 -124Q1418.0 -124 1427.0 -125.0Q1436.0 -126 1446.0 -127V0Q1431.0 2 1412.0 4.0Q1393.0 6 1376.0 6Z","M1548.0 -440 1530.0 -745H1660.0L1643.0 -440Z","M1981.0 12Q1891.0 12 1824.5 -30.5Q1758.0 -73 1734.0 -145L1844.0 -197Q1865.0 -153 1901.0 -128.0Q1937.0 -103 1981.0 -103Q2013.0 -103 2030.0 -116.0Q2047.0 -129 2047.0 -152Q2047.0 -164 2041.0 -172.5Q2035.0 -181 2023.0 -188.0Q2011.0 -195 1993.0 -200L1900.0 -226Q1833.0 -245 1797.0 -287.5Q1761.0 -330 1761.0 -388Q1761.0 -439 1787.0 -477.0Q1813.0 -515 1860.0 -536.5Q1907.0 -558 1968.0 -558Q2048.0 -558 2108.5 -520.5Q2169.0 -483 2194.0 -415L2083.0 -363Q2071.0 -397 2039.5 -417.5Q2008.0 -438 1968.0 -438Q1939.0 -438 1922.5 -426.0Q1906.0 -414 1906.0 -393Q1906.0 -382 1912.0 -373.0Q1918.0 -364 1931.5 -357.0Q1945.0 -350 1965.0 -344L2052.0 -318Q2120.0 -298 2156.0 -257.5Q2192.0 -217 2192.0 -158Q2192.0 -107 2165.5 -69.0Q2139.0 -31 2092.0 -9.5Q2045.0 12 1981.0 12Z"],"width":2227},"Connect":{"parts":["M420 12Q340 12 271.5 -17.0Q203 -46 152.0 -98.0Q101 -150 72.5 -220.0Q44 -290 44 -373Q44 -456 72.0 -526.5Q100 -597 151.0 -648.5Q202 -700 270.5 -728.5Q339 -757 420 -757Q501 -757 565.5 -730.0Q630 -703 675.0 -658.0Q720 -613 739 -558L602 -492Q583 -546 535.5 -581.5Q488 -617 420 -617Q354 -617 304.0 -586.0Q254 -555 226.5 -500.5Q199 -446 199 -373Q199 -300 226.5 -245.0Q254 -190 304.0 -159.0Q354 -128 420 -128Q488 -128 535.5 -163.5Q583 -199 602 -253L739 -187Q720 -132 675.0 -87.0Q630 -42 565.5 -15.0Q501 12 420 12Z","M1048.0 12Q967.0 12 900.5 -25.0Q834.0 -62 794.5 -126.5Q755.0 -191 755.0 -273Q755.0 -356 794.5 -420.0Q834.0 -484 900.5 -521.0Q967.0 -558 1048.0 -558Q1129.0 -558 1195.0 -521.0Q1261.0 -484 1300.5 -420.0Q1340.0 -356 1340.0 -273Q1340.0 -191 1300.5 -126.5Q1261.0 -62 1195.0 -25.0Q1129.0 12 1048.0 12ZM1048.0 -123Q1089.0 -123 1119.5 -142.0Q1150.0 -161 1167.5 -195.0Q1185.0 -229 1185.0 -273Q1185.0 -317 1167.5 -350.5Q1150.0 -384 1119.5 -403.5Q1089.0 -423 1048.0 -423Q1007.0 -423 976.0 -403.5Q945.0 -384 927.5 -350.5Q910.0 -317 910.0 -273Q910.0 -229 927.5 -195.0Q945.0 -161 976.0 -142.0Q1007.0 -123 1048.0 -123Z","M1378.0 0V-546H1518.0V-480Q1537.0 -515 1572.0 -535Q1614.0 -558 1671.0 -558Q1733.0 -558 1779.5 -532.0Q1826.0 -506 1852.0 -459.5Q1878.0 -413 1878.0 -351V0H1728.0V-319Q1728.0 -351 1715.5 -374.0Q1703.0 -397 1680.5 -410.0Q1658.0 -423 1628.5 -423.0Q1599.0 -423 1576.0 -410.0Q1553.0 -397 1540.5 -374.0Q1528.0 -351 1528.0 -319V0Z","M1927.0 0V-546H2067.0V-480Q2086.0 -515 2121.0 -535Q2163.0 -558 2220.0 -558Q2282.0 -558 2328.5 -532.0Q2375.0 -506 2401.0 -459.5Q2427.0 -413 2427.0 -351V0H2277.0V-319Q2277.0 -351 2264.5 -374.0Q2252.0 -397 2229.5 -410.0Q2207.0 -423 2177.5 -423.0Q2148.0 -423 2125.0 -410.0Q2102.0 -397 2089.5 -374.0Q2077.0 -351 2077.0 -319V0Z","M2739.0 12Q2652.0 12 2588.0 -26.5Q2524.0 -65 2489.0 -130.0Q2454.0 -195 2454.0 -274Q2454.0 -356 2490.5 -420.0Q2527.0 -484 2589.0 -521.0Q2651.0 -558 2729.0 -558Q2794.0 -558 2844.0 -537.5Q2894.0 -517 2928.5 -480.0Q2963.0 -443 2981.0 -394.5Q2999.0 -346 2999.0 -289Q2999.0 -273 2997.5 -257.5Q2996.0 -242 2992.0 -231H2610.0Q2612.0 -210 2620.0 -192Q2635.0 -157 2666.0 -137.5Q2697.0 -118 2741.0 -118Q2781.0 -118 2809.5 -134.0Q2838.0 -150 2854.0 -178L2974.0 -121Q2958.0 -81 2923.5 -51.0Q2889.0 -21 2842.0 -4.5Q2795.0 12 2739.0 12ZM2613.0 -341H2840.0Q2839.0 -354 2835.0 -366Q2824.0 -399 2796.5 -418.5Q2769.0 -438 2729.0 -438Q2690.0 -438 2662.0 -419.0Q2634.0 -400 2620.0 -363Q2616.0 -353 2613.0 -341Z","M3305.0 12Q3223.0 12 3157.5 -25.5Q3092.0 -63 3053.5 -128.0Q3015.0 -193 3015.0 -274Q3015.0 -355 3053.0 -419.5Q3091.0 -484 3157.0 -521.0Q3223.0 -558 3305.0 -558Q3366.0 -558 3418.0 -537.0Q3470.0 -516 3507.0 -478.5Q3544.0 -441 3560.0 -390L3430.0 -334Q3416.0 -375 3382.5 -399.0Q3349.0 -423 3305.0 -423Q3266.0 -423 3235.5 -404.0Q3205.0 -385 3187.5 -351.0Q3170.0 -317 3170.0 -273Q3170.0 -229 3187.5 -195.0Q3205.0 -161 3235.5 -142.0Q3266.0 -123 3305.0 -123Q3350.0 -123 3383.0 -147.0Q3416.0 -171 3430.0 -212L3560.0 -155Q3545.0 -107 3508.0 -69.0Q3471.0 -31 3419.0 -9.5Q3367.0 12 3305.0 12Z","M3861.0 6Q3762.0 6 3707.5 -47.5Q3653.0 -101 3653.0 -197V-416H3561.0V-546H3566.0Q3608.0 -546 3630.5 -567.0Q3653.0 -588 3653.0 -630V-670H3803.0V-546H3931.0V-416H3803.0V-207Q3803.0 -179 3813.0 -160.5Q3823.0 -142 3844.0 -133.0Q3865.0 -124 3896.0 -124Q3903.0 -124 3912.0 -125.0Q3921.0 -126 3931.0 -127V0Q3916.0 2 3897.0 4.0Q3878.0 6 3861.0 6Z"],"width":3964}};
+  const svg = document.querySelector('#lcBigSvg'), NS = 'http://www.w3.org/2000/svg', SP = 250;
+  const mk = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent.appendChild(e); return e; };
+  const oneLine = () => !matchMedia("(max-width:760px)").matches;
+  let rows = [], mode = null;
+  function build(){
+    mode = oneLine(); svg.innerHTML = ''; rows = [];
+    const LH = 880, TOP = -GL.cap - 40;
+    const W = mode ? GL["Let's"].width + SP + GL['Connect'].width : GL['Connect'].width;
+    svg.setAttribute('viewBox', mode ? `0 ${TOP} ${W} ${GL.cap + 80}` : `0 ${TOP} ${W} ${GL.cap + LH + 60}`);
+    const defs = mk('defs', {}, svg);
+    ["Let's", 'Connect'].forEach((word, li) => {
+      const cp = mk('clipPath', {id:'lcRow' + li}, defs);
+      mk('rect', {x:-200, y:-GL.cap - 400, width:W + 400, height:GL.cap + 400 + 40}, cp);          // everything above the baseline
+      const x = mode ? (li ? GL["Let's"].width + SP : 0) : (W - GL[word].width) / 2, y = mode ? 0 : li * LH;
+      const row = mk('g', {transform:`translate(${x} ${y})`, class:'w' + li}, svg);
+      const clip = mk('g', {'clip-path':`url(#lcRow${li})`}, row);
+      rows.push(GL[word].parts.map(d => mk('path', {d}, clip)));
+    });
+    document.querySelector('#lcBig').classList.toggle('one', mode);
+  }
+  build();
+  let played = false;
+  addEventListener('resize', () => { if (oneLine() !== mode){ build(); if (!played && g && !reduce) g.set(rows.flat(), {y:900, rotation:7, transformOrigin:'0% 100%'}); } });
+  if (g && !reduce){
+    g.set(rows.flat(), {y:900, rotation:7, transformOrigin:'0% 100%'});
+    const sel = document.querySelector('#lcBig .sel'), frame = sel.querySelector('.frame'), hds = sel.querySelectorAll('.hdl');
+    g.set(frame, {scaleX:0, scaleY:.6, opacity:0}); g.set(hds, {scale:0});
+    let htl = null;
+    const make = () => g.timeline({paused:true, defaults:{duration:1.05, ease:'expo.out'}})
+      .to(rows[0], {y:0, rotation:0, stagger:.07}, 0).to(rows[1], {y:0, rotation:0, stagger:.07}, .28)
+      .to(frame, {scaleX:1, scaleY:1, opacity:1, duration:.7, ease:'power3.inOut'}, .55)                            // the selection box snaps around it, like About
+      .to(hds, {scale:1, duration:.4, ease:'back.out(3)', stagger:.05}, 1.05);
+    let dc = null;
+    const play = (delay = 1.05) => { played = true; if (!htl) htl = make(); if (htl.progress() > 0) { htl.timeScale(1).play(); return; }   // already rising or up: just make sure it finishes
+      if (dc) dc.kill(); dc = g.delayedCall(delay, () => htl.timeScale(1).play()); };   // after the iPad has settled
+    window.lcPlayHeading = play;
+    window.lcHideHeading = () => { if (dc) dc.kill(); if (htl) htl.pause().progress(0); };      // the iPad left again: the heading is put back, ready to rise again
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+      if (!window.LC_BRIDGE) new IntersectionObserver((es, io) => es.forEach(e => { if (!e.isIntersecting) return; io.disconnect(); play(); }), {threshold:.35}).observe(document.querySelector('#lcArt'));
+    });
+  }
+}
+
+// ---------- off screen = everything that loops stands still (saves battery) ----------
+let onScreen = true;
+new IntersectionObserver(es => es.forEach(e => {
+  onScreen = e.isIntersecting; sec.classList.toggle('off', !onScreen);
+  loops.forEach(t => onScreen && !sec.classList.contains('focus') ? t.resume() : t.pause());
+}), {rootMargin:'80px 0px'}).observe(sec);
+
+// ---------- the iPad hovers; its floor shadow tightens as it rises and spreads as it sinks ----------
+// (GPU transforms only — the hover starts once the entrance has finished, so the two never fight)
+const loops = [];                       // looping tweens, paused while the section is off screen
+const startHover = () => {
+  if (!g || reduce) return;
+  const floor = document.querySelector('#lcFloor'), opt = {duration:3.6, ease:'sine.inOut', yoyo:true, repeat:-1};
+  const a = g.to(tilt, {y:-9, ...opt, force3D:true});
+  const b = g.to(floor, {scaleX:.92, scaleY:.88, opacity:.7, ...opt});
+  loops.push(a, b); if (!onScreen){ a.pause(); b.pause(); }
+  new MutationObserver(() => { const f = sec.classList.contains('focus') || !onScreen; [a, b].forEach(t => f ? t.pause() : t.resume()); }).observe(sec, {attributes:true, attributeFilter:['class']});
+};
+
+// ---------- floating envelopes at different depths ----------
+{
+  const envSVG = '<svg viewBox="0 0 120 80"><rect x="1" y="1" width="118" height="78" rx="7" fill="var(--ef,#fff)" stroke="var(--eb,rgba(23,19,28,.07))"/><path d="M3 5 60 46 117 5" fill="none" stroke="var(--el,rgba(23,19,28,.12))" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 76 46 37M117 76 74 37" fill="none" stroke="var(--el2,rgba(23,19,28,.07))" stroke-width="1.4"/></svg>';
+  // [left %, top %, size (vw), rotation, depth, extra class]
+  const E = [[-1, 4, 6, -24, .5, 'far red'], [90, 5, 4.6, 22, .4, 'far'], [3, 36, 6.2, -14, .8, ''], [91, 34, 4.8, 26, .7, 'hide-m red'],
+             [-3, 70, 8.5, 30, 1.2, 'hide-m'], [89, 66, 20, -18, 1.8, 'near']];
+  const wrap = document.querySelector('#lcEnvs');
+  const els = E.map(([x, y, sz, r, d, c]) => {
+    const e = document.createElement('div'); e.className = 'fe ' + c;
+    e.style.cssText = `left:${x}%;top:${y}%;--s:clamp(${sz * 6}px,${sz}vw,${sz * 18}px);rotate:${r}deg`;
+    e.innerHTML = envSVG; wrap.appendChild(e); e._d = d; return e;
+  });
+  if (g && !reduce){
+    els.forEach((e, i) => {
+      loops.push(g.to(e, {y:`-=${8 + e._d * 10}`, rotation:(i % 2 ? 4 : -4), duration:3 + i * .45, ease:'sine.inOut', yoyo:true, repeat:-1, delay:i * .3}));
+    });
+    // a slow sideways drift on top of the bob, each at its own pace
+    els.forEach((e, i) => loops.push(g.to(e, {x:(i % 2 ? -1 : 1) * (10 + e._d * 12), duration:7 + i * 1.3, ease:'sine.inOut', yoyo:true, repeat:-1, delay:i * .7})));
+    // scroll + mouse: nearer envelopes travel further, like a camera moving past
+    let sy = 0, mx = 0, my = 0, cx = 0, cy = 0, raf = 0;
+    const tick = () => { raf = 0;
+      cx += (mx - cx) * .06; cy += (my - cy) * .06;
+      els.forEach(e => e.style.translate = `${(cx * 26 * e._d).toFixed(1)}px ${(sy * 120 * e._d + cy * 18 * e._d).toFixed(1)}px`);
+      if (Math.abs(mx - cx) > .002 || Math.abs(my - cy) > .002) raf = requestAnimationFrame(tick); };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    const scr = () => { const r = sec.getBoundingClientRect(), p = (innerHeight - r.top) / (innerHeight + r.height) - .5; if (Math.abs(p) < .7){ sy = -p; kick(); } };
+    addEventListener('scroll', scr, {passive:true}); scr();
+    if (hoverFine) sec.addEventListener('pointermove', e => { mx = -(e.clientX / innerWidth - .5); my = -(e.clientY / innerHeight - .5); kick(); });
+  }
+}
+
+// ---------- phones: compose sheet slides up from the bottom ----------
+let sheetOpen = false, busy = false, ghost = null;
+function openBottom(){
+  if (sheetOpen || busy || sheet.classList.contains('sent')) return;
+  sheetOpen = true;
+  ghost = sheet.cloneNode(true); ghost.removeAttribute('id'); ghost.classList.add('ghost'); ghost.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+  screenEl.appendChild(ghost);                          // the iPad keeps showing the mail
+  bottom.appendChild(sheet);
+  document.documentElement.classList.add('locked'); backdrop.classList.add('on');
+  if (g && !reduce) g.to(bottom, {y:0, yPercent:0, duration:.45, ease:'power3.out'}); else bottom.style.transform = 'none';
+  setTimeout(() => $('#lcFrom').focus(), 380);
+}
+function closeBottom(after){
+  if (!sheetOpen) return after && after();
+  const done = () => { if (g) g.set(bottom, {y:0}); backdrop.style.opacity = ''; fitBottom(true); screenEl.appendChild(sheet); if (ghost){ ghost.remove(); ghost = null; } sheetOpen = false; document.documentElement.classList.remove('locked'); after && after(); };
+  backdrop.classList.remove('on');
+  if (g && !reduce) g.to(bottom, {yPercent:105, duration:.38, ease:'power3.in', onComplete:done}); else { bottom.style.transform = ''; done(); }
+}
+if (g) g.set(bottom, {yPercent:105});
+screenEl.addEventListener('click', e => { if (isPhone() && !sheetOpen) { e.preventDefault(); openBottom(); } });
+backdrop.addEventListener('click', () => closeBottom());
+$('#lcFull').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); sheetOpen ? closeBottom(() => from.focus({preventScroll:true})) : openBottom(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && sheetOpen) closeBottom(); });
+
+// the grey grabber really works: drag the mail down to close it; let go early and it springs back
+{
+  let y0 = 0, t0 = 0, dy = 0, drag = false, last = [0, 0];
+  bottom.addEventListener('pointerdown', e => {
+    if (!sheetOpen || busy || e.target.closest('button,input,textarea,a,label')) return;
+    const top = bottom.getBoundingClientRect().top;
+    if (e.clientY - top > 64) return;                                   // only the grabber + title strip
+    drag = true; y0 = e.clientY; t0 = performance.now(); dy = 0; last = [e.clientY, t0];
+    bottom.setPointerCapture(e.pointerId); if (g) g.killTweensOf(bottom);
+  });
+  bottom.addEventListener('pointermove', e => {
+    if (!drag) return;
+    dy = Math.max(0, e.clientY - y0); const h = bottom.offsetHeight;
+    const v = dy < 0 ? dy * .3 : dy;
+    if (g) g.set(bottom, {y:v}); else bottom.style.translate = `0 ${v}px`;
+    backdrop.style.opacity = Math.max(0, 1 - dy / h * 1.4);
+    last = [e.clientY, performance.now(), last[0], last[1]];
+  });
+  const end = () => {
+    if (!drag) return; drag = false;
+    const v = last[2] !== undefined ? (last[0] - last[2]) / Math.max(1, last[1] - last[3]) : 0;   // px per ms
+    if (dy > bottom.offsetHeight * .22 || v > .6) closeBottom();
+    else { backdrop.style.opacity = ''; if (g) g.to(bottom, {y:0, duration:.35, ease:'back.out(1.6)'}); else bottom.style.translate = ''; }
+  };
+  bottom.addEventListener('pointerup', end); bottom.addEventListener('pointercancel', end);
+}
+// the open mail always sits above the on-screen keyboard, so its bottom bar stays visible
+function fitBottom(reset){
+  const vv = window.visualViewport;
+  if (reset || !vv || !sheetOpen || vv.height > innerHeight * .86){ bottom.style.top = bottom.style.height = bottom.style.bottom = ''; return; }
+  const gap = Math.min(36, vv.height * .04);
+  bottom.style.bottom = 'auto'; bottom.style.top = (vv.offsetTop + gap) + 'px'; bottom.style.height = (vv.height - gap) + 'px';
+}
+if (window.visualViewport){ visualViewport.addEventListener('resize', () => fitBottom()); visualViewport.addEventListener('scroll', () => fitBottom()); }
+
+// ---------- form ----------
+const from = $('#lcFrom'), fromRow = $('#lcFromRow'), file = $('#lcFile'), msg = $('#lcMsg');
+const validEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+from.addEventListener('input', () => fromRow.classList.remove('bad'));
+msg.addEventListener('input', () => $('#lcBody').classList.remove('bad'));
+function showFile(f){
+  const err = $('#lcAttErr'); err.classList.remove('on');
+  if (!f){ $('#lcAtt').classList.remove('on'); file.value = ''; return; }
+  if (f.size > content.maxFileMB * 1048576){ file.value = ''; err.textContent = `That file is ${(f.size / 1048576).toFixed(1)} MB — please attach something under ${content.maxFileMB} MB.`; err.classList.add('on'); $('#lcAtt').classList.remove('on'); return; }
+  $('#lcAttName').textContent = f.name;
+  $('#lcAttSize').textContent = f.size > 1048576 ? (f.size / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(f.size / 1024)) + ' KB';
+  $('#lcAttExt').textContent = (f.name.split('.').pop() || 'file').slice(0, 4);
+  $('#lcAtt').classList.add('on');
+}
+$('#lcClip').addEventListener('click', () => file.click());
+file.addEventListener('change', () => showFile(file.files[0]));
+$('#lcAttX').addEventListener('click', () => showFile(null));
+$('#lcCancel').addEventListener('click', () => { if (sheetOpen) closeBottom(); else { document.activeElement && document.activeElement.blur(); } });
+// plain email: copy with one tap
+{
+  const btn = $('#lcCopy'), lab = btn.querySelector('span'), addr = content.to;
+  $('#lcMailto').href = 'mailto:' + addr; $('#lcMailto').textContent = addr;
+  btn.addEventListener('click', async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(addr); ok = true; } catch(_){
+      try { const t = document.createElement('textarea'); t.value = addr; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select(); ok = document.execCommand('copy'); t.remove(); } catch(_){}
+    }
+    lab.textContent = ok ? 'Copied' : 'Copy failed'; btn.classList.toggle('ok', ok);
+    clearTimeout(btn._t); btn._t = setTimeout(() => { lab.textContent = 'Copy'; btn.classList.remove('ok'); }, 1800);
+  });
+}
+
+// ---------- unsent text is kept: leave or refresh, and it's still there when you come back ----------
+const DRAFT = 'lcDraft';
+const saveDraft = () => { try {
+  const d = {from:from.value, subject:$('#lcSubj').value, message:msg.value};
+  if (d.from || d.subject || d.message) localStorage.setItem(DRAFT, JSON.stringify(d)); else localStorage.removeItem(DRAFT);
+} catch(_){} };
+const clearDraft = () => { try { localStorage.removeItem(DRAFT); } catch(_){} };
+try { const d = JSON.parse(localStorage.getItem(DRAFT) || 'null');
+  if (d){ from.value = d.from || ''; $('#lcSubj').value = d.subject || ''; msg.value = d.message || ''; msg.dispatchEvent(new Event('input')); }
+} catch(_){}
+let draftT = 0; sheet.addEventListener('input', () => { clearTimeout(draftT); draftT = setTimeout(saveDraft, 300); });
+addEventListener('pagehide', saveDraft);
+
+$('#lcAgain').addEventListener('click', () => { sheet.reset(); showFile(null); sheet.classList.remove('sent');  from.focus({preventScroll:true}); });
+
+// Enter sends (Shift + Enter = new line). On touch keyboards: Enter moves to the next field / new line, tap ↑ to send.
+sheet.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.isComposing) return;
+  const physical = !touch || hoverFine || (e.code && e.code !== 'Unidentified' && e.code !== '');
+  if (touch && !hoverFine){
+    if (e.target === from){ e.preventDefault(); $('#lcSubj').focus(); }
+    else if (e.target.id === 'lcSubj'){ e.preventDefault(); msg.focus(); }
+    return;
+  }
+  if (e.shiftKey && e.target === msg) return;            // new line
+  e.preventDefault(); sheet.requestSubmit();
+});
+sheet.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (busy) return;
+  if (!validEmail(from.value)){ fromRow.classList.add('bad'); from.focus(); g && g.fromTo(fromRow, {x:-6}, {x:0, duration:.4, ease:'elastic.out(1,.3)'}); return; }
+  if (!msg.value.trim()){ $('#lcBody').classList.add('bad'); msg.focus(); return; }
+  busy = true; press('Enter');
+  // posts to Netlify Forms, which emails the message to Suvit
+  let sent = false;
+  try {
+    const ac = new AbortController(), to = setTimeout(() => ac.abort(), 12000);
+    const r = await fetch('/', {method:'POST', body:new FormData(sheet), signal:ac.signal});
+    clearTimeout(to); sent = r.ok;
+  } catch(_){}
+  if (!sent){
+    busy = false;
+    const h = sheet.querySelector('.hint');
+    if (h){ const old = h.innerHTML; h.innerHTML = '<b style="color:#ff6b6b">Could not send. Please try again.</b>'; setTimeout(() => { h.innerHTML = old; }, 5000); }
+    return;
+  }
+  closeBottom(() => flyAway());
+});
+function flyAway(){
+  const W = screenEl.clientWidth, H = screenEl.clientHeight;
+  const finish = () => { clearDraft(); sheet.classList.add('sent'); document.activeElement && document.activeElement.blur(); busy = false; };
+  if (!g || reduce) return finish();
+  const parts = sheet.querySelectorAll('.sb,.hd,.row,.body,.tb');
+  const ew = Math.min(W * .3, 200), eh = ew * .66, ex = (W - ew) / 2, ey = (H - eh) / 2;
+  g.set(env, {width:ew, height:eh, x:ex, y:ey, opacity:0, scale:.6, rotation:0, scaleY:1}); g.set('.lc-env .fl', {rotationX:180});
+  g.timeline({onComplete:() => g.set(env, {opacity:0})})
+    .to(parts, {scale:.45, opacity:0, duration:.45, ease:'power2.in', transformOrigin:'50% 50%'})            // the mail folds down…
+    .to(env, {opacity:1, scale:1, duration:.35, ease:'back.out(1.8)'}, '-=.15')                               // …into an envelope
+    .to('.lc-env .fl', {rotationX:0, duration:.35, ease:'power2.inOut'})                                      // flap closes
+    .to(env, {y:ey + eh * .12, scaleY:.96, duration:.18, ease:'power2.out'}, '+=.1')                          // a small dip, like winding up
+    .to(env, {y:-eh * 1.4, scaleY:1.12, scale:.9, rotation:-3, duration:.62, ease:'power2.in'})               // whoosh out through the top of the screen
+    .add(() => { g.set(parts, {clearProps:'all'}); finish();
+      g.from(sheet.querySelectorAll('.done .ok, .done h3, .done p, .done button'), {y:18, opacity:0, duration:.5, stagger:.07, ease:'power3.out'}); }, '+=.12');
+
+}
+}
+
+})();
+
+</script>
+<script>
+// Showcase → Let's Connect, rebuilt as one pinned scene.
+// One real iPad the whole way: the hands let go, the project gives way to "Liked what you saw?" and
+// "Let's make the next one together.", a solid keyboard rises from below to meet the iPad, the mail opens,
+// and "Let's Connect" appears. The scene is held still by the browser (position:sticky); scrolling only sets
+// how far along the story is, so nothing can lag behind the scroll or shake.
+(() => {
+"use strict";
+const $ = q => document.querySelector(q);
+const duo = $('#duo'), pin = duo && duo.querySelector('.duo-pin');
+if (!pin) return;
+const pj = $('#showcase'), pjDev = $('#pjDevice'), pjScr = $('#pjScreen'), pjArt = $('#pjArt');
+const lc = $('#connect'), tilt = $('#lcTilt'), lcScr = $('#lcScreen'), padL = $('#lcPad'), kbL = $('#lcKb'), floor = $('#lcFloor'), envs = $('#lcEnvs');
+const form = $('#lcForm'), hands = pj.querySelector('.pj-hands'), shade = pj.querySelector('.pj-shadow');
+const content = [...pjScr.querySelectorAll('.pj-track,.pj-dots,.pj-status,.pj-homebar,.pj-arrow')];
+const nav = $('.nav'), about = $('#about');
+const g = window.gsap, fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (p, a, b) => clamp((p - a) / (b - a));
+const io3 = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const out3 = t => 1 - Math.pow(1 - t, 3);
+
+// the words shown on the screen while it travels
+const cover = document.createElement('div'); cover.className = 'st-cover'; cover.setAttribute('aria-hidden', 'true');
+cover.innerHTML = '<p>Liked what you saw?</p><p>Let’s make the <em>next one</em> together.</p>';
+lcScr.insertBefore(cover, lcScr.firstChild);
+const [m1, m2] = cover.children;
+
+// the Let's Connect iPad shows the date beside the time, like the Showcase iPad
+const dateTxt = () => new Date().toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'}).replace(',', '');
+const addDate = () => lc.querySelectorAll('.sb .tm').forEach(t => {
+  let d = t.nextElementSibling;
+  if (!d || !d.classList.contains('dt')){ d = document.createElement('span'); d.className = 'dt'; t.after(d);
+    const l = document.createElement('span'); l.className = 'l'; t.before(l); l.append(t, d); }
+  d.textContent = dateTxt();
+});
+addDate(); setInterval(addDate, 15000);
+
+// ---------- layout (measured from layout boxes, never from moving things) ----------
+const off = (el, anc) => { let x = 0, y = 0; while (el && el !== anc){ x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return {x, y}; };
+let G = null, R = 1;
+function layout(){
+  duo.style.setProperty('--navh', (nav ? nav.offsetHeight : 70) + 'px');
+  const H = pin.offsetHeight;
+  // the iPad is made as big as the screen allows: heading + iPad + keyboard + email line fill the scene exactly
+  const big = fine && innerWidth > 1024;                                        // PC and laptop: a slightly bigger iPad
+  duo.classList.toggle('big', big);
+  { const plainEl = lc.querySelector('.lc-plain'), pt = pin.getBoundingClientRect().top;
+    const need = A => { duo.style.setProperty('--lcaw', A + 'px'); return plainEl.getBoundingClientRect().bottom - pin.getBoundingClientRect().top + (big ? 6 : 14); };
+    const h0 = need(400), h1 = need(700), k = (h1 - h0) / 300;
+    const maxW = innerWidth <= 760 ? innerWidth - 40 : Math.min(1100, innerWidth * .8);
+    duo.style.setProperty('--lcaw', Math.max(240, Math.min(maxW, 400 + (H - h0) / k)).toFixed(1) + 'px'); }
+  R = Math.round(innerHeight * (innerWidth <= 760 ? 1.5 : 1.8));   // how much scrolling the story takes
+  duo.style.height = (H + R) + 'px';
+  // Showcase rests with its Pencil a short, even gap below the last thing in About (About peeks in above it)
+  if (about){
+    duo.style.marginTop = '0px';
+    const sy = scrollY, lis = [...about.querySelectorAll('.ab-col li')].map(e => e.getBoundingClientRect().bottom + sy);
+    const st = about.querySelector('.ab-stage'), sr = st.getBoundingClientRect();
+    const visible = Math.max(...lis, sr.top + sy + sr.height * .8);
+    const duoTop0 = about.offsetTop + about.offsetHeight;
+    const pencil = duoTop0 + H - pjArt.offsetHeight + pjArt.offsetHeight * .019;
+    const want = innerWidth <= 760 ? 96 : 140;   // clear breathing room between About and Showcase
+    duo.style.marginTop = Math.min(0, want - (pencil - visible)) + 'px';
+  }
+  const Q = off(pjScr, pin), qw = pjScr.offsetWidth;
+  const P = off(padL, pin); P.y -= tilt.offsetHeight * .026;                // (the keyboard art sits 2.6% up, in CSS)
+  const S = off(lcScr, padL), sw = lcScr.offsetWidth;
+  const padImg = padL.querySelector('.ly'), kbImg = kbL.querySelector('.ly');
+  const s0 = qw / sw;
+  G = {s0, X0:Q.x - P.x - s0 * S.x, Y0:Q.y - P.y - s0 * S.y,
+       padB:padImg.offsetTop + padImg.offsetHeight,
+       kOff:Math.max(40, H - (P.y + kbImg.offsetTop) + 30),                  // far enough to start below the screen
+       scrH:lcScr.offsetHeight};
+  cover.style.fontSize = (sw * .05671) + 'px';
+  frame();
+}
+
+// ---------- where the visitor is in the story ----------
+const ends = () => { const top = duo.getBoundingClientRect().top + scrollY; return [top, top + R]; };
+const progress = () => { const [a] = ends(); return clamp((scrollY - a) / R); };
+
+// the hover loop of the landed iPad waits while the story is playing
+function hover(on){
+  if (!g) return;
+  [...g.getTweensOf(tilt), ...g.getTweensOf(floor)].filter(t => t.repeat() === -1).forEach(t => on ? t.resume() : t.pause());
+  if (!on) g.set(tilt, {y:0, rotationX:0, rotationY:0});
+}
+
+let landed = false, raf = 0, headUp = false;
+function frame(){
+  raf = 0; if (!G) return;
+  if (landed && (lc.classList.contains('focus') || document.documentElement.classList.contains('locked'))) return;   // typing: the story holds still
+  const p = progress();
+  duo.classList.toggle('moving', p > .045);   // taps work until the hands start letting go
+
+  // 1. the hands let go where they are (no sliding: their cut edges stay hidden), their shadow lifts
+  const h = out3(seg(p, .05, .15));
+  hands.style.opacity = 1 - h; hands.style.translate = `0 ${(h * 2).toFixed(2)}%`;
+  shade.style.opacity = 1 - seg(p, .03, .1);
+  // 2. the project steps back to a clean white screen
+  const c = seg(p, .07, .17);
+  content.forEach(n => { n.style.opacity = 1 - c; n.style.filter = c ? `blur(${(c * 5).toFixed(1)}px)` : ''; });
+
+  // 3. on a white screen the Showcase iPad hands over to the Let's Connect iPad: same render, same spot, same size
+  const swapped = p >= .18;
+  pjDev.style.visibility = swapped ? 'hidden' : '';
+  padL.style.opacity = swapped ? 1 : 0;
+
+  // 4. the words
+  const a1 = seg(p, .19, .26), b1 = seg(p, .38, .43), a2 = seg(p, .43, .5);
+  m1.style.opacity = a1 * (1 - b1); m1.style.transform = `translateY(${((1 - out3(a1)) * 25 - b1 * 15).toFixed(1)}%)`;
+  m2.style.opacity = a2;           m2.style.transform = `translateY(${((1 - out3(a2)) * 25).toFixed(1)}%)`;
+
+  // 5. the iPad travels to its place; the keyboard rises from below and meets it, never in front of it
+  const t = io3(seg(p, .24, 1));
+  const s = G.s0 + (1 - G.s0) * t, X = G.X0 * (1 - t), Y = G.Y0 * (1 - t);
+  const iBot = Y + (s - 1) * G.padB;                                       // how far the iPad's bottom still is from home
+  const kb = Math.max((1 - io3(seg(p, .32, .97))) * G.kOff, iBot);
+  if (p < .999){
+    padL.style.transform = `translate(${X.toFixed(2)}px,${Y.toFixed(2)}px) scale(${s.toFixed(5)})`;
+    kbL.style.transform = `translateY(${kb.toFixed(2)}px)`;
+    floor.style.translate = `0 ${kb.toFixed(2)}px`; floor.style.opacity = (seg(p, .7, 1) * .9).toFixed(3);
+  } else { padL.style.transform = kbL.style.transform = floor.style.translate = floor.style.opacity = ''; }
+  envs.style.opacity = seg(p, .5, .9).toFixed(3);
+
+  // 6. the mail slides up over the words
+  const ml = io3(seg(p, .6, .84));
+  if (form && form.parentNode === lcScr) form.style.translate = p < .999 ? `0 ${((1 - ml) * G.scrH).toFixed(1)}px` : '';
+  cover.style.display = p < .999 ? '' : 'none';
+
+  // 7a. the heading: rises once the iPad is (almost) home, and is only put back after scrolling clearly away.
+  //     The wide gap stops touch scrolling / the iPad toolbar resizing from stopping it half-way.
+  if (p >= .99 && !headUp){ headUp = true; window.lcPlayHeading && window.lcPlayHeading(.1); }
+  else if (p < .85 && headUp){ headUp = false; window.lcHideHeading && window.lcHideHeading(); }
+  // 7. landed: everything becomes usable; scrolling back up undoes it
+  if (p >= .999 && !landed){
+    landed = true; duo.classList.remove('wait');
+    window.lcLanded && window.lcLanded(); hover(true);
+  } else if (p < .985 && landed){
+    landed = false; duo.classList.add('wait');
+    window.lcLeft && window.lcLeft(); hover(false);
+  } else if (!landed) duo.classList.add('wait');
+}
+const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+
+// ---------- menu ----------
+window.navTarget = sec => sec === 'showcase' ? Math.round(ends()[0]) : sec === 'connect' ? Math.round(ends()[1]) : null;
+// the menu follows the story: About until the Showcase iPad reaches the middle of the screen, Showcase while
+// the project is shown and the hands let go, Let's Connect as soon as the keyboard rises to meet the iPad
+window.navActive = () => {
+  if (pjDev.getBoundingClientRect().top > innerHeight * .5 && progress() === 0) return 'about';
+  return progress() < .3 ? 'showcase' : 'connect';
+};
+
+// ---------- Click Here: first bring the whole Showcase iPad into view, then the zoom plays (as on the main site) ----------
+// Zooming from a half-shown iPad would spill outside the scene (and phones then jump to the top of the page).
+let zoomGlide = false;
+pjScr.addEventListener('click', e => {
+  const btn = e.target.closest('.pj-go'); if (!btn || btn._go) return;
+  const a = Math.round(ends()[0]), d = a - scrollY;
+  if (Math.abs(d) < 3) return;                                     // already in place: let the zoom run
+  e.preventDefault(); e.stopPropagation();
+  if (zoomGlide) return; zoomGlide = true;
+  const done = () => { zoomGlide = false; btn._go = true; btn.click(); btn._go = false; };
+  if (!g){ scrollTo({top:a, behavior:'instant'}); return done(); }
+  const o = {y:scrollY};
+  g.to(o, {y:a, duration:Math.min(.7, Math.max(.35, Math.abs(d) / 1100)), ease:'power2.inOut',
+    onUpdate:() => scrollTo({top:Math.round(o.y), behavior:'instant'}), onComplete:done});
+}, true);
+
+// ---------- computers only: never rest on a half-shown iPad (phones are never taken over) ----------
+if (fine){
+  let snapT = 0, snapping = false, lastY = scrollY, dir = 1, navUntil = 0;
+  // a menu click (or the footer's Esc) is already taking the page somewhere: don't step in on the way
+  document.addEventListener('click', e => { if (e.target.closest('.nav a, .ft a, .fk.esc')) navUntil = performance.now() + 2600; }, true);
+  const snap = () => {
+    if (performance.now() < navUntil) return;
+    if (snapping || zoomGlide || document.documentElement.classList.contains('zoom-active')) return;
+    const [a, b] = ends(), sy = scrollY, r = pjScr.getBoundingClientRect(), p = progress();
+    let to = null;
+    if (dir > 0 && sy < a - 2 && r.top < innerHeight - 40 && r.bottom > innerHeight) to = a;   // the Showcase iPad cut off at the bottom
+    else if (dir > 0 && p > .9 && p < .999) to = b;                                            // almost landed: finish the landing
+    if (to == null) return;
+    snapping = true; scrollTo({top:Math.round(to), behavior:'smooth'});
+    setTimeout(() => { snapping = false; lastY = scrollY; }, 900);
+  };
+  addEventListener('scroll', () => {
+    if (snapping) return;
+    const y = scrollY; if (y !== lastY) dir = y > lastY ? 1 : -1; lastY = y;
+    clearTimeout(snapT); snapT = setTimeout(snap, 180);
+  }, {passive:true});
+}
+
+duo.classList.add('wait');
+addEventListener('scroll', kick, {passive:true});
+addEventListener('resize', () => requestAnimationFrame(layout));
+addEventListener('site:entered', () => setTimeout(layout, 80));
+if (document.fonts) document.fonts.ready.then(layout);
+addEventListener('load', layout);
+if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(layout)).observe(about || document.body);
+layout();
+})();
+
+</script>
+<script>
+// Footer: text on the left, Suvit climbing out of the Esc key on the right.
+// It fades in when it arrives; the Esc key (in the picture, or on the keyboard) goes back to the start.
+(() => {
+"use strict";
+const ft = document.getElementById('footer'), escBtn = document.getElementById('fs2Esc');
+if (!ft) return;
+new IntersectionObserver(es => es.forEach(e => {
+  if (e.intersectionRatio >= .25) ft.classList.add('on'); else if (!e.isIntersecting) ft.classList.remove('on');
+}), {threshold:[0, .25]}).observe(ft);
+let going = false;
+function goTop(){
+  if (going) return; going = true;
+  const home = document.querySelector('.nav a[data-go="top"]');
+  if (home) home.click(); else scrollTo({top:0, behavior:'smooth'});
+  setTimeout(() => { going = false; }, 1200);
+}
+escBtn.addEventListener('click', goTop);
+ft.querySelector('.fs2-logo').addEventListener('click', e => { e.preventDefault(); goTop(); });
+const busy = () => { const h = document.documentElement; return h.classList.contains('menu-open') || h.classList.contains('zoom-active') || h.classList.contains('locked') || document.querySelector('.lc.focus'); };
+addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || busy() || e.target.closest('input,textarea')) return;
+  const r = ft.getBoundingClientRect(); if (r.top < innerHeight * .6 && r.bottom > 0) goTop();
+});
+// tall screens: Let's Connect leaves empty space under its email line; the footer moves up into it
+function tuckUp(){
+  const pin = document.querySelector('.duo-pin'), plain = document.querySelector('#connect .lc-plain');
+  if (!pin || !plain) return;
+  const gap = pin.getBoundingClientRect().bottom - plain.getBoundingClientRect().bottom - 48;
+  ft.style.marginTop = gap > 0 ? -gap + 'px' : '';
+}
+addEventListener('load', tuckUp); setTimeout(tuckUp, 1500); addEventListener('resize', () => setTimeout(tuckUp, 120));
+// the top menu: no section highlighted in the footer
+const before = window.navActive;
+window.navActive = () => ft.getBoundingClientRect().top <= innerHeight * .55 ? 'footer' : (before ? before() : null);
+})();
+
+</script>
+<script>
+/* ===== COMING BACK FROM A PROJECT PAGE ===== */
+// a project page leaves a note (where to land, which slide, whether to zoom back out of the iPad);
+// links like index.html#connect work too. Either way the Press Enter hero is skipped.
+{
+let r = null;
+try { r = JSON.parse(sessionStorage.getItem('sd:return') || 'null'); sessionStorage.removeItem('sd:return'); } catch(e){}
+const h = location.hash.slice(1);
+if (!r && ['about', 'showcase', 'connect'].includes(h)) r = {to:h};
+// clean addresses (/about-me, /showcase, /lets-connect) open their section directly
+const P = (window.SD || {}).paths || {}, path = location.pathname.replace(/^\/+|\/+$/g, '');
+if (!r && path) for (const k in P) if (P[k] === path) r = {to:k};
+if (r && window.sdEnter){
+  window.sdEnter(); document.documentElement.dataset.entered = '1';
+  const run = () => {
+    const sec = document.getElementById(r.to), nav = document.querySelector('#nav');
+    const c = window.navTarget && window.navTarget(r.to);
+    const top = c != null ? c : r.to === 'about' || !sec ? 0 : sec.getBoundingClientRect().top + scrollY - (nav ? nav.offsetHeight : 0) + 4;
+    scrollTo({top, behavior:'instant'});
+    if (r.slide != null && window.pjShow) window.pjShow(r.slide);
+    if (r.zoom != null && window.pjZoomOut){                       // under the black cover: let the page settle, then lift the cover as the zoom-out starts
+      setTimeout(() => { window.pjZoomOut(r.zoom); requestAnimationFrame(() => document.documentElement.classList.remove('sd-black')); }, 60);
+    } else document.documentElement.classList.remove('sd-black');
+    if (location.hash) history.replaceState(null, '', location.pathname);
+    dispatchEvent(new Event('scroll'));
+    document.documentElement.classList.remove('sd-return');
+  };
+  // go as soon as the page and the showcase code are ready (no fixed waiting), but never wait more than 1.5 s
+  const t0 = performance.now();
+  (function wait(){
+    const ok = document.readyState === 'complete' && (r.zoom == null || window.pjZoomOut) && (!document.fonts || document.fonts.status === 'loaded');
+    if (ok || performance.now() - t0 > 1500) setTimeout(run, 60); else requestAnimationFrame(wait);
+  })();
+} else document.documentElement.classList.remove('sd-return', 'sd-black');
+}
+
+</script>
+<form name="contact" method="POST" data-netlify="true" netlify-honeypot="company" enctype="multipart/form-data" hidden aria-hidden="true"><input type="hidden" name="form-name" value="contact"><input name="company"><input type="email" name="email"><input name="subject"><textarea name="message"></textarea><input type="file" name="attachment"></form>
+</body>
+</html>

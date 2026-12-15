@@ -1,0 +1,70 @@
+// Netlify build: pull the PUBLISHED content from Sanity and bake it into the pages.
+// If Sanity can't be reached, the last saved copy (cms/snapshot.json) is used, so a build never breaks the site.
+import {parseHTML} from 'linkedom';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {renderHome, renderProject, paths, hasPage, slugOf, PROJECT_ID, DATASET} from './render.mjs';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const OUT = path.join(ROOT, 'dist');
+const SITE = (process.env.URL || 'https://suvit-portfolio.netlify.app').replace(/\/$/, '');
+const QUERY = `{"home": *[_id == "homePage"][0], "settings": *[_id == "siteSettings"][0], "projects": *[_type == "project" && !(_id in path("drafts.**"))]{..., "palette": showcaseImage.asset->metadata.palette}}`;
+
+async function fetchContent() {
+  const url = `https://${PROJECT_ID}.api.sanity.io/v2024-01-01/data/query/${DATASET}?query=${encodeURIComponent(QUERY)}&perspective=published`;
+  const r = await fetch(url, {signal: AbortSignal.timeout(20000)});
+  if (!r.ok) throw new Error('Sanity answered ' + r.status);
+  const {result} = await r.json();
+  if (!result || !result.home) throw new Error('No content in Sanity yet');
+  return result;
+}
+
+const SKIP = new Set(['dist', 'node_modules', 'studio', 'README.md', '.git', '.netlify', 'templates', 'cms', 'tanishq.html', 'package.json', 'package-lock.json', 'netlify.toml']);
+async function copyStatic(from, to) {
+  await fs.mkdir(to, {recursive: true});
+  for (const e of await fs.readdir(from, {withFileTypes: true})) {
+    if (from === ROOT && (SKIP.has(e.name) || e.name.startsWith('.'))) continue;
+    const a = path.join(from, e.name), b = path.join(to, e.name);
+    if (e.isDirectory()) await copyStatic(a, b); else await fs.copyFile(a, b);
+  }
+}
+const page = async (file) => parseHTML(await fs.readFile(path.join(ROOT, file), 'utf8')).document;
+const html = (doc) => '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+
+let data, source = 'Sanity';
+try { data = await fetchContent(); await fs.writeFile(path.join(ROOT, 'cms', 'snapshot.json'), JSON.stringify(data, null, 1)); }
+catch (e) { console.warn('⚠ Using the saved copy:', e.message); data = JSON.parse(await fs.readFile(path.join(ROOT, 'cms', 'snapshot.json'), 'utf8')); source = 'saved copy'; }
+
+await fs.rm(OUT, {recursive: true, force: true});
+await copyStatic(ROOT, OUT);
+const ctx = {...data, site: SITE};
+const P = paths(data.settings || {});
+
+// main page
+await fs.writeFile(path.join(OUT, 'index.html'), html(renderHome(await page('index.html'), ctx)));
+// one page per ready project, at its own address
+const ready = (data.projects || []).filter((p) => hasPage(p) && slugOf(p));
+for (const p of ready) {
+  const dir = path.join(OUT, slugOf(p));
+  await fs.mkdir(dir, {recursive: true});
+  await fs.writeFile(path.join(dir, 'index.html'), html(renderProject(await page('templates/project.html'), {...ctx, project: p})));
+}
+// addresses: the main page's sections, old project addresses forwarded to new ones
+const lines = [`/${P.about}  /index.html  200`, `/${P.showcase}  /index.html  200`, `/${P.connect}  /index.html  200`];
+for (const p of ready) {
+  for (const old of p.oldSlugs || []) if (old && old !== slugOf(p)) lines.push(`/${old}  /${slugOf(p)}  301`);
+}
+const tanishq = ready.find((p) => p._id === 'project-tanishq'); if (tanishq) lines.push(`/tanishq.html  /${slugOf(tanishq)}  301`);
+await fs.writeFile(path.join(OUT, '_redirects'), lines.join('\n') + '\n');
+// for Google: a list of the pages, and a note that crawling is welcome
+const today = new Date().toISOString().slice(0, 10);
+const pages = [SITE + '/', ...ready.map((p) => `${SITE}/${slugOf(p)}`)];
+await fs.writeFile(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+await fs.writeFile(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /preview.html\n\nSitemap: ${SITE}/sitemap.xml\n`);
+// draft preview needs the templates and the renderer in the browser
+await fs.mkdir(path.join(OUT, '_tpl'), {recursive: true});
+await fs.copyFile(path.join(ROOT, 'templates', 'project.html'), path.join(OUT, '_tpl', 'project.html'));
+await fs.copyFile(path.join(ROOT, 'index.html'), path.join(OUT, '_tpl', 'index.html'));
+await fs.mkdir(path.join(OUT, 'cms'), {recursive: true});
+await fs.copyFile(path.join(ROOT, 'cms', 'render.mjs'), path.join(OUT, 'cms', 'render.mjs'));
+console.log(`✓ Built from ${source}: main page + ${ready.length} project page(s): ${ready.map((p) => '/' + slugOf(p)).join(', ')}`);

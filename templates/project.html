@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en" class="play"><head><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tanishq Diamond Box — Suvit Dashora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ================= FOOTER: text on the left, Suvit climbing out of the Esc key on the right ================= */
+.fs2{position:relative;z-index:2;background:#fff;color:#17131c;font-family:"Plus Jakarta Sans",sans-serif;overflow:hidden;overflow:clip}
+.fs2-in{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-areas:'a b' 'c b';grid-template-rows:1fr auto;align-items:end;min-height:min(100svh,880px);max-width:1600px;margin:0 auto;padding:clamp(90px,12vh,120px) 0 0 clamp(24px,6vw,96px)}
+.fs2-copy{position:relative;z-index:2;grid-area:a}
+.fs2-end{grid-area:c;padding-bottom:clamp(30px,6vh,60px)}
+.fs2-art{grid-area:b}
+.fs2-kick{margin:0 0 14px;font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#c02324}
+.fs2-title{margin:0;font-weight:800;font-size:clamp(46px,5.4vw,92px);line-height:.98;letter-spacing:-.045em}
+.fs2-title em{font-style:normal;color:#c02324}
+.fs2-sub{margin:20px 0 0;font-size:clamp(16px,1.35vw,20px);font-weight:500;color:#6e6874;max-width:36ch;line-height:1.45}
+.fs2-social{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
+.fs2-social a{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px 0 7px;border-radius:999px;border:1px solid #e7e3ea;background:#fff;font-size:15px;font-weight:600;color:#2b2630;transition:border-color .2s,color .2s,transform .2s}
+.fs2-social a:hover{border-color:#c02324;color:#c02324;transform:translateY(-2px)}
+.fs2-social b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#17131c;color:#fff;font-size:12px;font-weight:800}
+.fs2-social a:hover b{background:#c02324}
+.fs2-social b.ig svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2.2}
+.fs2-social b.ig svg .dot{fill:#fff;stroke:none}
+.fs2-hint{display:flex;align-items:center;gap:12px;margin:clamp(30px,5vh,56px) 0 0;font-size:15px;color:#8a8490;font-weight:500}
+.fs2-hint kbd{font:700 13px/1 "Plus Jakarta Sans",sans-serif;padding:8px 11px 7px;border-radius:8px;background:linear-gradient(#ecebfd,#cfccf6);color:#5b55a8;box-shadow:0 3px 0 #9d98e2}
+.fs2-hint .m{display:none}
+@media (hover:none),(pointer:coarse){.fs2-hint .pc{display:none}.fs2-hint .m{display:inline}}
+.fs2-sign{display:flex;align-items:center;gap:16px;margin:18px 0 0;padding-top:18px;border-top:1px solid #eeeaf0;max-width:440px}
+.fs2-sign p{margin:0;font-size:14px;color:#9a94a0}
+.fs2-logo{font-weight:800;font-size:26px;letter-spacing:-.04em;color:#17131c}
+.fs2-logo i{font-style:normal;color:#c02324}
+/* the render: anchored to the bottom-right corner, running off the edge like in the artwork */
+.fs2-art{position:relative;align-self:end;margin-right:calc(-1 * max(0px, (100vw - 1600px) / 2));line-height:0}
+.fs2-art img{display:block;width:100%;height:auto}
+.fs2-esc{position:absolute;left:38.6%;top:35%;width:35.9%;height:24%;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+.fs2-esc:focus-visible{outline:2px solid #c02324;outline-offset:4px;border-radius:14px}
+/* a calm entrance: the words rise in, the render settles up */
+.fs2 .fs2-copy>*{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.fs2 .fs2-art{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.fs2.on .fs2-copy>*,.fs2.on .fs2-art{opacity:1;transform:none}
+.fs2.on .fs2-copy>:nth-child(2){transition-delay:.08s}.fs2.on .fs2-copy>:nth-child(3){transition-delay:.16s}
+.fs2.on .fs2-copy>:nth-child(4){transition-delay:.24s}.fs2.on .fs2-copy>:nth-child(5){transition-delay:.32s}.fs2.on .fs2-copy>:nth-child(6){transition-delay:.4s}
+.fs2.on .fs2-art{transition-delay:.15s}
+@media (prefers-reduced-motion:reduce){.fs2 .fs2-copy>*,.fs2 .fs2-art{opacity:1;transform:none;transition:none}}
+/* phones and narrow screens: words on top, the render below, full width */
+@media (max-width:900px){
+  .fs2-in{grid-template-columns:1fr;grid-template-areas:'a' 'c' 'b';grid-template-rows:auto;min-height:0;padding:84px 0 0}
+  .fs2-copy{padding:0 22px 10px;text-align:center;display:flex;flex-direction:column;align-items:center}
+  .fs2-end{padding:6px 22px 6px}
+  .fs2-sub{max-width:28ch}
+  .fs2-social{justify-content:center}
+  .fs2-hint{margin-top:0}
+  .fs2-sign{margin-top:14px}
+  .fs2-art{margin:6px 0 0;margin-right:0}
+}
+/* phones: the three socials on one line, the sign-off on one line */
+@media (max-width:600px){
+  .fs2-social{flex-wrap:nowrap;gap:7px;margin-top:20px}
+  .fs2-social a{height:38px;gap:6px;padding:0 11px 0 5px;font-size:clamp(12px,3.4vw,14px)}
+  .fs2-social b{width:27px;height:27px;font-size:10.5px}
+  .fs2-social b.ig svg{width:14px;height:14px}
+  .fs2-sign{gap:10px;justify-content:center}
+  .fs2-sign p{font-size:clamp(10.5px,3vw,13px);white-space:nowrap}
+  .fs2-logo{font-size:20px}
+  .fs2-hint{gap:8px;font-size:clamp(11.5px,3.4vw,14px);white-space:nowrap;justify-content:center}
+  .fs2-hint kbd{padding:6px 8px 5px;font-size:11px}
+}
+
+/* ================= Project page template (Apple black) — Tanishq Diamond Box ================= */
+:root{--bg:#0b0b0d;--ink:#f5f5f7;--mute:#8e8e93;--line:rgba(255,255,255,.09);--acc:#2f7fae;--acc2:#1a4f6e;--glow:46,140,196;--red:#e0353a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html{overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ---------- nav: SD. turns into a red back arrow ---------- */
+.pn{position:fixed;inset:0 0 auto;z-index:50;height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 44px;
+  background:rgba(11,11,13,.72);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-bottom:1px solid var(--line)}
+.pn-back{position:relative;display:flex;align-items:center;gap:10px;height:44px;min-width:110px;cursor:pointer;color:var(--ink)}
+.pn-sd{position:relative;display:flex;align-items:baseline;font-weight:800;font-size:26px;letter-spacing:-.04em;height:30px;line-height:30px}
+.pn-sd .s,.pn-sd .d{display:inline-block;transition:transform .5s cubic-bezier(.6,0,.4,1),opacity .35s ease}
+.pn-sd .dot{position:absolute;left:37px;top:19px;width:7px;height:7px;border-radius:50%;background:var(--red);transition:left .55s cubic-bezier(.6,0,.3,1) .1s,opacity .2s ease .6s}
+.pn-arrow{position:absolute;left:0;top:3px;width:30px;height:24px;overflow:visible}
+.pn-arrow path{fill:none;stroke:var(--red);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pn-arrow .ln{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .45s cubic-bezier(.3,.7,.3,1) .45s}
+.pn-arrow .hd{stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .35s cubic-bezier(.3,.7,.3,1) .8s}
+.pn-label{font-size:15px;font-weight:600;color:var(--mute);opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s;margin-left:24px}
+.pn.back .pn-sd .s,.pn.back .pn-sd .d{transform:translateX(-14px);opacity:0}
+.pn.back .pn-sd .dot{left:2px;opacity:0}
+.pn.back .pn-arrow .ln,.pn.back .pn-arrow .hd{stroke-dashoffset:0}
+.pn.back .pn-back:hover .pn-arrow{transform:translateX(-4px);transition:transform .25s}
+.pn.back .pn-back:hover .pn-label,.pn.back .pn-back:focus-visible .pn-label{opacity:1;transform:none}
+.pn-links{display:flex;gap:38px;font-size:15px;font-weight:500}
+.pn-links a{color:#d2d2d7;transition:color .2s}
+.pn-links a:hover{color:#fff}
+.pn-menu{display:none;width:46px;height:46px;border-radius:50%;border:1.5px solid #f5f5f7;background:none;color:#f5f5f7;align-items:center;justify-content:center}
+.pn-menu i{display:block;width:18px;height:2px;background:currentColor;box-shadow:0 -6px 0 currentColor;margin-top:6px}
+
+/* ---------- hero: huge heading, the box in front of it, description bottom left ---------- */
+.ph{position:relative;min-height:100svh;padding:118px 44px 48px;overflow:hidden;display:flex;flex-direction:column;align-items:center}
+.ph-kick{position:relative;z-index:2;margin:0;font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.ph-title{position:relative;z-index:1;margin:10px 0 0;font-weight:800;font-size:clamp(64px,13.2vw,232px);line-height:.9;letter-spacing:-.055em;text-align:center;white-space:nowrap;
+  background:linear-gradient(100deg,#f5f5f7 0%,#f5f5f7 38%,#bfe3f6 48%,#f5f5f7 58%,#f5f5f7 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:phSheen 9s ease-in-out infinite}
+.ph-title span{color:transparent}
+@keyframes phSheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.ph-stage{position:relative;z-index:3;width:min(620px,74vw);margin-top:calc(clamp(64px,13.2vw,232px) * -.48)}
+.ph-box{position:relative;animation:phFloat 6.5s ease-in-out infinite;filter:drop-shadow(0 40px 60px rgba(0,0,0,.65)) drop-shadow(0 0 40px rgba(var(--glow),.25))}
+.ph-box img{width:100%;height:auto}
+/* the sheen travelling across the box (only on the box itself) */
+.ph-box::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+  background:linear-gradient(115deg,transparent 30%,rgba(190,230,255,.0) 38%,rgba(190,230,255,.32) 46%,rgba(190,230,255,0) 54%,transparent 62%) 0 0/300% 100%;
+  -webkit-mask:url(/assets/box.webp) center/100% 100% no-repeat;mask:url(/assets/box.webp) center/100% 100% no-repeat;animation:phBoxSheen 9s ease-in-out infinite}
+@keyframes phBoxSheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@keyframes phFloat{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-14px) rotate(.6deg)}}
+/* glow behind the box, and the light beam from the top right */
+.ph-glow{position:absolute;z-index:0;left:50%;top:58%;width:min(900px,110vw);height:min(620px,80vw);transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(var(--glow),.42),rgba(var(--glow),.14) 55%,rgba(var(--glow),0));filter:blur(10px);animation:phGlow 9s ease-in-out infinite}
+@keyframes phGlow{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(.96)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}}
+.ph-beam{position:absolute;z-index:0;right:-10%;top:-20%;width:46vw;height:150%;transform-origin:top right;transform:rotate(34deg);pointer-events:none;
+  background:linear-gradient(90deg,rgba(var(--glow),0),rgba(var(--glow),.22) 40%,rgba(200,235,255,.30) 50%,rgba(var(--glow),.22) 60%,rgba(var(--glow),0));filter:blur(38px);
+  animation:phBeam 9s ease-in-out infinite}
+@keyframes phBeam{0%,100%{transform:rotate(30deg);opacity:.7}50%{transform:rotate(40deg);opacity:1}}
+.ph-desc{position:absolute;z-index:4;left:44px;bottom:48px;max-width:330px;margin:0;font-size:16px;line-height:1.55;color:#a1a1a6}
+.ph-desc b{display:block;color:var(--ink);font-weight:600;margin-bottom:6px}
+.ph-scroll{position:absolute;z-index:4;right:44px;bottom:48px;font-size:13px;color:var(--mute);letter-spacing:.08em}
+.ph-in{opacity:0;transform:translateY(20px);animation:phIn .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes phIn{to{opacity:1;transform:none}}
+
+/* ---------- description: stacking glass cards (left), the box fixed (right) ---------- */
+.pd{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;padding:60px 44px 18vh;max-width:1400px;margin:0 auto}
+.pd-head{grid-column:1/-1;margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.pd-cards{position:relative}
+.pd-light{position:sticky;top:20vh;height:0;z-index:0}
+.pd-light::before{content:"";position:absolute;left:-10%;top:0;width:120%;height:60vh;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(var(--glow),.42),rgba(var(--glow),.12) 60%,rgba(var(--glow),0));filter:blur(30px);animation:pdLight 10s ease-in-out infinite}
+@keyframes pdLight{0%,100%{transform:translate(-4%,0) scale(1)}50%{transform:translate(6%,6%) scale(1.1)}}
+.pd-card{position:sticky;z-index:1;min-height:min(46vh,380px);margin-bottom:34vh;padding:34px 34px 36px;border-radius:26px;transform-origin:50% 0;
+  background:linear-gradient(180deg,rgba(44,48,56,.58),rgba(22,24,28,.66));-webkit-backdrop-filter:blur(28px) saturate(1.5);backdrop-filter:blur(28px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 30px 60px -20px rgba(0,0,0,.6);will-change:transform,filter}
+.pd-card:last-child{margin-bottom:0}
+.pd-card .n{font-size:13px;font-weight:700;color:var(--acc);letter-spacing:.1em}
+.pd-card h3{margin:14px 0 12px;font-size:clamp(26px,2.4vw,36px);font-weight:800;letter-spacing:-.03em;line-height:1.08}
+.pd-card p{margin:0;font-size:16px;line-height:1.6;color:#a1a1a6}
+.pd-card dl{display:grid;grid-template-columns:auto 1fr;gap:8px 22px;margin:22px 0 0;font-size:14px}
+.pd-card dt{color:var(--mute)}.pd-card dd{margin:0;color:var(--ink);font-weight:600}
+.pd-art{position:relative}
+.pd-box{position:sticky;top:calc(50vh - 190px);filter:drop-shadow(0 40px 60px rgba(0,0,0,.6)) drop-shadow(0 0 50px rgba(var(--glow),.22))}
+.pd-box img{width:100%;height:auto;animation:phFloat 7s ease-in-out infinite}
+
+/* ---------- final output: bento tiles opening like windows ---------- */
+.pf{padding:40px 44px 120px;max-width:1400px;margin:0 auto}
+.pf-head{display:flex;align-items:end;justify-content:space-between;margin:0 0 28px}
+.pf-head h2{margin:0;font-size:clamp(34px,4vw,60px);font-weight:800;letter-spacing:-.04em}
+.pf-head p{margin:0;color:var(--mute);font-size:15px}
+.pf-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:16px}
+.pf-grid .t:nth-child(3){grid-column:1}.pf-grid.r2{grid-template-columns:1fr 1.45fr;margin-top:16px}
+.pf-t{position:relative;height:clamp(240px,34vw,500px);border-radius:24px;overflow:hidden;cursor:zoom-in;background:#151518;
+  clip-path:inset(9% 9% 9% 9% round 24px);transition:clip-path 1.1s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.pf-t img{width:100%;height:118%;object-fit:cover;transform:translateY(var(--dy,0)) scale(1.16);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.pf-t.on{clip-path:inset(0 0 0 0 round 24px)}
+.pf-t.on img{transform:translateY(var(--dy,0)) scale(1.02)}
+.pf-t::after{content:"";position:absolute;inset:0;border-radius:24px;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);transition:box-shadow .35s}
+@media (hover:hover){.pf-t.on:hover img{transform:translateY(var(--dy,0)) scale(1.07);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+  .pf-t.on:hover::after{box-shadow:inset 0 0 0 1.5px rgba(var(--glow),.75),inset 0 0 40px rgba(var(--glow),.18)}}
+.pf-lb{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(5,5,6,.94);opacity:0;pointer-events:none;transition:opacity .35s}
+.pf-lb.open{opacity:1;pointer-events:auto}
+.pf-lb img{max-width:88vw;max-height:84vh;border-radius:18px;transform:scale(.96);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.pf-lb.open img{transform:none}
+.pf-lb button{position:absolute;border:0;background:rgba(255,255,255,.1);color:#fff;width:48px;height:48px;border-radius:50%;font-size:20px;cursor:pointer}
+.pf-lb .x{top:22px;right:22px}.pf-lb .pv{left:22px;top:50%}.pf-lb .nx{right:22px;top:50%}
+
+/* ---------- more projects: two stacked folders ---------- */
+.pm{padding:40px 44px 140px;max-width:1100px;margin:0 auto}
+.pm h2{margin:0 0 40px;font-size:clamp(34px,4vw,60px);font-weight:800;letter-spacing:-.04em}
+.pm-stack{position:relative;height:clamp(560px,62vw,700px);perspective:1400px}
+.fd{position:absolute;left:0;right:0;height:clamp(380px,42vw,470px);cursor:pointer;transform-style:preserve-3d;transform-origin:50% 100%;
+  transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s}
+.fd.back{top:0;left:6%;right:0;transform:rotateX(16deg) translateY(30px);filter:brightness(.7)}
+.fd.front{top:clamp(150px,16vw,190px);right:6%;transform:rotateX(16deg) translateY(40px)}
+.pm.on .fd.front{transform:none}
+.pm.on .fd.back{transform:translateZ(-40px)}
+.fd-b{position:absolute;inset:44px 0 0;border-radius:0 28px 28px 28px;background:var(--c2)}
+.fd-tab{position:absolute;left:0;top:0;height:64px;width:min(330px,58%);padding:0 0 0 28px;display:flex;align-items:center;border-radius:24px 24px 0 0;
+  background:var(--c2);color:#fff;font-weight:800;font-size:19px;letter-spacing:-.01em;clip-path:polygon(0 0,82% 0,100% 100%,0 100%);border-top-right-radius:0}
+.fd-paper{position:absolute;left:6%;right:6%;top:74px;height:78%;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 -6px 20px rgba(0,0,0,.25);
+  transform:translateY(46%);transition:transform .9s cubic-bezier(.2,.8,.2,1) .15s}
+.fd-paper img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.fd-front{position:absolute;left:0;right:0;bottom:0;height:56%;border-radius:28px;padding:26px 30px;display:flex;flex-direction:column;justify-content:space-between;
+  background:linear-gradient(180deg,var(--c1),var(--c2));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 -10px 30px rgba(0,0,0,.25)}
+.fd-front small{font-size:14px;font-weight:600;color:rgba(255,255,255,.85)}
+.fd-front .go{align-self:flex-end;font-size:15px;font-weight:700;color:#fff;display:flex;gap:8px;align-items:center;opacity:.9}
+.pm.on .fd.front .fd-paper{transform:translateY(0)}
+@media (hover:hover){
+  .pm.on .fd.back:hover{transform:translateY(-34px);filter:none}
+  .pm.on .fd.back:hover .fd-paper{transform:translateY(-6%)}
+  .pm.on .pm-stack:has(.fd.back:hover) .fd.front{transform:translateY(60px);filter:brightness(.7)}
+  .pm.on .fd.front:hover .fd-paper{transform:translateY(-8%)}
+}
+.fd.puff{--c1:#ff9cc4;--c2:#d9467f}
+.fd.cocoa{--c1:#c99772;--c2:#6e4329}
+
+/* ---------- footer (same as the white site, in black) ---------- */
+.fs2{background:var(--bg)!important;color:var(--ink)!important}
+.fs2-title{color:var(--ink)}
+.fs2-sub,.fs2-hint{color:#a1a1a6!important}
+.fs2-social a{background:rgba(255,255,255,.04)!important;border-color:rgba(255,255,255,.14)!important;color:var(--ink)!important}
+.fs2-social a:hover{border-color:var(--red)!important;color:#fff!important}
+.fs2-social b{background:#f5f5f7!important;color:#0b0b0d!important}
+.fs2-social b.ig svg{stroke:#0b0b0d!important}.fs2-social b.ig svg .dot{fill:#0b0b0d!important}
+.fs2-social a:hover b{background:var(--red)!important;color:#fff!important}
+.fs2-social a:hover b.ig svg{stroke:#fff!important}.fs2-social a:hover b.ig svg .dot{fill:#fff!important}
+.fs2-sign{border-color:var(--line)!important}
+.fs2-sign p{color:var(--mute)!important}
+.fs2-logo{color:var(--ink)!important}
+.fs2-kick,.fs2-title em,.fs2-logo i{color:var(--red)!important}
+
+/* ---------- phones ---------- */
+@media (max-width:860px){
+  .pn{padding:0 20px;height:68px}
+  .pn-links{display:none}.pn-menu{display:flex}
+  .ph{padding:100px 20px 40px}
+  .ph-title{font-size:15.4vw}
+  .ph-stage{width:92vw;margin-top:calc(15.4vw * -.3)}
+  .pd-card{min-height:330px}
+  .ph-desc{position:relative;left:auto;bottom:auto;margin-top:26px;max-width:none;text-align:left}
+  .ph-scroll{display:none}
+  .pd{grid-template-columns:1fr;gap:0;padding:30px 20px 10vh}
+  .pd-art{order:-1;position:sticky;top:76px;z-index:0;height:0}
+  .pd-box{position:absolute;left:50%;top:0;width:52vw;transform:translateX(-50%)}
+  .pd-cards{padding-top:52vw}
+  .pd-card:nth-of-type(1){top:calc(84px + 48vw)!important}.pd-card:nth-of-type(2){top:calc(98px + 48vw)!important}.pd-card:nth-of-type(3){top:calc(112px + 48vw)!important}
+  .pd-card{margin-bottom:22vh}
+  .pd-card{padding:26px 22px;min-height:0}
+  .pf{padding:20px 20px 90px}
+  .pf-grid,.pf-grid.r2{grid-template-columns:1fr;gap:14px}
+  .pf-grid.r2{margin-top:14px}
+  .pf-t{height:62vw}
+  .pf-head{flex-direction:column;align-items:flex-start;gap:6px}
+  .pm{padding:20px 20px 90px}
+  .pm-stack{height:auto;display:flex;flex-direction:column;gap:26px;perspective:1100px}
+  .fd{position:relative;inset:auto;height:92vw;max-height:440px}
+  .fd.back,.fd.front{left:0;right:0;top:auto;transform:rotateX(18deg) translateY(30px);filter:none}
+  .fd.on{transform:none!important}
+  .fd.on .fd-paper{transform:translateY(0)!important}
+  .pm.on .fd.back,.pm.on .fd.front{transform:rotateX(18deg) translateY(30px)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* the back folder's render peeks out of its top too */
+.pm.on .fd.back .fd-paper{transform:translateY(0)}
+@media (max-width:860px){.fd.back .fd-paper{transform:translateY(46%)}}
+
+/* ================= Apple-style black: pure black, dark tiles, light from the product ================= */
+:root{--bg:#000;--ink:#f5f5f7;--mute:#86868b;--tile:#1d1d1f;--line:rgba(255,255,255,.07)}
+.pn{background:rgba(0,0,0,.72)}
+/* hero: the box carries the light; the glow is only a faint hint */
+.ph{padding-top:132px}
+.ph-beam{opacity:.35!important;filter:blur(60px)}
+.ph-glow{background:radial-gradient(closest-side,rgba(var(--glow),.16),rgba(var(--glow),.05) 55%,rgba(var(--glow),0))}
+.ph-title{background-image:linear-gradient(100deg,#f5f5f7 0%,#f5f5f7 40%,#d6e9f5 50%,#f5f5f7 60%,#f5f5f7 100%)}
+.ph-box{filter:drop-shadow(0 50px 70px rgba(0,0,0,.9))}
+.ph-desc{color:var(--mute);font-size:17px}
+.ph-desc b{color:var(--ink)}
+.hl{color:var(--ink);font-weight:600}
+/* description: Apple tiles instead of glass */
+.pd{padding-top:160px;padding-bottom:22vh}
+.pd-head{font-size:clamp(36px,4.2vw,64px);font-weight:800;letter-spacing:-.04em;text-transform:none;color:var(--ink);margin-bottom:56px}
+.pd-light::before{opacity:.35}
+.pd-card{background:var(--tile);-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-radius:30px;box-shadow:none;padding:40px 40px 42px}
+.pd-card .n{color:var(--mute)}
+.pd-card p{color:var(--mute);font-size:17px;line-height:1.55}
+.pd-card dt{color:var(--mute)}
+.pd-box{filter:drop-shadow(0 50px 70px rgba(0,0,0,.9))}
+/* final output: more room, quieter hover */
+.pf{padding-top:160px;padding-bottom:180px}
+.pf-head{margin-bottom:44px}
+.pf-head p{color:var(--mute)}
+.pf-t{border-radius:30px;background:var(--tile)}
+.pf-t,.pf-t.on{--r:30px}
+.pf-t::after{border-radius:30px;box-shadow:none}
+@media (hover:hover){.pf-t.on:hover::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}}
+/* more projects */
+.pm{padding-top:120px;padding-bottom:180px}
+.pm h2,.pf-head h2{font-size:clamp(36px,4.2vw,64px)}
+@media (max-width:860px){.pd{padding-top:90px}.pf{padding-top:100px}.pm{padding-top:80px}.pd-head{margin-bottom:30px}.pd-card{padding:28px 24px}}
+
+/* ================= v2 changes (on top of page.css + apple.css) ================= */
+:root{--hl:#5cc8ec}
+.hl{color:var(--hl);font-weight:600}
+
+/* ---------- hero: one screen, no float, no shine ---------- */
+.ph{height:100svh;min-height:540px;padding:104px 44px 34px;justify-content:flex-start}
+.ph-title{--fs:min(8.6vw,16svh,190px);font-size:var(--fs);margin:0;background:none;-webkit-background-clip:border-box;background-clip:border-box;
+  color:var(--ink);-webkit-text-fill-color:currentColor;animation-name:phIn}
+.ph-title span{color:inherit}
+.ph-stage{--fs:min(8.6vw,16svh,190px);flex:0 1 auto;min-height:0;width:min(600px,72vw,calc((100svh - 104px - var(--fs) * .5 - 150px) * 1.115));margin-top:calc(var(--fs) * -.3)}
+.ph-box{animation:none}
+.ph-box::after{display:none}
+.ph-desc{position:relative;left:auto;bottom:auto;margin:18px auto 0;max-width:640px;text-align:center;font-size:18px;line-height:1.55;color:var(--mute)}
+.ph-scroll{display:none}
+
+/* ---------- the story: cards and box share the same centre line ---------- */
+.pd-box img{animation:none}
+.pd{align-items:start}
+.pd-card{height:min(340px,50vh);min-height:0;margin-bottom:36vh;display:flex;flex-direction:column}
+.pd-card:nth-of-type(1){top:calc(50vh - min(170px,25vh) + 20px)}
+.pd-card:nth-of-type(2){top:calc(50vh - min(170px,25vh) + 38px)}
+.pd-card:nth-of-type(3){top:calc(50vh - min(170px,25vh) + 56px)}
+.pd-card:last-child{margin-bottom:0}
+.pd-card p{font-size:18px}
+.pd-card h3{margin:16px 0 16px}
+.pd-art{align-self:stretch}
+.pd-box{width:min(100%,500px,calc(60vh * 1.115));margin:0 auto;top:calc(50vh - min(500px,calc(60vh * 1.115)) * .448 + 38px)}
+
+/* ---------- final output: fixed tile shapes (wide 3:2, square 1:1) ---------- */
+.pf{padding-top:140px}
+.pf-grid{grid-template-columns:1.5fr 1fr}
+.pf-grid.r2{grid-template-columns:1fr 1.5fr}
+.pf-t{height:auto}
+.pf-t.w{aspect-ratio:3/2}
+.pf-t.n{aspect-ratio:1/1}
+
+/* ---------- more projects: smaller, whole stack in one screen ---------- */
+.pm{--sh:min(520px,calc(100svh - 300px));max-width:880px;padding-top:110px;padding-bottom:120px}
+.pm h2{margin-bottom:34px}
+.pm-stack{height:var(--sh)}
+.fd{height:calc(var(--sh) * .7)}
+.fd.front{top:calc(var(--sh) * .3)}
+.fd-tab{height:54px;font-size:17px}
+.fd-b{inset:40px 0 0}
+.fd-paper{top:62px}
+.fd-front{padding:20px 24px}
+
+/* ---------- tablets and phones ---------- */
+@media (max-width:860px){
+  .ph{padding:92px 20px 28px}
+  .ph-title{--fs:min(15.4vw,9svh);line-height:.92}
+  .ph-title span{display:block}
+  .ph-stage{--fs:min(15.4vw,9svh);width:min(86vw,calc((100svh - 92px - var(--fs) * 1.4 - 190px) * 1.115));margin-top:calc(var(--fs) * -.14)}
+  .ph-desc{font-size:15.5px;margin-top:14px;max-width:520px}
+  /* story: the box sits once above the cards; the cards stack under the menu bar */
+  .pd{padding:70px 20px 12vh}
+  .pd-art{order:0;position:relative;top:auto;height:auto;margin:0 0 26px}
+  .pd-box{position:relative;left:auto;top:auto;transform:none;width:min(62vw,340px);margin:0 auto}
+  .pd-cards{padding-top:0;order:1}
+  .pd-card{height:auto;min-height:250px;margin-bottom:16vh}
+  .pd-card:nth-of-type(1){top:88px!important}.pd-card:nth-of-type(2){top:102px!important}.pd-card:nth-of-type(3){top:116px!important}
+  .pd-card p{font-size:16px}
+  .pd-head{order:-1}
+  .pf{padding-top:80px}
+  .pf-grid,.pf-grid.r2{grid-template-columns:1fr}
+  .pf-t{height:auto}
+  .pm{padding-top:70px;padding-bottom:80px}
+  .pm h2{margin-bottom:22px}
+  .pm-stack{height:auto;gap:16px}
+  .fd,.fd.back,.fd.front{top:auto;height:min(74vw,calc((100svh - 68px - 120px - 16px) / 2))}
+}
+
+/* ================= v3 fixes ================= */
+/* 2. highlights: Apple style, grey text with the key words in white (headings: white + grey) */
+.hl{color:#f5f5f7;font-weight:600}
+h2 .hl,.pd-head .hl,.pf-head h2 .hl,.pm h2 .hl{color:#86868b;font-weight:inherit}
+.ph-desc,.pd-card p{color:#a1a1a6}
+
+/* 3. back arrow: S and D slip away, the red dot travels to the tip and the arrow draws out of it */
+.pn-sd .s,.pn-sd .d{transition:transform .4s cubic-bezier(.5,0,.3,1),opacity .3s ease}
+.pn-sd .dot{transition:left .45s cubic-bezier(.6,0,.3,1) .12s,top .45s cubic-bezier(.6,0,.3,1) .12s,transform .3s ease .45s,opacity .2s ease .6s}
+.pn-arrow{transition:transform .25s cubic-bezier(.3,.7,.3,1)}
+.pn-arrow .ln{stroke-dasharray:23;stroke-dashoffset:23;transition:stroke-dashoffset .4s cubic-bezier(.3,.7,.3,1) .5s}
+.pn-arrow .h1,.pn-arrow .h2{stroke-dasharray:12;stroke-dashoffset:12;transition:stroke-dashoffset .3s cubic-bezier(.3,.7,.3,1) .55s}
+.pn.back .pn-sd .dot{left:.5px;top:11.5px;transform:scale(.38);opacity:0}
+.pn.back .pn-arrow .ln,.pn.back .pn-arrow .h1,.pn.back .pn-arrow .h2{stroke-dashoffset:0}
+.pn.back .pn-back:hover .pn-arrow{transform:translateX(-4px)}
+
+/* 4. phone menu */
+.pn-sheet{display:none}
+@media (max-width:860px){
+  /* same menu as the main page (big left-aligned words, circle opens from the button, name line at the bottom), just in black */
+  .pn-sheet{display:block;position:fixed;inset:0;z-index:45;background:#000;visibility:hidden;
+    padding:90px 22px 60px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+    clip-path:circle(0 at calc(100% - 68px) 38px);transition:clip-path .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s}
+  .pn-sheet nav{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(4px,1.6vh,14px)}
+  .pn-sheet a{display:block;padding:.08em .42em .12em;font-size:clamp(38px,11.5vw,58px);font-weight:800;line-height:1.1;letter-spacing:-.045em;color:#f5f5f7;
+    opacity:0;transform:translateY(60%);transition:opacity .25s ease,transform .35s cubic-bezier(.4,0,.2,1)}
+  .pn-sheet .pn-foot{position:absolute;left:30px;right:30px;bottom:34px;font-weight:500;font-size:14px;color:#8d8896;opacity:0;transition:opacity .15s}
+  .menu-open .pn-sheet{clip-path:circle(150vmax at calc(100% - 68px) 38px);visibility:visible;pointer-events:auto;transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+  .menu-open .pn-sheet a{opacity:1;transform:none;transition:opacity .4s ease calc(.22s + var(--i) * .07s),transform .7s cubic-bezier(.2,.8,.2,1) calc(.22s + var(--i) * .07s)}
+  .menu-open .pn-sheet .pn-foot{opacity:1;transition:opacity .5s .6s}
+  .menu-open .pn{border-bottom-color:transparent;opacity:1!important;transform:none!important;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .menu-open{overflow:hidden}
+  .pn-menu i{position:relative;transition:transform .3s ease,box-shadow .2s ease,margin .3s ease}
+  .pn-menu i::after{content:"";position:absolute;inset:0;background:currentColor;opacity:0;transition:transform .3s ease,opacity .2s}
+  .menu-open .pn-menu i{margin-top:0;box-shadow:none;transform:rotate(45deg)}
+  .menu-open .pn-menu i::after{opacity:1;transform:rotate(-90deg)}
+}
+
+/* 1. story cards: one height for all, a shadow on the top edge, and the card underneath fades its text away */
+.pd-card{height:var(--ch,auto);min-height:0;border-top:1px solid rgba(255,255,255,.06);box-shadow:0 -22px 44px -14px rgba(0,0,0,.75)}
+.pd-card>*{opacity:var(--f,1)}
+.pd-card:nth-of-type(1){top:calc(50vh - var(--ch,340px) / 2 + 20px)}
+.pd-card:nth-of-type(2){top:calc(50vh - var(--ch,340px) / 2 + 36px)}
+.pd-card:nth-of-type(3){top:calc(50vh - var(--ch,340px) / 2 + 52px)}
+@media (max-width:860px){.pd-card{height:var(--ch,auto);min-height:0}}
+
+/* 5. final output: smaller tiles, no hover zoom or blue edge */
+.pf{max-width:1148px}
+@media (hover:hover){.pf-t.on:hover img{transform:translateY(var(--dy,0)) scale(1.02)}.pf-t.on:hover::after{box-shadow:none}}
+
+/* 6. folders: real folder shape, rounded everywhere, thumbnail kept inside */
+.fd-tab{left:0;top:0;width:auto;min-width:34%;height:42px;padding:0 8px 0 24px;border-radius:18px 0 0 0;clip-path:none;background:var(--c2);
+  display:flex;align-items:center;font-size:16px;font-weight:700;color:rgba(255,255,255,.92);white-space:nowrap}
+.fd-sh{position:absolute;left:calc(100% - 1px);top:0;width:44px;height:42px;fill:var(--c2)}
+.fd-b{inset:40px 0 0;border-radius:0 24px 24px 24px}
+.fd-in{position:absolute;left:5%;right:5%;top:-40px;bottom:14px;overflow:hidden;pointer-events:none}
+.fd-paper{left:0;right:0;top:96px;bottom:0;height:auto;border-radius:14px;box-shadow:0 -4px 16px rgba(0,0,0,.22)}
+.fd-front{height:60%;padding:0;border-radius:24px;background:linear-gradient(180deg,var(--c1),var(--c2));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 -10px 26px rgba(0,0,0,.3)}
+@media (max-width:860px){.fd-tab{height:38px;font-size:15px}.fd-sh{height:38px;width:40px}.fd-b{inset:36px 0 0}.fd-paper{top:88px}}
+/* spacing between cards is a gap (not margin), so cards 1-2 stay pinned until card 3 lands on top; the end spacer holds the full stack for a moment */
+.pd-cards{display:flex;flex-direction:column;gap:36vh}
+.pd-card,.pd-card:last-child{margin-bottom:0!important}
+.pd-cards::after{content:"";height:1px;flex:none}
+.pd{padding-bottom:10vh}
+@media (max-width:860px){.pd-cards{gap:18vh}.pd{padding-bottom:6vh}}
+
+/* ================= v4: More projects — glass folders (turn, open, cards fan out) + blur-in heading ================= */
+.pm{--w:min(360px,calc((100svh - 380px) / 1.4),40vw);max-width:1000px;min-height:100svh;padding:110px 30px 80px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+
+/* heading: big faded word rises out of a blur, the line over it drops in word by word */
+.tx-head{position:relative;margin:0 0 10px;text-align:center;line-height:1}
+.tx-big{display:block;font-size:clamp(70px,11vw,170px);font-weight:800;letter-spacing:-.055em;line-height:.9;
+  background:linear-gradient(180deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.12) 55%,rgba(255,255,255,0) 92%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  opacity:0;filter:blur(16px);transform:translateY(34px) scale(.96);transition:opacity 1s ease,filter 1.1s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.tx-sub{position:absolute;left:0;right:0;top:52%;font-size:clamp(22px,2.6vw,38px);font-weight:800;letter-spacing:-.03em;color:#f5f5f7;white-space:nowrap}
+.tx-sub i{display:inline-block;font-style:normal;opacity:0;filter:blur(10px);transform:translateY(-16px);transition:opacity .6s ease,filter .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.pm.on .tx-big{opacity:1;filter:none;transform:none}
+.pm.on .tx-sub i{opacity:1;filter:none;transform:none}
+.pm.on .tx-sub i:nth-child(1){transition-delay:.45s}.pm.on .tx-sub i:nth-child(2){transition-delay:.6s}.pm.on .tx-sub i:nth-child(3){transition-delay:.75s}
+
+/* folders */
+.gf-row{display:flex;justify-content:center;gap:clamp(24px,8vw,120px);margin-top:clamp(10px,3vh,30px)}
+.gf{--d:0s;position:relative;display:block;width:var(--w);height:calc(var(--w) * 1.3);perspective:1100px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gf.r{--d:.22s}
+.gf.puff{--c1:255,156,196;--c2:217,70,127}
+.gf.cocoa{--c1:214,166,128;--c2:110,67,41}
+.gf-glow{position:absolute;left:-30%;right:-30%;top:-10%;height:90%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(var(--c2),.5),rgba(var(--c2),.14) 55%,rgba(var(--c2),0));filter:blur(18px);opacity:0;transform:scale(.8);
+  transition:opacity 1.2s ease calc(var(--d) + .2s),transform 1.4s cubic-bezier(.2,.8,.2,1) calc(var(--d) + .2s)}
+.gf-rig{position:absolute;left:0;right:0;bottom:0;height:calc(var(--w) * .8);transform-style:preserve-3d;transform-origin:50% 80%;
+  transition:transform 1.2s cubic-bezier(.3,.75,.25,1) var(--d)}
+.gf-back{position:absolute;inset:14% 0 0;border-radius:0 calc(var(--w) * .07) calc(var(--w) * .07) calc(var(--w) * .07);
+  background:linear-gradient(180deg,rgba(var(--c2),.95),rgba(var(--c2),.8));box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.gf-tab{position:absolute;left:0;bottom:100%;height:calc(var(--w) * .12);min-width:44%;padding:0 calc(var(--w) * .06);display:flex;align-items:center;
+  border-radius:calc(var(--w) * .05) calc(var(--w) * .05) 0 0;background:rgba(var(--c2),.95);color:rgba(255,255,255,.95);
+  font-size:calc(var(--w) * .052);font-weight:700;white-space:nowrap}
+.gf-card{position:absolute;left:27%;bottom:12%;width:46%;aspect-ratio:3/4;border-radius:calc(var(--w) * .04);overflow:hidden;background:#fff;
+  transform-origin:50% 100%;box-shadow:0 10px 24px rgba(0,0,0,.35);
+  transition:transform 1.1s cubic-bezier(.25,.9,.25,1.08) calc(var(--d) + .35s)}
+.gf-card img{width:100%;height:100%;object-fit:cover}
+.gf-card.c1{transform:translateZ(4px) translateY(8%) rotate(-3deg)}
+.gf-card.c3{transform:translateZ(8px) translateY(8%) rotate(3deg)}
+.gf-card.c2{transform:translateZ(12px) translateY(6%)}
+.gf-front{position:absolute;left:0;right:0;bottom:0;height:70%;border-radius:calc(var(--w) * .07);transform-origin:50% 100%;transform:translateZ(22px);
+  background:linear-gradient(165deg,rgba(var(--c1),.62),rgba(var(--c2),.55) 70%);-webkit-backdrop-filter:blur(9px) saturate(1.3);backdrop-filter:blur(9px) saturate(1.3);
+  border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -18px 30px rgba(var(--c2),.35),0 18px 40px -10px rgba(0,0,0,.6);
+  transition:transform 1s cubic-bezier(.3,.75,.25,1) calc(var(--d) + .25s)}
+
+/* open: the folder turns to a three-quarter view, the front tips forward, the cards fan out */
+.pm.on .gf-glow{opacity:1;transform:none}
+.pm.on .gf.l .gf-rig{transform:rotateX(14deg) rotateY(20deg) rotateZ(-3deg)}
+.pm.on .gf.r .gf-rig{transform:rotateX(14deg) rotateY(-20deg) rotateZ(3deg)}
+.pm.on .gf-front{transform:translateZ(22px) rotateX(-20deg)}
+.pm.on .gf-card.c1{transform:translateZ(4px) translate(-40%,-34%) rotate(-15deg)}
+.pm.on .gf-card.c3{transform:translateZ(8px) translate(40%,-30%) rotate(14deg)}
+.pm.on .gf-card.c2{transform:translateZ(12px) translateY(-50%)}
+@media (hover:hover){
+  .pm.ready .gf-card{transition-delay:0s;transition-duration:.6s}
+  .pm.on .gf:hover .gf-card.c2{transform:translateZ(12px) translateY(-58%)}
+  .pm.on .gf:hover .gf-card.c1{transform:translateZ(4px) translate(-46%,-38%) rotate(-18deg)}
+  .pm.on .gf:hover .gf-card.c3{transform:translateZ(8px) translate(46%,-34%) rotate(17deg)}
+}
+@media (max-width:860px){
+  .pm{--w:min(38vw,calc((100svh - 330px) / 1.3));padding:90px 16px 60px}
+  .gf-row{gap:12vw}
+  .tx-sub{font-size:22px}
+}
+
+/* project name under each folder (nothing on the folder itself) */
+.gf{height:calc(var(--w) * 1.3 + 44px)}
+.gf-rig{bottom:44px}
+.gf-tab{min-width:40%}
+.gf-name{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:clamp(15px,1.4vw,19px);font-weight:700;letter-spacing:-.01em;color:#f5f5f7;
+  opacity:0;filter:blur(8px);transform:translateY(-10px);transition:opacity .6s ease calc(var(--d) + .9s),filter .7s ease calc(var(--d) + .9s),transform .8s cubic-bezier(.2,.8,.2,1) calc(var(--d) + .9s)}
+.pm.on .gf-name{opacity:1;filter:none;transform:none}
+/* bigger heading */
+.tx-big{font-size:clamp(96px,min(16vw,25svh),250px)}
+.tx-sub{font-size:clamp(30px,3.9vw,60px);top:50%}
+.pm{--w:min(360px,max(210px,calc((100svh - 470px) / 1.4)),40vw)}
+@media (max-width:860px){.tx-big{font-size:21vw}.tx-sub{font-size:7.4vw}.pm{--w:min(38vw,calc((100svh - 380px) / 1.3))}}
+
+/* ================= v5 ================= */
+/* 4. every section heading uses the project-style heading, played when it comes into view */
+.tx-head.on .tx-big{opacity:1;filter:none;transform:none}
+.tx-head.on .tx-sub i{opacity:1;filter:none;transform:none}
+.tx-head.on .tx-sub i:nth-child(1){transition-delay:.45s}.tx-head.on .tx-sub i:nth-child(2){transition-delay:.6s}
+.tx-head.on .tx-sub i:nth-child(3){transition-delay:.75s}.tx-head.on .tx-sub i:nth-child(4){transition-delay:.9s}
+.tx-head:not(.on) .tx-big{opacity:0;filter:blur(16px);transform:translateY(34px) scale(.96)}
+.tx-head:not(.on) .tx-sub i{opacity:0;filter:blur(10px);transform:translateY(-16px);transition-delay:0s}
+.pd-head.tx-head{grid-column:1/-1;justify-self:center;margin:0 0 70px;font-size:inherit;text-transform:none;letter-spacing:normal;color:inherit}
+.pf-head{flex-direction:column;align-items:center;justify-content:center;gap:18px;margin-bottom:56px;text-align:center}
+.pf-head h2{font-size:inherit}
+.pf-head .tx-big{font-size:clamp(96px,min(16vw,25svh),250px)}
+@media (max-width:860px){.pd-head.tx-head{margin-bottom:40px}.pf-head{gap:10px;margin-bottom:30px}.pf-head .tx-big{font-size:21vw}}
+
+/* 1. folders grow with the screen */
+.pm{--w:clamp(230px,min(32vw,calc((100svh - 400px) / 1.2)),520px)}
+.gf{height:calc(var(--w) * 1.2)}
+.gf-rig{bottom:0}
+@media (max-width:860px){.pm{--w:min(40vw,calc((100svh - 330px) / 1.2))}}
+
+/* 3. one card per folder */
+.gf-card{left:24%;width:52%;aspect-ratio:900/1250;bottom:10%;transform:translateZ(10px) translateY(8%)}
+.pm.on .gf.l .gf-card{transform:translateZ(10px) translateY(-38%) rotate(-4deg)}
+.pm.on .gf.r .gf-card{transform:translateZ(10px) translateY(-38%) rotate(4deg)}
+@media (hover:hover){
+  .pm.on .gf.l:hover .gf-card{transform:translateZ(10px) translateY(-46%) rotate(-6deg)}
+  .pm.on .gf.r:hover .gf-card{transform:translateZ(10px) translateY(-46%) rotate(6deg)}
+}
+
+/* 2. the project name on the folder front */
+.gf-label{position:absolute;left:8%;bottom:11%;font-size:calc(var(--w) * .075);font-weight:800;letter-spacing:-.02em;color:rgba(255,255,255,.96);
+  text-shadow:0 1px 12px rgba(0,0,0,.18);white-space:nowrap}
+
+/* ================= v6 ================= */
+/* 1. a wider card in each folder */
+.gf-card{left:9%;width:82%;aspect-ratio:4/3.5;bottom:9%}
+.gf-card img{object-position:50% 30%}
+
+/* 2. back arrow loop: separate timing for going back to SD. so both directions are clean */
+.pn-sd .s,.pn-sd .d{transition:transform .45s cubic-bezier(.3,.7,.3,1) .32s,opacity .35s ease .32s}
+.pn-sd .dot{transition:left .45s cubic-bezier(.6,0,.3,1) .12s,top .45s cubic-bezier(.6,0,.3,1) .12s,transform .25s ease,opacity .15s ease}
+.pn-arrow .ln,.pn-arrow .h1,.pn-arrow .h2{transition:stroke-dashoffset .28s cubic-bezier(.5,0,.7,.4)}
+.pn.back .pn-sd .s,.pn.back .pn-sd .d{transition:transform .4s cubic-bezier(.5,0,.3,1),opacity .3s ease}
+.pn.back .pn-sd .dot{transition:left .45s cubic-bezier(.6,0,.3,1) .12s,top .45s cubic-bezier(.6,0,.3,1) .12s,transform .3s ease .45s,opacity .2s ease .6s}
+.pn.back .pn-arrow .ln{transition:stroke-dashoffset .4s cubic-bezier(.3,.7,.3,1) .5s}
+.pn.back .pn-arrow .h1,.pn.back .pn-arrow .h2{transition:stroke-dashoffset .3s cubic-bezier(.3,.7,.3,1) .55s}
+
+/* 3. hero entrance: letters flip up one by one while the word tightens, then the box rises into place */
+.ph-title{opacity:1;transform:none;animation:none;perspective:700px;letter-spacing:.06em;transition:letter-spacing 1.9s cubic-bezier(.2,.8,.2,1) .1s}
+.ph-title .w{display:inline-block}
+.ph-title .ch{display:inline-block;opacity:0;filter:blur(8px);transform:translateY(.55em) rotateX(-85deg);transform-origin:50% 100%;
+  transition:opacity .7s ease,filter .8s ease,transform 1s cubic-bezier(.2,.9,.25,1.12);transition-delay:calc(.15s + var(--i) * .045s)}
+.ph.go .ph-title{letter-spacing:-.055em}
+.ph.go .ph-title .ch{opacity:1;filter:none;transform:none}
+.ph-stage{opacity:0;transform:translateY(90px) scale(.9);transition:opacity .9s ease 1.05s,transform 1.5s cubic-bezier(.2,.85,.2,1) 1.05s}
+.ph.go .ph-stage{opacity:1;transform:none}
+.ph-desc{opacity:0;transform:translateY(18px);transition:opacity .9s ease 1.75s,transform 1s cubic-bezier(.2,.8,.2,1) 1.75s}
+.ph.go .ph-desc{opacity:1;transform:none}
+@media (max-width:860px){.ph-title .w{display:block}}
+
+/* ================= v7: final output = a deck of renders that deals itself ================= */
+.dk{--cw:min(820px,80vw,calc((100svh - 420px) * 1.5));position:relative;width:var(--cw);margin:calc(var(--cw) * .08) auto calc(var(--cw) * .2)}
+.dk-glow{position:absolute;left:-22%;right:-22%;top:-26%;bottom:-18%;pointer-events:none;background-color:rgb(var(--g,120,140,160));opacity:.42;
+  -webkit-mask:radial-gradient(closest-side,#000 0%,rgba(0,0,0,.35) 55%,transparent 100%);mask:radial-gradient(closest-side,#000 0%,rgba(0,0,0,.35) 55%,transparent 100%);
+  filter:blur(26px);transition:background-color 1.1s ease}
+.dk-stack{position:relative;aspect-ratio:3/2}
+.dk-c{position:absolute;inset:0;margin:0;padding:0;border:0;border-radius:calc(var(--cw) * .035);overflow:hidden;background:#111;cursor:zoom-in;
+  box-shadow:0 34px 70px -24px rgba(0,0,0,.85),inset 0 0 0 1px rgba(255,255,255,.08);transform-origin:50% 60%;
+  transition:transform 1s cubic-bezier(.22,.8,.2,1),filter 1s ease,opacity .9s ease}
+.dk-c img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.dk-c::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);pointer-events:none}
+.dk-c.d0{z-index:4;transform:none;filter:none;opacity:1;-webkit-box-reflect:below 16px linear-gradient(transparent 66%,rgba(255,255,255,.14))}
+.dk-c.d1{z-index:3;transform:translate(-2.6%,-6.5%) rotate(-4deg) scale(.95);filter:brightness(.42);opacity:1}
+.dk-c.d2{z-index:2;transform:translate(2.6%,-11%) rotate(3.5deg) scale(.9);filter:brightness(.28);opacity:.9}
+.dk-c.d3{z-index:1;transform:translateY(-13%) scale(.86);filter:brightness(.2);opacity:0}
+.dk-c.out{z-index:5;transform:translateY(58%) rotate(-4deg) scale(.92);filter:blur(10px) brightness(.8);opacity:0;
+  transition:transform .95s cubic-bezier(.5,0,.5,1),filter .9s ease,opacity .85s ease .1s}
+.dk-c.park{transition:none!important}
+.dk-c:focus-visible{outline:2px solid #f5f5f7;outline-offset:4px}
+@media (max-width:860px){.dk{--cw:min(88vw,calc((100svh - 330px) * 1.5))}}
+/* tune: whole deck + its reflection in one screen, back cards easier to see, stronger glow */
+.pf{padding-top:100px}
+.pf-head{margin-bottom:20px}
+.dk{--cw:min(820px,80vw,calc((100svh - 400px) * 1.25))}
+.dk-glow{opacity:.55}
+.dk-c.d1{transform:translate(-5%,-8%) rotate(-5deg) scale(.95);filter:brightness(.55)}
+.dk-c.d2{transform:translate(5%,-13%) rotate(4.5deg) scale(.9);filter:brightness(.38)}
+@media (max-width:860px){.dk{--cw:min(84vw,calc((100svh - 330px) * 1.5))}}
+.dk{--cw:min(860px,80vw,calc((100svh - 370px) * 1.3));margin-top:calc(var(--cw) * .15)}
+@media (max-width:860px){.dk{--cw:min(84vw,calc((100svh - 330px) * 1.5));margin-top:calc(var(--cw) * .17)}}
+/* the real renders are portrait (about 1560 x 2220), so the deck is portrait too */
+.dk{--ch:min(720px,calc(100svh - 380px));--cw:calc(var(--ch) * .7027);margin-top:calc(var(--cw) * .2)}
+.dk-stack{aspect-ratio:1560/2220}
+.dk-c img{object-position:50% 50%}
+.dk-c.d1{transform:translate(-9%,-5%) rotate(-6deg) scale(.95)}
+.dk-c.d2{transform:translate(9%,-9%) rotate(5deg) scale(.9)}
+.dk-glow{left:-45%;right:-45%;top:-14%;bottom:-10%}
+@media (max-width:860px){.dk{--ch:min(calc(100svh - 330px),calc(66vw / .7027));--cw:calc(var(--ch) * .7027);margin-top:calc(var(--cw) * .22)}}
+/* bigger cards: the deck alone fills most of the screen (the heading sits above it) */
+.dk{--ch:min(860px,calc(100svh - 190px));--cw:calc(var(--ch) * .7027)}
+@media (max-width:860px){.dk{--ch:min(calc(100svh - 170px),calc(80vw / .7027));--cw:calc(var(--ch) * .7027)}}
+
+/* ================= v8: hero opening film (close-ups under moving light, then pull back) ================= */
+/* new box render: almost square, so the stage is sized by height */
+.ph-stage{width:min(640px,72vw,calc((100svh - 104px - var(--fs) * .5 - 150px) * 1.0))}
+@media (max-width:860px){.ph-stage{width:min(84vw,calc((100svh - 92px - var(--fs) * 1.4 - 190px) * 1.0))}}
+.ph-box{filter:drop-shadow(0 40px 60px rgba(0,0,0,.85))}
+
+/* lighting: a neutral studio light from above replaces the teal beam */
+.ph-beam{display:none}
+.ph-glow{display:none}
+.ph-spot{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(60% 55% at 50% 0%,rgba(255,255,255,.13),rgba(255,255,255,.04) 55%,rgba(255,255,255,0) 80%),
+             radial-gradient(40% 22% at 50% 78%,rgba(120,170,210,.10),rgba(0,0,0,0) 100%)}
+
+/* final state is the plain state; the film only runs while <html> has .play */
+.ph-film{display:none}
+.ph-title,.ph-title .ch,.ph-stage,.ph-desc{opacity:1;filter:none;transform:none;transition:none}
+.ph-title{letter-spacing:-.055em}
+
+html.play .ph-film{display:block;position:absolute;inset:0;z-index:20;background:#000;overflow:hidden;pointer-events:none;animation:fOut .8s ease 4.1s both}
+@keyframes fOut{to{opacity:0;visibility:hidden}}
+.shot{position:absolute;inset:0;opacity:0}
+.shot img{position:absolute;left:50%;top:50%;width:calc(max(100vw,100svh) * 2.1);max-width:none;height:auto;
+  filter:brightness(.62) contrast(1.15) saturate(.9)}
+.shot::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 30%,rgba(0,0,0,.85) 85%)}
+.shot::after{content:"";position:absolute;inset:-20%;z-index:2;mix-blend-mode:overlay;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.75) 50%,rgba(255,255,255,0) 62%) 0 0/250% 100% no-repeat}
+html.play .shot{animation:shot 1.5s ease both}
+html.play .shot img{animation:pan 1.5s cubic-bezier(.3,.1,.3,1) both}
+html.play .shot::after{animation:sweep 1.5s ease-in-out both}
+html.play .s1,html.play .s1 img,html.play .s1::after{animation-delay:.15s}
+html.play .s2,html.play .s2 img,html.play .s2::after{animation-delay:1.5s}
+html.play .s3,html.play .s3 img,html.play .s3::after{animation-delay:2.85s}
+@keyframes shot{0%{opacity:0}18%{opacity:1}82%{opacity:1}100%{opacity:0}}
+@keyframes pan{from{transform:translate(calc(var(--x) * -1 + var(--dx)),calc(var(--y) * -1 + var(--dy))) scale(1.08)}
+  to{transform:translate(calc(var(--x) * -1 - var(--dx)),calc(var(--y) * -1 - var(--dy))) scale(1)}}
+@keyframes sweep{from{background-position:120% 0}to{background-position:-20% 0}}
+
+/* pull back: the whole box arrives from close up while the light comes up */
+html.play .ph-stage{animation:stageIn 1.7s cubic-bezier(.2,.8,.2,1) 4s both}
+@keyframes stageIn{0%{opacity:0;transform:scale(1.6) translateY(6%);filter:brightness(.3) blur(8px)}35%{opacity:1}100%{opacity:1;transform:none;filter:none}}
+html.play .ph-spot{animation:lightUp 2.2s ease 4.3s both}
+@keyframes lightUp{from{opacity:0}to{opacity:1}}
+/* the name fades up out of the dark and tightens, like the brand line in the film */
+html.play .ph-title{animation:titleIn 1.6s cubic-bezier(.2,.8,.2,1) 4.9s both}
+@keyframes titleIn{from{opacity:0;letter-spacing:.12em;filter:blur(6px);color:#3a3a3c}to{opacity:1;letter-spacing:-.055em;filter:none;color:#f5f5f7}}
+html.play .ph-desc{animation:upIn 1s cubic-bezier(.2,.8,.2,1) 5.8s both}
+@keyframes upIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+html.play .pn{animation:navIn .8s ease 5.6s both}
+@keyframes navIn{from{opacity:0}to{opacity:1}}
+html.play,html.play body{overflow:hidden}
+@media (prefers-reduced-motion:reduce){html.play .ph-film{display:none}}
+
+/* ================= v9: softer shadow, smoother opening ================= */
+/* soft shadow: a wide blurred pool under the box instead of the hard baked shadow */
+.ph-box{filter:none}
+.ph-box::before{content:"";position:absolute;left:8%;right:8%;bottom:-2%;height:22%;z-index:-1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,.35) 55%,rgba(0,0,0,0));filter:blur(18px)}
+.ph-stage::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-8%;height:26%;z-index:-2;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,255,255,.07),rgba(255,255,255,0));filter:blur(24px)}
+.ph-stage{position:relative;z-index:3}
+
+/* smoother film: longer shots that cross-fade into each other, GPU-only movement */
+html.play .ph-film{animation:fOut 1.3s cubic-bezier(.4,0,.2,1) 4.6s both}
+.shot,.shot img{will-change:opacity,transform;backface-visibility:hidden}
+html.play .shot{animation:shot 2s linear both}
+html.play .shot img{animation:pan 2s cubic-bezier(.37,0,.63,1) both}
+@keyframes shot{0%{opacity:0}22%{opacity:1}78%{opacity:1}100%{opacity:0}}
+@keyframes pan{from{transform:translate3d(calc(var(--x) * -1 + var(--dx)),calc(var(--y) * -1 + var(--dy)),0) scale(1.06)}
+  to{transform:translate3d(calc(var(--x) * -1 - var(--dx)),calc(var(--y) * -1 - var(--dy)),0) scale(1)}}
+/* light sweep moves by transform (no repaint) */
+.shot::after{inset:0 auto 0 0;width:70%;background:linear-gradient(105deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.6) 50%,rgba(255,255,255,0) 80%);will-change:transform}
+html.play .shot::after{animation:sweep 2s cubic-bezier(.45,0,.55,1) both}
+@keyframes sweep{from{transform:translate3d(160%,0,0)}to{transform:translate3d(-110%,0,0)}}
+html.play .s1,html.play .s1 img,html.play .s1::after{animation-delay:.1s}
+html.play .s2,html.play .s2 img,html.play .s2::after{animation-delay:1.65s}
+html.play .s3,html.play .s3 img,html.play .s3::after{animation-delay:3.2s}
+
+/* pull back: opacity + scale only, long soft ease */
+.ph-stage{will-change:transform,opacity}
+html.play .ph-stage{animation:stageIn 2.4s cubic-bezier(.16,1,.3,1) 4.5s both}
+@keyframes stageIn{0%{opacity:0;transform:scale(1.45) translate3d(0,5%,0)}40%{opacity:1}100%{opacity:1;transform:none}}
+html.play .ph-spot{animation:lightUp 2.6s cubic-bezier(.4,0,.2,1) 4.8s both}
+/* title: fade, settle and sharpen (no letter-spacing change, so no layout work per frame) */
+.ph-title{will-change:transform,opacity}
+html.play .ph-title{animation:titleIn 1.8s cubic-bezier(.16,1,.3,1) 5.4s both}
+@keyframes titleIn{from{opacity:0;transform:scale(1.06) translate3d(0,10px,0);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+html.play .ph-desc{animation:upIn 1.2s cubic-bezier(.16,1,.3,1) 6.3s both}
+html.play .pn{animation:navIn 1s ease 6s both}
+
+/* ================= v10: hero heading in the section style, word reveals ================= */
+/* hero heading: same look as the other sections (big faded word + white line over it) */
+.ph-head{position:relative;z-index:1;margin:0;white-space:nowrap}
+.ph-head .tx-sub{font-size:clamp(38px,5.4vw,88px);top:46%}
+html.play .ph-head,html.play .ph-title{animation:none}
+.ph-stage{--fs:clamp(96px,min(16vw,25svh),250px);margin-top:calc(var(--fs) * -.12)}
+@media (max-width:860px){.ph-head .tx-big{font-size:23vw}.ph-head .tx-sub{font-size:11vw;top:44%}.ph-stage{--fs:23vw;margin-top:calc(var(--fs) * -.05)}}
+
+/* words: fade up out of a soft blur, one after another */
+.dw{display:inline-block;opacity:0;filter:blur(6px);transform:translate3d(0,10px,0);
+  transition:opacity .6s ease,filter .7s ease,transform .8s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i) * 28ms)}
+.ph-desc{opacity:1!important;transform:none!important;animation:none!important}
+.ph-desc.on .dw,.pd-card.in .dw{opacity:1;filter:none;transform:none}
+
+/* story cards: number and title rise in first, then the text word by word */
+.pd-card .n,.pd-card h3{opacity:0;filter:blur(8px);transform:translate3d(0,16px,0);transition:opacity .7s ease,filter .8s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.pd-card h3{transition-delay:.08s}
+.pd-card .dw{transition-delay:calc(.25s + var(--i) * 22ms)}
+.pd-card.in .n,.pd-card.in h3{opacity:var(--f,1);filter:none;transform:none}
+
+/* new story box render (no shadow, no background) */
+.pd-box{top:calc(50vh - min(500px,calc(60vh * 1.156)) * .433 + 38px)}
+.pd-box{width:min(100%,520px,calc(60vh * 1.156))}
+@media (max-width:860px){.pd-box{width:min(66vw,360px);top:auto}}
+@media (prefers-reduced-motion:reduce){.dw,.pd-card .n,.pd-card h3{opacity:1!important;filter:none!important;transform:none!important}}
+
+/* ================= v11 ================= */
+/* hero heading: "Tanishq" a little smaller, "Diamond Box" in proportion; sized by width AND height so the box always has room */
+.ph-head{--fs:clamp(78px,min(12.5vw,18svh),200px)}
+.ph-head .tx-big{font-size:var(--fs)}
+.ph-head .tx-sub{font-size:calc(var(--fs) * .4);top:40%}
+.ph-stage{--fs:clamp(78px,min(12.5vw,18svh),200px);width:min(620px,70vw,calc(100svh - 104px - var(--fs) * .8 - 175px));margin-top:calc(var(--fs) * -.08)}
+@media (max-width:860px){
+  .ph-head{--fs:min(22vw,12svh)}
+  .ph-stage{--fs:min(22vw,12svh);width:min(84vw,calc(100svh - 92px - var(--fs) * .8 - 230px));margin-top:calc(var(--fs) * -.02)}
+}
+
+/* big faded words: room for descenders (the y in Story, the j in Projects) */
+.tx-big{padding-bottom:.16em;margin-bottom:-.16em;
+  background:linear-gradient(180deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.14) 50%,rgba(255,255,255,.05) 78%,rgba(255,255,255,0) 100%);-webkit-background-clip:text;background-clip:text}
+.ph-head .tx-big{color:transparent}
+
+/* natural floor shadows (like the iPad in Let's Connect): a soft lit floor with a darker contact shadow, a little below the box */
+.ph-box::before,.ph-stage::after{display:none}
+.ph-box,.pd-box{position:relative}
+.ph-box::after,.pd-box::after{content:"";position:absolute;z-index:0;left:16%;right:8%;bottom:-6%;height:12%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(0,0,0,.92),rgba(0,0,0,.55) 45%,rgba(0,0,0,0) 100%);filter:blur(10px)}
+.ph-box>img,.pd-box>img{position:relative;z-index:1}
+.ph-stage::before,.pd-art::before{content:"";position:absolute;z-index:0;pointer-events:none;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(190,205,220,.2),rgba(190,205,220,.07) 55%,rgba(190,205,220,0) 100%);filter:blur(14px)}
+.ph-stage::before{left:-4%;right:-4%;bottom:-14%;height:26%}
+.ph-box{z-index:1}
+/* story box: the lit floor travels with the sticky box */
+.pd-art::before{display:none}
+.pd-box::before{content:"";position:absolute;z-index:0;left:-6%;right:-6%;bottom:-16%;height:28%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(190,205,220,.12),rgba(190,205,220,.04) 55%,rgba(190,205,220,0) 100%);filter:blur(14px)}
+.pd-box{filter:none}
+/* story box stays pinned (sticky) while the cards scroll — the shadow rules above had turned this off */
+.pd-box{position:sticky}
+@media (max-width:860px){.pd-box{position:relative}}
+/* hero box a little bigger */
+.ph-stage{width:min(700px,76vw,calc((100svh - 104px - var(--fs) * .8 - 175px) * 1.12))}
+@media (max-width:860px){.ph-stage{width:min(90vw,calc((100svh - 92px - var(--fs) * .8 - 230px) * 1.12))}}
+/* hero box bigger again */
+.ph-stage{width:min(780px,80vw,calc((100svh - 104px - var(--fs) * .8 - 165px) * 1.26))}
+.ph-desc{margin-top:10px}
+@media (max-width:860px){.ph-stage{width:min(94vw,calc((100svh - 92px - var(--fs) * .8 - 225px) * 1.26))}}
+html.play{overscroll-behavior:none}
+/* hero box fills all the height left between the heading and the description (never overlaps either) */
+.ph{padding-top:96px;padding-bottom:22px}
+.ph-stage{flex:1 1 0;min-height:0;width:min(820px,88vw);display:flex;justify-content:center;align-items:flex-start}
+.ph-box{height:100%;max-width:100%;aspect-ratio:1865/1821}
+.ph-box>img{width:100%;height:100%;object-fit:contain}
+.ph-desc{max-width:760px;font-size:17px;margin-top:6px;flex:none}
+.ph-head{flex:none}
+@media (max-width:860px){.ph{padding-top:88px;padding-bottom:22px}.ph-stage{width:94vw}.ph-desc{font-size:15px}}
+@media (max-width:860px){.ph-stage{align-items:center}}
+
+/* ================= v12: grounded boxes, darker shadows ================= */
+/* hero: much less grey in the floor light, deeper black contact shadow */
+.ph-stage::before{background:radial-gradient(closest-side,rgba(255,255,255,.075),rgba(255,255,255,.025) 55%,rgba(255,255,255,0) 100%);bottom:-10%;height:22%}
+.ph-box::after{background:radial-gradient(closest-side,#000 0%,rgba(0,0,0,.95) 40%,rgba(0,0,0,.6) 65%,rgba(0,0,0,0) 100%);filter:blur(12px);
+  left:10%;right:4%;bottom:-5%;height:14%}
+
+/* story box: sits on the ground — a squashed silhouette of the box under its base (contact shadow) on a faint lit floor */
+.pd-box::before{left:-10%;right:-10%;bottom:-12%;height:26%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.085),rgba(255,255,255,.03) 55%,rgba(255,255,255,0) 100%);filter:blur(14px)}
+.pd-box::after{left:0;right:0;top:auto;bottom:-3%;height:100%;border-radius:0;
+  background:var(--story-img,url(/assets/tanishq/box_story.webp)) center bottom/100% auto no-repeat;filter:brightness(0) blur(7px);opacity:.95;
+  transform-origin:50% 100%;transform:scaleY(.12)}
+.pd-box .pd-contact{display:none}
+
+/* ================= v13: phone fixes ================= */
+/* 7. no sideways scrolling (the grey bar at the bottom of the phone was a horizontal scrollbar) */
+html,body{overflow-x:clip;max-width:100%}
+.ph,.pd,.pf,.pm,.fs2{overflow-x:clip}
+
+/* 2 + 3. text slides up line by line, then sharpens */
+.dw{transform:translate3d(0,.9em,0);filter:blur(8px);
+  transition:opacity .7s ease,filter .8s ease,transform .9s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--l,0) * 130ms + var(--i) * 6ms)}
+.pd-card .dw{transition-delay:calc(.3s + var(--l,0) * 120ms + var(--i) * 5ms)}
+
+@media (max-width:860px){
+  /* 1. bigger headings: big word sized to fit its length, the white line about 40% bigger */
+  .tx-big{font-size:min(27vw,calc(94vw / (var(--n,6) * .6)))}
+  .pf-head .tx-big{font-size:min(27vw,calc(94vw / (var(--n,6) * .6)))}
+  .tx-sub{font-size:9.4vw}
+  .ph-head .tx-sub{font-size:calc(var(--fs) * .5)}
+
+  /* 9. bigger story box */
+  .pd-box{width:min(82vw,440px)}
+
+  /* 5. render stack fits the screen, cards behind included */
+  .dk{--ch:min(calc(100svh - 290px),calc(66vw / .7027));--cw:calc(var(--ch) * .7027);margin-bottom:calc(var(--cw) * .12)}
+  .pf{padding-bottom:20px}
+
+  /* 4 + 6. no empty screens around the folders */
+  .pm{min-height:0;padding-top:56px;padding-bottom:24px;justify-content:flex-start}
+}
+/* same gaps on laptops, a little roomier */
+.pm{min-height:0}
+.pf{padding-bottom:40px}
+/* softer light sweep in the opening close-ups: wide, dim, feathered */
+.shot::after{width:120%;mix-blend-mode:soft-light;opacity:.85;filter:blur(30px);
+  background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.08) 25%,rgba(255,255,255,.28) 50%,rgba(255,255,255,.08) 75%,rgba(255,255,255,0) 100%)}
+html.play .shot::after{animation:sweep 2s cubic-bezier(.45,0,.55,1) both}
+@keyframes sweep{from{transform:translate3d(110%,0,0)}to{transform:translate3d(-120%,0,0)}}
+/* render stack: leaving card drops less and fades sooner, shorter reflection, and room below so nothing reaches the next heading */
+.dk-c.out{transform:translateY(22%) rotate(-3deg) scale(.94);transition:transform .9s cubic-bezier(.5,0,.5,1),filter .7s ease,opacity .55s ease}
+.dk-c.d0{-webkit-box-reflect:below 12px linear-gradient(transparent 82%,rgba(255,255,255,.12))}
+.dk{margin-bottom:calc(var(--ch) * .3)}
+@media (max-width:860px){.dk{margin-bottom:calc(var(--ch) * .34)}.pm{padding-top:40px}}
+/* a little less space between the render stack and "Projects" */
+.dk{margin-bottom:calc(var(--ch) * .2)}
+@media (max-width:860px){.dk{margin-bottom:calc(var(--ch) * .2)}.pm{padding-top:28px}}
+@media (min-width:861px){.pm{padding-top:60px}}
+.ph-box::after{-webkit-mask:none;mask:none;animation:none}
+
+/* the box has its own layer, so the scroll-driven card animation next to it cannot make it shake or shimmer */
+.pd-box{will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pd-box img{backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(0)}
+.pd-box::before,.pd-box::after{will-change:transform}
+html.leaving body{opacity:0;transition:opacity .26s ease}
+</style><style id="sd-noscrollbar">html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}</style><style>.tw-m{display:none}@media (hover:none),(pointer:coarse){.tw-pc{display:none}.tw-m{display:inline}}</style></head><body>
+<header class="pn" id="pn">
+  <a class="pn-back" href="/index.html#showcase" aria-label="Back to the portfolio">
+    <span class="pn-sd" aria-hidden="true"><span class="s">S</span><span class="d">D</span><i class="dot"></i>
+      <svg class="pn-arrow" viewBox="0 0 30 24"><path class="ln" d="M4 12H26"/><path class="h1" d="M4 12L12 4"/><path class="h2" d="M4 12L12 20"/></svg></span>
+    <span class="pn-label">Back</span>
+  </a>
+  <nav class="pn-links" aria-label="Menu"><a href="/index.html" data-to="top">Home</a><a href="/index.html#about" data-to="about">About Me</a><a href="/index.html#showcase" data-to="showcase">Showcase</a><a href="/index.html#connect" data-to="connect">Let’s Connect</a></nav>
+  <button class="pn-menu" type="button" aria-label="Open menu" aria-expanded="false"><i></i></button>
+</header>
+<div class="pn-sheet" id="pnSheet" aria-hidden="true"><nav><a style="--i:0" href="/index.html" data-to="top">Home</a><a style="--i:1" href="/index.html#about" data-to="about">About Me</a><a style="--i:2" href="/index.html#showcase" data-to="showcase">Showcase</a><a style="--i:3" href="/index.html#connect" data-to="connect">Let’s Connect</a></nav><p class="pn-foot" aria-hidden="true">Suvit Dashora · Graphic &amp; Packaging Designer</p></div>
+
+<main>
+  <!-- 1. hero -->
+  <section class="ph" id="hero">
+    <div class="ph-beam" aria-hidden="true"></div>
+    <div class="ph-glow" aria-hidden="true"></div>
+    <div class="ph-film" aria-hidden="true"><div class="shot s1" style="--x:64%;--y:42%;--dx:6%;--dy:-2%"><img src="/assets/tanishq/box3_hi.webp" alt=""></div><div class="shot s2" style="--x:20%;--y:12%;--dx:-5%;--dy:3%"><img src="/assets/tanishq/box3_hi.webp" alt=""></div><div class="shot s3" style="--x:40%;--y:72%;--dx:5%;--dy:2%"><img src="/assets/tanishq/box3_hi.webp" alt=""></div></div>
+    <div class="ph-spot" aria-hidden="true"></div>
+    <h1 class="tx-head ph-head" aria-label="Tanishq Diamond Box"><span class="tx-big" aria-hidden="true">Tanishq</span><span class="tx-sub" aria-hidden="true"><i>Diamond</i> <i>Box</i></span></h1>
+    <div class="ph-stage"><div class="ph-box"><img src="/assets/tanishq/box3_hi.webp" alt="Tanishq Festival of Diamonds gift box" width="1865" height="1821"></div></div>
+    <p class="ph-desc">I designed this box for Tanishq. The idea was to give it a <span class="hl">diamond-inspired shape</span> that feels <span class="hl">festive and premium</span>, while keeping the overall look <span class="hl">clean and elegant</span>.</p>
+  </section>
+
+  <!-- 2. the story: stacking cards + fixed box -->
+  <section class="pd" id="about-project">
+    <h2 class="tx-head pd-head"><span class="tx-big" aria-hidden="true" style="--n:5">Story</span><span class="tx-sub"><i>Behind</i> <i>the</i> <i>box.</i></span></h2>
+    <div class="pd-cards">
+      <article class="pd-card"><span class="n">01</span><h3>The Challenge</h3>
+        <p>The main challenge was to design something that <span class="hl">celebrated diamonds</span> without making it feel flashy or cluttered. The packaging needed to <span class="hl">stand out on its own</span> and also <span class="hl">elevate the unboxing moment</span>.</p></article>
+      <article class="pd-card"><span class="n">02</span><h3>My Approach</h3>
+        <p>I sketched out a <span class="hl">diamond-inspired structure</span> with simple, clean detailing. The idea was to <span class="hl">let the shape itself carry the story</span>: a design that felt modern, elegant, and celebratory without being overdone.</p></article>
+      <article class="pd-card"><span class="n">03</span><h3>The Outcome</h3>
+        <p>The final box design reflected exactly what we set out for: <span class="hl">premium, festive</span>, and <span class="hl">aligned with Tanishq’s brand identity</span>.</p></article>
+    </div>
+    <div class="pd-art"><div class="pd-box"><img src="/assets/tanishq/box_story.webp" alt="" width="1300" height="1125"></div></div>
+  </section>
+
+  <!-- 3. final output -->
+  <section class="pf" id="output">
+    <div class="pf-head"><h2 class="tx-head"><span class="tx-big" aria-hidden="true" style="--n:6">Output</span><span class="tx-sub"><i>The</i> <i>final</i> <i>renders.</i></span></h2><p><span class="tw-pc">Click</span><span class="tw-m">Tap</span> the render to see it full screen</p></div>
+    <div class="dk"><div class="dk-glow" aria-hidden="true"></div><div class="dk-stack"><button class="dk-c" type="button" aria-label="Open render 1 full screen"><img src="/assets/tanishq/out1.webp" alt="Tanishq diamond box held in two hands"></button><button class="dk-c" type="button" aria-label="Open render 2 full screen"><img src="/assets/tanishq/out2.webp" alt="Tanishq diamond box on a table with pearl earrings"></button><button class="dk-c" type="button" aria-label="Open render 3 full screen"><img src="/assets/tanishq/out3.webp" alt="Festival of Diamonds poster with the box held in one hand"></button></div></div>
+  </section>
+  <div class="pf-lb" id="lb" role="dialog" aria-label="Render"><img alt=""><button class="x" aria-label="Close">✕</button><button class="pv" aria-label="Previous">‹</button><button class="nx" aria-label="Next">›</button></div>
+
+  <!-- 4. more projects: glass folders that turn and open, cards fan out -->
+  <section class="pm" id="more">
+    <h2 class="tx-head"><span class="tx-big" aria-hidden="true" style="--n:8">Projects</span><span class="tx-sub"><i>More</i> <i>to</i> <i>explore.</i></span></h2>
+    <div class="gf-row">
+      <a class="gf puff l" href="/index.html#showcase" data-slide="2" aria-label="Open Puffkins">
+        <div class="gf-glow" aria-hidden="true"></div>
+        <div class="gf-rig"><div class="gf-back"><span class="gf-tab"></span></div><div class="gf-card"><img src="/assets/showcase/puffkins.webp" alt=""></div><div class="gf-front"><span class="gf-label">Puffkins</span></div></div>
+      </a>
+      <a class="gf cocoa r" href="/index.html#showcase" data-slide="1" aria-label="Open Crème Cocoa">
+        <div class="gf-glow" aria-hidden="true"></div>
+        <div class="gf-rig"><div class="gf-back"><span class="gf-tab"></span></div><div class="gf-card"><img src="/assets/showcase/cremecocoa.webp" alt=""></div><div class="gf-front"><span class="gf-label">Crème Cocoa</span></div></div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="fs2" id="footer">
+  <div class="fs2-in">
+    <div class="fs2-copy">
+      <p class="fs2-kick">Thanks for scrolling</p>
+      <h2 class="fs2-title">Think outside<br><em>the box.</em></h2>
+      <p class="fs2-sub">Let’s make something people can’t wait to open.</p>
+      <nav class="fs2-social" aria-label="Social links">
+        <a href="#" aria-label="Behance (link to add)"><b>Bē</b>Behance</a>
+        <a href="#" aria-label="LinkedIn (link to add)"><b>in</b>LinkedIn</a>
+        <a href="#" aria-label="Instagram (link to add)"><b class="ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle class="dot" cx="17.3" cy="6.7" r="1.25"/></svg></b>Instagram</a>
+      </nav>
+    </div>
+    <div class="fs2-copy fs2-end">
+      <p class="fs2-hint"><kbd>esc</kbd><span class="pc">Press Esc or click the key to go back to the start</span><span class="m">Tap the esc key to go back to the start</span></p>
+      <div class="fs2-sign"><a class="fs2-logo" href="#about" aria-label="Back to the start">SD<i>.</i></a><p>© 2026 Suvit Dashora · Packaging Designer</p></div>
+    </div>
+    <div class="fs2-art">
+      <img src="/assets/footer/esc_art.webp" srcset="/assets/footer/esc_art_s.webp 1200w, /assets/footer/esc_art.webp 2180w" sizes="(max-width:900px) 100vw, 62vw"
+           alt="Suvit climbing out of the open Esc key of a lavender keyboard" width="2180" height="1286" decoding="async">
+      <button class="fs2-esc" id="fs2Esc" type="button" aria-label="Esc: back to the start"></button>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+"use strict";
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+// nav: SD. becomes the back arrow once the page has opened
+const pn = $('#pn');
+// hero heading: split into letters, then play the entrance once the font is ready
+const ph = $('.ph');
+$$('.ph-title .w').forEach(w => { const t = w.textContent; w.textContent = '';
+  [...t].forEach(c => { const s = document.createElement('span'); s.className = 'ch'; s.setAttribute('aria-hidden', 'true'); s.textContent = c === ' ' ? '\u00a0' : c; w.appendChild(s); }); });
+$$('.ph-title .ch').forEach((c, i) => c.style.setProperty('--i', i));
+const goHero = () => requestAnimationFrame(() => ph.classList.add('go'));
+// opening film: close-ups of the box under moving light, then it pulls back to the hero. Any scroll, key or tap skips it.
+const root = document.documentElement;
+// the page can't be scrolled while the film plays; a click or tap skips it
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (root.classList.contains('play')) scrollTo(0, 0);
+const KEYS = new Set([' ', 'Spacebar', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End']);
+const block = e => { if (!root.classList.contains('play')) return; if (e.type === 'keydown' && !KEYS.has(e.key)) return; e.preventDefault(); };
+['wheel', 'touchmove', 'keydown'].forEach(ev => addEventListener(ev, block, {passive:false}));
+const endFilm = () => { ['wheel', 'touchmove', 'keydown'].forEach(ev => removeEventListener(ev, block)); removeEventListener('click', skip); };
+const skip = () => { if (!root.classList.contains('play')) return; root.classList.remove('play'); root.classList.add('skip'); endFilm(); };
+// on phones and tablets (touch screens) a tap never skips the film; on a computer a click still can
+const touch = matchMedia('(hover: none), (pointer: coarse)').matches || navigator.maxTouchPoints > 0;
+if (!touch) addEventListener('click', skip);
+setTimeout(() => { root.classList.remove('play'); endFilm(); }, 8200);
+(document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 900))]) : Promise.resolve()).then(goHero);
+
+// back arrow loops: SD. -> arrow, holds, back to SD., again (pauses on the arrow while hovered)
+let hold = false;
+const pb = $('.pn-back');
+pb.addEventListener('mouseenter', () => { hold = true; pn.classList.add('back'); });
+pb.addEventListener('mouseleave', () => { hold = false; });
+pb.addEventListener('focus', () => { hold = true; pn.classList.add('back'); });
+pb.addEventListener('blur', () => { hold = false; });
+function loop(){ if (!hold) pn.classList.add('back'); setTimeout(() => { if (!hold) pn.classList.remove('back'); setTimeout(loop, 1700); }, 3600); }
+setTimeout(loop, 1200);
+// (on the real site Back zooms out to the iPad; in the dummy it just goes to the top)
+// leaving for the main page: a short fade to black, and a note saying where to land there
+const goMain = (note, e) => { if (e) e.preventDefault(); try { if (note) sessionStorage.setItem('sd:return', JSON.stringify(note)); else sessionStorage.removeItem('sd:return'); } catch(err){}
+  document.documentElement.classList.add('leaving'); setTimeout(() => { location.href = '/'; }, 140); };
+// warm the main page while this one is open, so coming back does not wait on the network
+(window.requestIdleCallback || setTimeout)(() => { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = '/'; document.head.appendChild(l); });
+$('.pn-back').addEventListener('click', e => goMain({to:'showcase', zoom:+($('.pn-back').dataset.zoom || 0)}, e));
+// Home (data-to=top) = the Press Enter page: no note, so the main page shows its hero
+document.querySelectorAll('a[data-to]').forEach(a => a.addEventListener('click', e => { const t = a.dataset.to; goMain(t === 'top' ? null : {to:t}, e); }));
+document.querySelectorAll('.gf[data-slide]').forEach(a => a.addEventListener('click', e => goMain({to:'showcase', slide:+a.dataset.slide}, e)));
+addEventListener('pageshow', e => { if (e.persisted) document.documentElement.classList.remove('leaving'); });
+// phone menu
+const mb = $('.pn-menu'), sheet = $('#pnSheet');
+const setMenu = o => { document.documentElement.classList.toggle('menu-open', o); mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); sheet.setAttribute('aria-hidden', !o); };
+mb.addEventListener('click', () => setMenu(!document.documentElement.classList.contains('menu-open')));
+sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+addEventListener('resize', () => { if (innerWidth > 860) setMenu(false); });
+
+// stacking cards: a card sinks back (slightly smaller, darker) as the next one slides over it
+const cards = $$('.pd-card'), DIM = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dim')) || .35;
+// all cards share the height of the tallest one, so each covers the one before completely
+const pdc = $('.pd-cards');
+function sizeCards(){ pdc.style.removeProperty('--ch'); const h = Math.max(...cards.map(c => c.offsetHeight)); pdc.style.setProperty('--ch', h + 'px'); }
+sizeCards(); addEventListener('resize', sizeCards); document.fonts && document.fonts.ready.then(sizeCards);
+function stack(){
+  cards.forEach((c, i) => {
+    const nx = cards[i + 1]; let p = 0;
+    if (nx){ const a = c.getBoundingClientRect(), b = nx.getBoundingClientRect(); p = Math.min(1, Math.max(0, 1 - (b.top - a.top) / (a.height + 40))); }
+    c.style.transform = `scale(${1 - .05 * p})`; c.style.filter = `brightness(${1 - DIM * p})`; c.style.setProperty('--f', Math.max(0, 1 - p * 1.3).toFixed(3));
+  });
+}
+
+// final output: a deck of renders; every few seconds the front card drops away and the next one comes forward,
+// the glow behind takes the colour of the render in front
+const tiles = $$('.dk-c'), dk = $('.dk'), glow = $('.dk-glow'); let k = 0, dkOn = false, dkHold = false, dkT;
+const tint = img => { try { const c = document.createElement('canvas'); c.width = c.height = 8; const x = c.getContext('2d'); x.drawImage(img, 0, 0, 8, 8);
+  const d = x.getImageData(0, 0, 8, 8).data; let r = 0, g = 0, b = 0; for (let i = 0; i < d.length; i += 4){ r += d[i]; g += d[i+1]; b += d[i+2]; }
+  const n = d.length / 4; return [r / n, g / n, b / n].map(v => Math.round(v)).join(','); } catch(e){ return '120,140,160'; } };
+const tints = tiles.map(() => '120,140,160');
+tiles.forEach((t, i) => { const im = t.querySelector('img'); const set = () => { tints[i] = tint(im); if (i === k) glow.style.setProperty('--g', tints[i]); };
+  im.complete ? set() : im.addEventListener('load', set); });
+function layout(leaving){
+  tiles.forEach((t, i) => { const d = (i - k + tiles.length) % tiles.length;
+    t.classList.remove('d0', 'd1', 'd2', 'd3', 'out');
+    if (i === leaving){ t.classList.add('out'); setTimeout(() => { t.classList.add('park'); t.classList.remove('out'); t.classList.add('d3');
+      requestAnimationFrame(() => requestAnimationFrame(() => t.classList.remove('park'))); }, 950); }
+    else t.classList.add('d' + Math.min(d, 3));
+    t.tabIndex = d === 0 ? 0 : -1; });
+  glow.style.setProperty('--g', tints[k]);
+}
+function next(){ const was = k; k = (k + 1) % tiles.length; layout(was); }
+function tickDeck(){ clearTimeout(dkT); dkT = setTimeout(() => { if (dkOn && !dkHold && !lb.classList.contains('open')) next(); tickDeck(); }, 2800); }
+layout(-1); tickDeck();
+new IntersectionObserver(es => es.forEach(e => { dkOn = e.isIntersecting; }), {threshold:.4}).observe(dk);
+dk.addEventListener('mouseenter', () => dkHold = true); dk.addEventListener('mouseleave', () => dkHold = false);
+function drift(){}
+// lightbox
+const lb = $('#lb'), lbi = lb.querySelector('img'); let cur = 0;
+const show = i => { cur = (i + tiles.length) % tiles.length; lbi.src = tiles[cur].querySelector('img').src; };
+tiles.forEach((t, i) => t.addEventListener('click', () => { show(i); lb.classList.add('open'); }));
+let sx2 = 0; dk.addEventListener('touchstart', e => { sx2 = e.touches[0].clientX; }, {passive:true});
+dk.addEventListener('touchend', e => { if (Math.abs(e.changedTouches[0].clientX - sx2) > 40){ next(); tickDeck(); } });
+lb.querySelector('.x').onclick = () => lb.classList.remove('open');
+lb.querySelector('.pv').onclick = e => { e.stopPropagation(); show(cur - 1); };
+lb.querySelector('.nx').onclick = e => { e.stopPropagation(); show(cur + 1); };
+lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+addEventListener('keydown', e => { if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') lb.classList.remove('open'); if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+let sx = 0; lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, {passive:true});
+lb.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 40) show(cur + (d < 0 ? 1 : -1)); });
+
+// more projects: the folders tilt up as they come in (phones: each one as it reaches the middle)
+const pm = $('#more');
+let pmT; new IntersectionObserver(es => es.forEach(e => { pm.classList.toggle('on', e.isIntersecting); clearTimeout(pmT);
+  if (e.isIntersecting) pmT = setTimeout(() => pm.classList.add('ready'), 2000); else pm.classList.remove('ready'); }), {threshold:.35}).observe(pm);
+const fds = $$('.fd');
+function folders(){
+  if (innerWidth > 860) return;
+  fds.forEach(f => { const r = f.getBoundingClientRect(); f.classList.toggle('on', r.top < innerHeight * .62 && r.bottom > innerHeight * .3); });
+}
+
+let tick = false;
+const onScroll = () => { if (tick) return; tick = true; requestAnimationFrame(() => { stack(); drift(); folders(); tick = false; }); };
+addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize', onScroll); onScroll();
+
+// section headings: big faded word rises out of a blur, the line drops in word by word
+const hio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), {threshold:.5});
+$$('.tx-head:not(.ph-head)').forEach(t => hio.observe(t));
+
+// split text into words (keeping highlighted phrases) so it can be revealed word by word
+function splitWords(el){ let n = 0;
+  const walk = node => [...node.childNodes].forEach(c => {
+    if (c.nodeType === 3){ const f = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(p => { if (!p) return; if (/^\s+$/.test(p)){ f.appendChild(document.createTextNode(p)); return; }
+        const s = document.createElement('span'); s.className = 'dw'; s.style.setProperty('--i', n++); s.textContent = p; f.appendChild(s); });
+      c.replaceWith(f); }
+    else if (c.nodeType === 1) walk(c); });
+  walk(el); }
+
+// hero: heading + description come in when the opening film ends (or at once if it was skipped)
+const phHead = $('.ph-head'), phDesc = $('.ph-desc'); splitWords(phDesc);
+let heroDone = false;
+function markLines(el){ let top = null, l = -1; el.querySelectorAll('.dw').forEach(w => { const t = w.offsetTop; if (top === null || t > top + 4){ l++; top = t; } w.style.setProperty('--l', l); }); }
+const lineTargets = () => [phDesc, ...$$('.pd-card p')];
+const relines = () => lineTargets().forEach(markLines);
+const heroOn = () => { if (heroDone) return; heroDone = true; phHead.classList.add('on'); setTimeout(() => phDesc.classList.add('on'), 600); };
+new IntersectionObserver(es => es.forEach(e => { if (!heroDone) return; phDesc.classList.toggle('on', e.isIntersecting); }), {threshold:.3}).observe(phDesc);
+if (document.documentElement.classList.contains('play')) setTimeout(heroOn, 5300); else heroOn();
+new MutationObserver(() => { if (document.documentElement.classList.contains('skip')) heroOn(); }).observe(document.documentElement, {attributes:true, attributeFilter:['class']});
+
+// story cards: number, title and text rise in as each card arrives
+$$('.pd-card p').forEach(splitWords);
+relines(); (document.fonts ? document.fonts.ready : Promise.resolve()).then(relines); let rlT; addEventListener('resize', () => { clearTimeout(rlT); rlT = setTimeout(relines, 150); });
+const cio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), {threshold:.25});
+$$('.pd-card').forEach(c => cio.observe(c));
+
+// footer: Esc goes back to the start
+const goTop = () => scrollTo({top:0, behavior:'smooth'});
+const fe = $('#fs2Esc'); if (fe) fe.addEventListener('click', goTop);
+const fl = $('.fs2-logo'); if (fl) fl.addEventListener('click', e => { e.preventDefault(); goTop(); });
+const ft = $('#footer');
+if (ft){
+  new IntersectionObserver(es => es.forEach(e => { if (e.intersectionRatio >= .25) ft.classList.add('on'); }), {threshold:[0, .25]}).observe(ft);
+  addEventListener('keydown', e => { if (e.key !== 'Escape' || lb.classList.contains('open')) return; const r = ft.getBoundingClientRect(); if (r.top < innerHeight * .6 && r.bottom > 0) goTop(); });
+}
+})();
+
+</script></body></html>

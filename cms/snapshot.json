@@ -1,0 +1,679 @@
+{
+ "home": {
+  "_createdAt": "2026-12-12T08:50:31Z",
+  "_id": "homePage",
+  "_rev": "6vDkXdDVLdsOEvFQhMOagf",
+  "_type": "homePage",
+  "_updatedAt": "2026-12-12T08:50:31Z",
+  "aboutName": "I am Suvit Dashora",
+  "aboutNameRed": [
+   "Suvit",
+   "Dashora"
+  ],
+  "aboutText": "Hi, I’m Suvit Dashora. I love bringing creativity and fresh ideas into my work. For me, design isn’t just about making things look good - it’s about making them meaningful and right for the client. Outside of design, I enjoy music, movies, and video games, which often inspire new ideas in my projects.",
+  "character": {
+   "_type": "image",
+   "alt": "Illustrated Suvit in round glasses and a black hoodie, holding a tablet and stylus",
+   "asset": {
+    "_ref": "image-1bb9049cc184258643cd326d3312ce7b22e4594e-535x1644-webp",
+    "_type": "reference"
+   }
+  },
+  "education": [
+   {
+    "_key": "k1",
+    "_type": "entry",
+    "dates": "June 2022 - Aug 2023",
+    "place": "Zee Institute of Creative Arts, Jaipur (Rajasthan)",
+    "title": "Graphic Design Course"
+   },
+   {
+    "_key": "k2",
+    "_type": "entry",
+    "dates": "Aug 2018 - Aug 2021",
+    "place": "Sangam University, Bhilwara (Rajasthan)",
+    "title": "Bachelor of Computer Application"
+   }
+  ],
+  "educationTitle": "Academic Background",
+  "experience": [
+   {
+    "_key": "k1",
+    "_type": "entry",
+    "dates": "June 2024 - Present",
+    "place": "Loyka, Navi Mumbai (Maharashtra)",
+    "title": "Jr. Graphic Designer"
+   },
+   {
+    "_key": "k2",
+    "_type": "entry",
+    "dates": "Aug 2023 - May 2024",
+    "place": "Surbhi Plast Industries, Jaipur (Rajasthan)",
+    "title": "Jr. Graphic Designer"
+   }
+  ],
+  "experienceTitle": "Professional Background",
+  "featured": [
+   {
+    "_key": "k0",
+    "_ref": "project-tanishq",
+    "_type": "reference"
+   },
+   {
+    "_key": "k1",
+    "_ref": "project-cremecocoa",
+    "_type": "reference"
+   },
+   {
+    "_key": "k2",
+    "_ref": "project-puffkins",
+    "_type": "reference"
+   }
+  ],
+  "footerKicker": "Thanks for scrolling",
+  "footerSub": "Let’s make something people can’t wait to open.",
+  "footerTitle1": "Think outside",
+  "footerTitle2": "the box.",
+  "heroHeadline": "Press Enter. Let's Create.",
+  "heroRedWords": [
+   "Enter.",
+   "Create."
+  ],
+  "heroSub": "Step into my world of creative ideas, thoughtful designs, and unexpected possibilities.",
+  "showcaseButton": "Click Here",
+  "skills": [
+   {
+    "_key": "k1",
+    "_type": "image",
+    "asset": {
+     "_ref": "image-0cfb7e0bf073c8024b95b3c3461af11b020c7507-400x400-webp",
+     "_type": "reference"
+    },
+    "name": "Adobe Illustrator"
+   },
+   {
+    "_key": "k2",
+    "_type": "image",
+    "asset": {
+     "_ref": "image-5ecfecd24549c7c99a933accee548d82548f32a1-400x390-webp",
+     "_type": "reference"
+    },
+    "name": "Adobe InDesign"
+   },
+   {
+    "_key": "k3",
+    "_type": "image",
+    "asset": {
+     "_ref": "image-9207750c585904608dd55b743046c9f4c84cfd57-400x390-webp",
+     "_type": "reference"
+    },
+    "name": "Adobe Photoshop"
+   },
+   {
+    "_key": "k4",
+    "_type": "image",
+    "asset": {
+     "_ref": "image-02fc5b66fb7d5f1a053c8d1b74c960d8106a1efc-288x288-webp",
+     "_type": "reference"
+    },
+    "name": "CorelDRAW"
+   }
+  ],
+  "skillsLabel": "Skills I know"
+ },
+ "projects": [
+  {
+   "_createdAt": "2026-12-12T08:50:31Z",
+   "_id": "project-cremecocoa",
+   "_rev": "6vDkXdDVLdsOEvFQhMOagf",
+   "_type": "project",
+   "_updatedAt": "2026-12-12T08:50:31Z",
+   "colorDark": "#6e4329",
+   "colorLight": "#d6a680",
+   "folderName": "Crème Cocoa",
+   "hasPage": false,
+   "palette": {
+    "_type": "sanity.imagePalette",
+    "darkMuted": {
+     "_type": "sanity.imagePaletteSwatch",
+     "background": "#7c6142",
+     "foreground": "#fff",
+     "population": 0.24,
+     "title": "#fff"
+    },
+    "darkVibrant": {
+     "_type": "sanity.imagePaletteSwatch",
+     "background": "#0e2683",
+     "foreground": "#fff",
+     "population": 2.22,
+     "title": "#fff"
+    },
+    "dominant": {
+     "_type": "sanity.imagePaletteSwatch",
+     "background": "#be1b23",
+     "foreground": "#fff",
+     "population": 6.64,
+     "title": "#fff"
+    },
+    "lightMuted": {
+     "_type": "sanity.imagePaletteSwatch",
+     "background": "#d9cebd",
+     "foreground": "#000",
+     "population": 0.18,
+     "title": "#000"
+    },
+    "lightVibrant": {
+     "_type": "sanity.imagePaletteSwatch",
+     "background": "#facd77",
+     "foreground": "#000",
+     "population": 0.01,
+     "title": "#000"
+    },
+    "muted": {
+     "_type": "sanity.imagePaletteSwatch",
+     "background": "#a68061",
+     "foreground": "#fff",
+     "population": 0.68,
+     "title": "#fff"
+    },
+    "vibrant": {
+     "_type": "sanity.imagePaletteSwatch",
+     "background": "#be1b23",
+     "foreground": "#fff",
+     "population": 6.64,
+     "title": "#fff"
+    }
+   },
+   "showcaseDescription": "Elegant chocolate packaging with intricate mandala patterns and rich colours.",
+   "showcaseImage": {
+    "_type": "image",
+    "alt": "Three Crème Cocoa chocolate bars in red, blue and purple wrappers with mandala patterns, on gold satin with hazelnuts and chocolate",
+    "asset": {
+     "_ref": "image-715630d3c1f72bcb6730bf05ec67bc2228b2fffb-900x1250-webp",
+     "_type": "reference"
+    }
+   },
+   "showcaseTitle": "Creme Cocoa Packaging"
+  },
+  {
+   "_createdAt": "2026-12-12T08:50:31Z",
+   "_id": "project-puffkins",
+   "_rev": "6vDkXdDVLdsOEvFQhMOagf",
+   "_type": "project",
+   "_updatedAt": "2026-12-12T08:50:31Z",
+   "colorDark": "#d9467f",
+   "colorLight": "#ff9cc4",
+   "folderName": "Puffkins",
+   "hasPage": false,
+   "palette": {
+    "_type": "sanity.imagePalette",
+    "darkMuted": {
+     "_type": "sanity.imagePaletteSwatch",
+     "background": "#847453",
+     "foreground": "#fff",
+     "population": 0.76,
+     "title": "#fff"
+    },
+    "darkVibrant": {
+     "_type": "sanity.imagePaletteSwatch",
+     "background": "#803f1c",
+     "foreground": "#fff",
+     "population": 2.2,
+     "title": "#fff"
+    },
+    "dominant": {
+     "_type": "sanity.imagePaletteSwatch",
+     "background": "#d0271e",
+     "foreground": "#fff",
+     "population": 5.18,
+     "title": "#fff"
+    },
+    "lightMuted": {
+     "_type": "sanity.imagePaletteSwatch",
+     "background": "#d8cca7",
+     "foreground": "#000",
+     "population": 0.28,
+     "title": "#000"
+    },
+    "lightVibrant": {
+     "_type": "sanity.imagePaletteSwatch",
+     "background": "#fcc796",
+     "foreground": "#000",
+     "population": 4.76,
+     "title": "#000"
+    },
+    "muted": {
+     "_type": "sanity.imagePaletteSwatch",
+     "background": "#64ac9c",
+     "foreground": "#fff",
+     "population": 0,
+     "title": "#fff"
+    },
+    "vibrant": {
+     "_type": "sanity.imagePaletteSwatch",
+     "background": "#d0271e",
+     "foreground": "#fff",
+     "population": 5.18,
+     "title": "#fff"
+    }
+   },
+   "showcaseDescription": "Vibrant, flavour-coded makhana packaging with bold type and Indian-inspired patterns.",
+   "showcaseImage": {
+    "_type": "image",
+    "alt": "Three Puffkins makhana snack packs, Pudina Tang, Salt & Pepper Tang and Peri-Peri Tang, among spices, mint and makhana",
+    "asset": {
+     "_ref": "image-c58fae94d5b093d6f3cd9fca1257963d20996c6a-900x1250-webp",
+     "_type": "reference"
+    }
+   },
+   "showcaseTitle": "Puffkins Makhana Packaging"
+  },
+  {
+   "_createdAt": "2026-12-12T08:50:31Z",
+   "_id": "project-tanishq",
+   "_rev": "6vDkXdDVLdsOEvFQhS68gL",
+   "_system": {
+    "base": {
+     "id": "project-tanishq",
+     "rev": "6vDkXdDVLdsOEvFQhS1nPL"
+    }
+   },
+   "_type": "project",
+   "_updatedAt": "2026-12-14T08:47:23Z",
+   "card1Description": [
+    {
+     "_key": "m9",
+     "_type": "block",
+     "children": [
+      {
+       "_key": "m10",
+       "_type": "span",
+       "marks": [],
+       "text": "The main challenge was to design something that "
+      },
+      {
+       "_key": "m11",
+       "_type": "span",
+       "marks": [
+        "strong"
+       ],
+       "text": "celebrated diamonds"
+      },
+      {
+       "_key": "m12",
+       "_type": "span",
+       "marks": [],
+       "text": " without making it feel flashy or cluttered. The packaging needed to "
+      },
+      {
+       "_key": "m13",
+       "_type": "span",
+       "marks": [
+        "strong"
+       ],
+       "text": "stand out on its own"
+      },
+      {
+       "_key": "m14",
+       "_type": "span",
+       "marks": [],
+       "text": " and also "
+      },
+      {
+       "_key": "m15",
+       "_type": "span",
+       "marks": [
+        "strong"
+       ],
+       "text": "elevate the unboxing moment"
+      },
+      {
+       "_key": "m16",
+       "_type": "span",
+       "marks": [],
+       "text": "."
+      }
+     ],
+     "markDefs": [],
+     "style": "normal"
+    }
+   ],
+   "card1Heading": "The Challenge",
+   "card2Description": [
+    {
+     "_key": "m17",
+     "_type": "block",
+     "children": [
+      {
+       "_key": "m18",
+       "_type": "span",
+       "marks": [],
+       "text": "I sketched out a "
+      },
+      {
+       "_key": "m19",
+       "_type": "span",
+       "marks": [
+        "strong"
+       ],
+       "text": "diamond-inspired structure"
+      },
+      {
+       "_key": "m20",
+       "_type": "span",
+       "marks": [],
+       "text": " with simple, clean detailing. The idea was to "
+      },
+      {
+       "_key": "m21",
+       "_type": "span",
+       "marks": [
+        "strong"
+       ],
+       "text": "let the shape itself carry the story"
+      },
+      {
+       "_key": "m22",
+       "_type": "span",
+       "marks": [],
+       "text": ": a design that felt modern, elegant, and celebratory without being overdone."
+      }
+     ],
+     "markDefs": [],
+     "style": "normal"
+    }
+   ],
+   "card2Heading": "My Approach",
+   "card3Description": [
+    {
+     "_key": "m23",
+     "_type": "block",
+     "children": [
+      {
+       "_key": "m24",
+       "_type": "span",
+       "marks": [],
+       "text": "The final box design reflected exactly what we set out for: "
+      },
+      {
+       "_key": "m25",
+       "_type": "span",
+       "marks": [
+        "strong"
+       ],
+       "text": "premium, festive"
+      },
+      {
+       "_key": "m26",
+       "_type": "span",
+       "marks": [],
+       "text": ", and "
+      },
+      {
+       "_key": "m27",
+       "_type": "span",
+       "marks": [
+        "strong"
+       ],
+       "text": "aligned with Tanishq’s brand identity"
+      },
+      {
+       "_key": "m28",
+       "_type": "span",
+       "marks": [],
+       "text": "."
+      }
+     ],
+     "markDefs": [],
+     "style": "normal"
+    }
+   ],
+   "card3Heading": "The Outcome",
+   "closeups": [
+    {
+     "_key": "k1",
+     "_type": "spot",
+     "label": "Festival of Diamonds lettering",
+     "x": 64,
+     "y": 42
+    },
+    {
+     "_key": "k2",
+     "_type": "spot",
+     "label": "Patterned border",
+     "x": 20,
+     "y": 12
+    },
+    {
+     "_key": "k3",
+     "_type": "spot",
+     "label": "Tanishq logo on the side",
+     "x": 40,
+     "y": 72
+    }
+   ],
+   "colorDark": "#17496b",
+   "colorLight": "#3b7fae",
+   "folder1Project": {
+    "_ref": "project-cremecocoa",
+    "_type": "reference"
+   },
+   "folder2Project": {
+    "_ref": "project-puffkins",
+    "_type": "reference"
+   },
+   "folderName": "Tanishq",
+   "hasPage": true,
+   "heroDescription": [
+    {
+     "_key": "m1",
+     "_type": "block",
+     "children": [
+      {
+       "_key": "m2",
+       "_type": "span",
+       "marks": [],
+       "text": "I designed this box for Tanishq. The idea was to give it a "
+      },
+      {
+       "_key": "m3",
+       "_type": "span",
+       "marks": [
+        "strong"
+       ],
+       "text": "diamond-inspired shape"
+      },
+      {
+       "_key": "m4",
+       "_type": "span",
+       "marks": [],
+       "text": " that feels "
+      },
+      {
+       "_key": "m5",
+       "_type": "span",
+       "marks": [
+        "strong"
+       ],
+       "text": "festive and premium"
+      },
+      {
+       "_key": "m6",
+       "_type": "span",
+       "marks": [],
+       "text": ", while keeping the overall look "
+      },
+      {
+       "_key": "m7",
+       "_type": "span",
+       "marks": [
+        "strong"
+       ],
+       "text": "clean and elegant"
+      },
+      {
+       "_key": "m8",
+       "_type": "span",
+       "marks": [],
+       "text": "."
+      }
+     ],
+     "markDefs": [],
+     "style": "normal"
+    }
+   ],
+   "heroHeading": "Tanishq Diamond Box",
+   "heroImage": {
+    "_type": "image",
+    "alt": "Tanishq Festival of Diamonds gift box: a navy, diamond-shaped box with a silver monogram border, seen from above at an angle",
+    "asset": {
+     "_ref": "image-f64e7704ccc7982e56f12b71e3a41a9b2a0295bd-1865x1821-png",
+     "_type": "reference"
+    }
+   },
+   "moreHeading": "Projects More to explore",
+   "outputHeading": "Output The final render",
+   "palette": {
+    "_type": "sanity.imagePalette",
+    "darkMuted": {
+     "_type": "sanity.imagePaletteSwatch",
+     "background": "#20353e",
+     "foreground": "#fff",
+     "population": 0.27,
+     "title": "#fff"
+    },
+    "darkVibrant": {
+     "_type": "sanity.imagePaletteSwatch",
+     "background": "#0f4969",
+     "foreground": "#fff",
+     "population": 8.59,
+     "title": "#fff"
+    },
+    "dominant": {
+     "_type": "sanity.imagePaletteSwatch",
+     "background": "#c6a685",
+     "foreground": "#000",
+     "population": 8.82,
+     "title": "#fff"
+    },
+    "lightMuted": {
+     "_type": "sanity.imagePaletteSwatch",
+     "background": "#c6a685",
+     "foreground": "#000",
+     "population": 8.82,
+     "title": "#fff"
+    },
+    "lightVibrant": {
+     "_type": "sanity.imagePaletteSwatch",
+     "background": "#f5d5b5",
+     "foreground": "#000",
+     "population": 5.14,
+     "title": "#000"
+    },
+    "muted": {
+     "_type": "sanity.imagePaletteSwatch",
+     "background": "#a78666",
+     "foreground": "#fff",
+     "population": 6,
+     "title": "#fff"
+    },
+    "vibrant": {
+     "_type": "sanity.imagePaletteSwatch",
+     "background": "#5a98be",
+     "foreground": "#fff",
+     "population": 0.02,
+     "title": "#fff"
+    }
+   },
+   "render1": {
+    "_type": "image",
+    "alt": "Hands with silver rings holding the navy Tanishq diamond box in front of a cream blazer",
+    "asset": {
+     "_ref": "image-86b65681aba118376dd465e6c13ded50becc089f-1560x2220-jpg",
+     "_type": "reference"
+    }
+   },
+   "render2": {
+    "_type": "image",
+    "alt": "The Tanishq diamond box on a beige table beside pearl drop earrings, flowers and a crystal jar",
+    "asset": {
+     "_ref": "image-5a63c053f3507af6de1d75789f4d7656fd0461d0-1064x1478-jpg",
+     "_type": "reference"
+    }
+   },
+   "render3": {
+    "_type": "image",
+    "alt": "\"Festival of Diamonds\" poster: a hand with navy nails holding the Tanishq box on a textured blue background",
+    "asset": {
+     "_ref": "image-ebbefae8a9c93d17a46a9b9458e623f84dbad9d3-1560x2220-jpg",
+     "_type": "reference"
+    }
+   },
+   "showcaseDescription": "Jewellery-inspired chocolate gift box in elegant navy with intricate geometric detailing.",
+   "showcaseImage": {
+    "_type": "image",
+    "alt": "Navy diamond-shaped Tanishq \"Festival of Diamonds\" gift box on beige satin, with pearl earrings and baby's breath flowers",
+    "asset": {
+     "_ref": "image-aa811ab312358d4df11d6a22807e7eecc83755d6-900x1250-webp",
+     "_type": "reference"
+    },
+    "hotspot": {
+     "_type": "sanity.imageHotspot",
+     "height": 0.4,
+     "width": 0.4,
+     "x": 0.42,
+     "y": 0.62
+    }
+   },
+   "showcaseTitle": "Tanishq Box Packaging",
+   "slug": {
+    "_type": "slug",
+    "current": "tanishq-diamond-box"
+   },
+   "storyHeading": "Story Behind the box",
+   "storyImage": {
+    "_type": "image",
+    "alt": "The Tanishq diamond box seen from the front, showing the \"Festival of Diamonds\" lid and the Tanishq logo on its side",
+    "asset": {
+     "_ref": "image-dba1882c9d1ffed4e8cac8103cef13b5afb50fd8-1862x1611-png",
+     "_type": "reference"
+    }
+   }
+  }
+ ],
+ "settings": {
+  "_createdAt": "2026-12-12T08:50:31Z",
+  "_id": "siteSettings",
+  "_rev": "iFCNuCXP1Yq4aSQG58XfoN",
+  "_type": "siteSettings",
+  "_updatedAt": "2026-12-14T06:10:10Z",
+  "aboutPath": {
+   "_type": "slug",
+   "current": "about-me"
+  },
+  "connectPath": {
+   "_type": "slug",
+   "current": "lets-connect"
+  },
+  "email": "suvitdashora@gmail.com",
+  "moreHeading": {
+   "big": "Projects",
+   "line": "More to explore."
+  },
+  "outputHeading": {
+   "big": "Output",
+   "line": "The final renders."
+  },
+  "outputHint": "Click the render to see it full screen",
+  "showcasePath": {
+   "_type": "slug",
+   "current": "showcase"
+  },
+  "siteDescription": "Packaging designer Suvit Dashora. Gift boxes, chocolate and snack packaging that people can’t wait to open.",
+  "siteTitle": "Suvit Dashora — Packaging Designer",
+  "storyHeading": {
+   "big": "Story",
+   "line": "Behind the box."
+  }
+ }
+}
