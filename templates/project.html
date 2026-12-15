@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="play"><head><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
 <title>Tanishq Diamond Box — Suvit Dashora</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -67,7 +68,7 @@
 }
 
 /* ================= Project page template (Apple black) — Tanishq Diamond Box ================= */
-:root{--bg:#0b0b0d;--ink:#f5f5f7;--mute:#8e8e93;--line:rgba(255,255,255,.09);--acc:#2f7fae;--acc2:#1a4f6e;--glow:46,140,196;--red:#e0353a}
+:root{color-scheme:dark;--bg:#0b0b0d;--ink:#f5f5f7;--mute:#8e8e93;--line:rgba(255,255,255,.09);--acc:#2f7fae;--acc2:#1a4f6e;--glow:46,140,196;--red:#e0353a}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 html{overflow-x:clip}
@@ -389,6 +390,14 @@ h2 .hl,.pd-head .hl,.pf-head h2 .hl,.pm h2 .hl{color:#86868b;font-weight:inherit
   .menu-open .pn-sheet .pn-foot{opacity:1;transition:opacity .5s .6s}
   .menu-open .pn{border-bottom-color:transparent;opacity:1!important;transform:none!important;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
   .menu-open{overflow:hidden}
+  /* exactly the main page's menu: logo stays, same size button, same spacing, current section ringed */
+  .pn-menu{width:44px;height:44px}
+  .pn-sheet nav a{margin:4px 0}
+  .pn-sheet a.cur{color:#ff5a5f;box-shadow:0 0 0 2px #f5f5f7;border-radius:999px}
+  .menu-open .pn.back .pn-sd .s,.menu-open .pn.back .pn-sd .d{transform:none;opacity:1}
+  .menu-open .pn.back .pn-sd .dot{left:37px;top:19px;transform:none;opacity:1}
+  .menu-open .pn.back .pn-arrow .ln{stroke-dashoffset:23}
+  .menu-open .pn.back .pn-arrow .h1,.menu-open .pn.back .pn-arrow .h2{stroke-dashoffset:12}
   .pn-menu i{position:relative;transition:transform .3s ease,box-shadow .2s ease,margin .3s ease}
   .pn-menu i::after{content:"";position:absolute;inset:0;background:currentColor;opacity:0;transition:transform .3s ease,opacity .2s}
   .menu-open .pn-menu i{margin-top:0;box-shadow:none;transform:rotate(45deg)}
@@ -843,7 +852,7 @@ html.leaving body{opacity:0;transition:opacity .26s ease}
   <nav class="pn-links" aria-label="Menu"><a href="/index.html" data-to="top">Home</a><a href="/index.html#about" data-to="about">About Me</a><a href="/index.html#showcase" data-to="showcase">Showcase</a><a href="/index.html#connect" data-to="connect">Let’s Connect</a></nav>
   <button class="pn-menu" type="button" aria-label="Open menu" aria-expanded="false"><i></i></button>
 </header>
-<div class="pn-sheet" id="pnSheet" aria-hidden="true"><nav><a style="--i:0" href="/index.html" data-to="top">Home</a><a style="--i:1" href="/index.html#about" data-to="about">About Me</a><a style="--i:2" href="/index.html#showcase" data-to="showcase">Showcase</a><a style="--i:3" href="/index.html#connect" data-to="connect">Let’s Connect</a></nav><p class="pn-foot" aria-hidden="true">Suvit Dashora · Graphic &amp; Packaging Designer</p></div>
+<div class="pn-sheet" id="pnSheet" aria-hidden="true"><nav><a style="--i:0" href="/index.html" data-to="top">Home</a><a style="--i:1" href="/index.html#about" data-to="about">About Me</a><a class="cur" style="--i:2" href="/index.html#showcase" data-to="showcase">Showcase</a><a style="--i:3" href="/index.html#connect" data-to="connect">Let’s Connect</a></nav><p class="pn-foot" aria-hidden="true">Suvit Dashora · Graphic &amp; Packaging Designer</p></div>
 
 <main>
   <!-- 1. hero -->
