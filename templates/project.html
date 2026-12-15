@@ -740,6 +740,9 @@ html.play .ph-head,html.play .ph-title{animation:none}
 .tx-big{padding-bottom:.16em;margin-bottom:-.16em;
   background:linear-gradient(180deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.14) 50%,rgba(255,255,255,.05) 78%,rgba(255,255,255,0) 100%);-webkit-background-clip:text;background-clip:text}
 .ph-head .tx-big{color:transparent}
+/* big words: plain light text with a fading mask (no background-clip), so phone dark modes cannot hide them */
+.tx-big,.ph-head .tx-big{background:none!important;-webkit-background-clip:border-box;background-clip:border-box;color:rgba(255,255,255,.3)!important;-webkit-text-fill-color:rgba(255,255,255,.3);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 55%,rgba(0,0,0,0) 95%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 55%,rgba(0,0,0,0) 95%);forced-color-adjust:none}
 
 /* natural floor shadows (like the iPad in Let's Connect): a soft lit floor with a darker contact shadow, a little below the box */
 .ph-box::before,.ph-stage::after{display:none}
