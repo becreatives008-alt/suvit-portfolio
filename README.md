@@ -12,3 +12,4 @@ FILES
  assets/portrait.webp               photo used in the About section
 
 To swap a model later, replace the .glb with the same file name.
+
