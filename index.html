@@ -5,8 +5,8 @@
 <style>html::after{content:'';position:fixed;inset:0;z-index:2147483647;background:#000;opacity:0;pointer-events:none;transition:opacity .22s ease}html.sd-black::after{opacity:1}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="only light">
-<meta name="supported-color-schemes" content="light">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
 <meta name="darkreader-lock">
 <title>Suvit Dashora — Packaging Design</title>
 <meta name="description" content="Suvit Dashora — graphic and packaging designer.">
@@ -16,7 +16,7 @@
 <link rel="preload" as="image" href="assets/hero/character.webp">
 <style>
 *{box-sizing:border-box;min-width:0}
-html{color-scheme:only light}
+html{color-scheme:light dark}
 html,body{margin:0}
 body{background:#fff;color:#17131c;font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
@@ -683,7 +683,125 @@ html.zoom-active .duo .lc{visibility:hidden}
 }
 
 </style>
-<style id="sd-noscrollbar">html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}</style></head>
+<style id="sd-noscrollbar">html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}</style>
+<style id="sd-dark">
+/* dark mode: used only when the phone or browser is set to dark. Light stays the default. */
+@media (prefers-color-scheme: dark){
+body{background:#0b0b0d;color:#f5f5f7}
+:focus-visible{outline:2px solid #e0353a}
+.ph{--red:#e0353a;--ink2:#f5f5f7;background:#111114}
+.ph-sub{color:#a1a1a6}
+.ph-wipe{background:var(--red,#e0353a)}
+.ph-wipe span{color:#0b0b0d}
+.nav::before{background:linear-gradient(#0b0b0d 0,#0b0b0d calc(100% - 22px),rgba(11,11,13,.85) calc(100% - 11px),rgba(11,11,13,0))}
+.nav-logo{color:#f5f5f7}
+.nav-logo i{background:#e0353a}
+.nav-links a{color:#c8c8ce}
+.nav-links a:hover,.nav-links a.active{color:#f5f5f7}
+.nav-pill{border:1.5px solid #f5f5f7}
+.nav-burger{border:1.5px solid #f5f5f7;background:#0b0b0d}
+.nav-burger span{background:#f5f5f7}
+@media (max-width:760px){.nav-links{background:#0b0b0d}.nav-links a{color:#f5f5f7}.nav-links a.active{color:#e0353a}.nav-foot{color:#a1a1a6}}
+.ab{--red:#e0353a;--ink:#f5f5f7;--mute:#a1a1a6;background:#0b0b0d}
+.ab-box .hd{background:#0b0b0d}
+.ab-stage::after{background:linear-gradient(rgba(11,11,13,0),#0b0b0d 80%)}
+.ab-pocket{background:linear-gradient(#1a1a1d,#222226)}
+.ab-pocket::before{border:2px dashed #3a3a40}
+.ab-card{background:#0b0b0d}
+.pj{color:#f5f5f7}
+.pj::after{background:radial-gradient(closest-side,rgba(245,245,247,.16),rgba(245,245,247,0))}
+.pj-screen{background:#0b0b0d}
+.pj-thumb{background:#1d1d20}
+.pj-status{color:#f5f5f7}
+.pj-status .l span+span{color:#b0b0b6}
+.pj-batt b{background:linear-gradient(90deg,var(--bc,#f5f5f7) var(--lvl,100%),rgba(245,245,247,.38) var(--lvl,100%));color:#0b0b0d}
+.pj-batt i{background:#f5f5f7}
+.pj-homebar{background:#f5f5f7}
+.pj-glass{background:linear-gradient(118deg,rgba(11,11,13,0) 30%,rgba(11,11,13,.22) 42%,rgba(11,11,13,0) 52%,rgba(11,11,13,0) 64%,rgba(11,11,13,.1) 70%,rgba(11,11,13,0) 76%)}
+.pj-app{background:#0b0b0d}
+.pj-ph{color:#0b0b0d}
+.pj-ph.c0{background:linear-gradient(150deg,#e0353a,#7a0f12)}
+.pj-ph.c1{background:linear-gradient(150deg,#f0eef3,#0f0c14)}
+.pj-text p{color:#a1a1a6}
+.pj-go{border:1.5px solid #f5f5f7;background:#0b0b0d;color:#f5f5f7}
+.pj-go:hover,.pj-go:focus-visible{background:#e0353a;border-color:#e0353a}
+.pj-arrow{background:rgba(11,11,13,.92);color:#f5f5f7}
+.pj-dots i{background:#33333a}
+.pj-dots i.on{background:#e0353a}
+.pj-zoom{background:#0b0b0d}
+.pj-back{border:1.5px solid #f5f5f7;background:#0b0b0d;color:#f5f5f7}
+.pj-back:hover{background:#f5f5f7;color:#0b0b0d}
+.pj-page .k{color:#e0353a}
+.pj-page p{color:#a1a1a6}
+.lc{background:#0b0b0d}
+.lc-stage::before{background:radial-gradient(closest-side,rgba(245,245,247,.07),rgba(245,245,247,0))}
+.lc-hint path{stroke:#f5f5f7}
+.lc-screen{background:#0b0b0d}
+.lc-glass{background:linear-gradient(115deg,rgba(11,11,13,0) calc(30% + var(--gx,0%)),rgba(11,11,13,.22) calc(41% + var(--gx,0%)),rgba(11,11,13,0) calc(52% + var(--gx,0%)))}
+.lc-env .bd{background:#0b0b0d}
+.lc-env .bd::before{background:linear-gradient(to top right,transparent 49.4%,rgba(245,245,247,.09) 50%,transparent 50.6%),linear-gradient(to top left,transparent 49.4%,rgba(245,245,247,.09) 50%,transparent 50.6%)}
+.lc-env .fl{background:linear-gradient(#1a1a1d,#2a2a2e)}
+.lc{background:#0b0b0d radial-gradient(circle at 50% 46%,rgba(224,53,58,.06),rgba(224,53,58,0) 42%)}
+.lc-depth{background:radial-gradient(58% 70% at 50% 72%,rgba(245,245,247,.42),rgba(245,245,247,.16) 50%,rgba(245,245,247,0) 100%)}
+.lc-big path{fill:#e0353a}
+.lc-big .w0 path{fill:#f5f5f7}
+.lc-big .sel .frame{border:1.5px solid #e0353a}
+.lc-big .sel .hdl{background:#0b0b0d;border:1.5px solid #e0353a}
+:where(.lc,.lc-bottom) .fe{--eb:rgba(245,245,247,.12);--el:rgba(245,245,247,.22);--el2:rgba(245,245,247,.13)}
+:where(.lc,.lc-bottom) .fe.red{--el:rgba(11,11,13,.4);--el2:rgba(11,11,13,.22)}
+@media (max-width:759px){.lc-cap{color:#a1a1a6}.lc-cap svg{color:#e0353a}}
+.lc-plain{color:#9a9aa2}
+.lc-plain a{color:#f5f5f7;border-bottom:1.5px solid rgba(224,53,58,.35)}
+.lc-plain a:hover{border-color:#e0353a}
+.lc-plain button{border:1px solid #2c2c31;background:#0b0b0d;color:#f5f5f7}
+.lc-plain button:hover{border-color:#3a3a40}
+.lc-plain button.ok{background:#f5f5f7;border-color:#f5f5f7;color:#0b0b0d}
+:where(.lc,.lc-bottom) .tip{color:#0b0b0d}
+:where(.lc,.lc-bottom) .tip kbd{background:rgba(11,11,13,.16);border:1px solid rgba(11,11,13,.22)}
+.lc-fbg{background:#0b0b0d}
+:where(.lc,.lc-bottom) .sheet{--acc:#e0353a;background:#0b0b0d}
+:where(.lc,.lc-bottom) .sb .bt b{color:#0b0b0d}
+:where(.lc,.lc-bottom) .send{color:#0b0b0d}
+:where(.lc,.lc-bottom) .row{border-bottom:1px solid #2a2a2e}
+:where(.lc,.lc-bottom) .row input::placeholder{color:#3a3a40}
+:where(.lc,.lc-bottom) .chip{background:#2a1214}
+:where(.lc,.lc-bottom) .body textarea::placeholder{color:#3a3a40}
+:where(.lc,.lc-bottom) .att{border:1px solid #2a2a2e}
+:where(.lc,.lc-bottom) .att .ic{background:#1a1a1d}
+:where(.lc,.lc-bottom) .att .x{background:#2a2a2e}
+:where(.lc,.lc-bottom) .tb{border-top:1px solid #2a2a2e;background:#151518}
+:where(.lc,.lc-bottom) .tb button:hover{background:#222226}
+:where(.lc,.lc-bottom) .done{background:#0b0b0d}
+:where(.lc,.lc-bottom) .done .ok{color:#0b0b0d}
+:where(.lc,.lc-bottom) .done p{color:#a1a1a6}
+:where(.lc,.lc-bottom) .done button{border:1px solid #2a2a2e;background:#0b0b0d}
+.lc-back{background:rgba(245,245,247,.35)}
+.lc-bottom{background:#0b0b0d}
+.pj::after{background:linear-gradient(rgba(11,11,13,0),rgba(11,11,13,.8) 55%,#0b0b0d 90%)}
+.st-cover{background:#0b0b0d}
+.st-cover p{color:#f5f5f7}
+.st-cover em{color:#e0353a}
+.duo .lc .sb .dt{color:#b0b0b6}
+.lc-plain a:hover{color:#e0353a}
+.fs2{background:#0b0b0d;color:#f5f5f7}
+.fs2-kick{color:#e0353a}
+.fs2-title em{color:#e0353a}
+.fs2-sub{color:#9a9aa2}
+.fs2-social a{border:1px solid #2a2a2e;background:#0b0b0d;color:#e8e6ec}
+.fs2-social a:hover{border-color:#e0353a;color:#e0353a}
+.fs2-social b{background:#f5f5f7;color:#0b0b0d}
+.fs2-social a:hover b{background:#e0353a}
+.fs2-social b.ig svg{stroke:#0b0b0d}
+.fs2-social b.ig svg .dot{fill:#0b0b0d}
+.fs2-logo{color:#f5f5f7}
+.fs2-logo i{color:#e0353a}
+.fs2-esc:focus-visible{outline:2px solid #e0353a}
+
+}
+</style>
+
+
+</head>
 <body>
 <main>
 <section class="ph" id="hero" aria-label="Intro">
