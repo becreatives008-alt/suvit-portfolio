@@ -50,7 +50,10 @@ for (const p of ready) {
   await fs.writeFile(path.join(dir, 'index.html'), html(renderProject(await page('templates/project.html'), {...ctx, project: p})));
 }
 // addresses: the main page's sections, old project addresses forwarded to new ones
-const lines = [`/${P.about}  /index.html  200`, `/${P.showcase}  /index.html  200`, `/${P.connect}  /index.html  200`];
+// the section addresses are real files (about-me.html ...), so every host serves them at /about-me with no rewrite rule
+const mainHtml = await fs.readFile(path.join(OUT, 'index.html'), 'utf8');
+for (const name of [P.about, P.showcase, P.connect]) await fs.writeFile(path.join(OUT, `${name}.html`), mainHtml);
+const lines = [];
 for (const p of ready) {
   for (const old of p.oldSlugs || []) if (old && old !== slugOf(p)) lines.push(`/${old}  /${slugOf(p)}  301`);
 }
