@@ -7,7 +7,8 @@ import {renderHome, renderProject, paths, hasPage, slugOf, PROJECT_ID, DATASET} 
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const OUT = path.join(ROOT, 'dist');
-const SITE = (process.env.URL || 'https://suvit-portfolio.netlify.app').replace(/\/$/, '');
+// The public address: set SITE_URL in the host's build settings when the own domain is ready (no code change needed).
+const SITE = (process.env.SITE_URL || process.env.URL || 'https://suvit-portfolio.be-creatives008.workers.dev').replace(/\/$/, '');
 const QUERY = `{"home": *[_id == "homePage"][0], "settings": *[_id == "siteSettings"][0], "projects": *[_type == "project" && !(_id in path("drafts.**"))]{..., "palette": showcaseImage.asset->metadata.palette}}`;
 
 async function fetchContent() {
@@ -19,7 +20,7 @@ async function fetchContent() {
   return result;
 }
 
-const SKIP = new Set(['dist', 'node_modules', 'studio', 'README.md', '.git', '.netlify', 'templates', 'cms', 'tanishq.html', 'package.json', 'package-lock.json', 'netlify.toml']);
+const SKIP = new Set(['dist', 'node_modules', 'studio', 'README.md', '.git', '.netlify', 'templates', 'cms', 'tanishq.html', 'package.json', 'wrangler.jsonc', 'package-lock.json', 'netlify.toml']);
 async function copyStatic(from, to) {
   await fs.mkdir(to, {recursive: true});
   for (const e of await fs.readdir(from, {withFileTypes: true})) {
