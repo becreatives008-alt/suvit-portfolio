@@ -969,11 +969,17 @@ function loop(){ if (!hold) pn.classList.add('back'); setTimeout(() => { if (!ho
 setTimeout(loop, 1200);
 // (on the real site Back zooms out to the iPad; in the dummy it just goes to the top)
 // leaving for the main page: a short fade to black, and a note saying where to land there
-const goMain = (note, e) => { if (e) e.preventDefault(); try { if (note) sessionStorage.setItem('sd:return', JSON.stringify(note)); else sessionStorage.removeItem('sd:return'); } catch(err){}
+const goMain = (note, e) => { if (e) e.preventDefault(); try { sessionStorage.removeItem('sd:via'); if (note) sessionStorage.setItem('sd:return', JSON.stringify(note)); else sessionStorage.removeItem('sd:return'); } catch(err){}
   document.documentElement.classList.add('leaving'); setTimeout(() => { location.href = '/'; }, 140); };
 // warm the main page while this one is open, so coming back does not wait on the network
 (window.requestIdleCallback || setTimeout)(() => { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = '/'; document.head.appendChild(l); });
-$('.pn-back').addEventListener('click', e => goMain({to:'showcase', zoom:+($('.pn-back').dataset.zoom || 0)}, e));
+// Back: opened from the All projects page -> back there (its cover shrinks back into the grid); else -> the iPad on the main page
+$('.pn-back').addEventListener('click', e => {
+  let via = null; try { via = JSON.parse(sessionStorage.getItem('sd:via') || 'null'); sessionStorage.removeItem('sd:via'); } catch(err){}
+  if (via){ e.preventDefault(); try { sessionStorage.setItem('sd:allReturn', JSON.stringify(via)); } catch(err){}
+    document.documentElement.classList.add('leaving'); setTimeout(() => { location.href = '/projects/'; }, 140); return; }
+  goMain({to:'showcase', zoom:+($('.pn-back').dataset.zoom || 0)}, e);
+});
 // Home (data-to=top) = the Press Enter page: no note, so the main page shows its hero
 document.querySelectorAll('a[data-to]').forEach(a => a.addEventListener('click', e => { const t = a.dataset.to; goMain(t === 'top' ? null : {to:t}, e); }));
 document.querySelectorAll('.gf[data-slide]').forEach(a => a.addEventListener('click', e => goMain({to:'showcase', slide:+a.dataset.slide}, e)));
