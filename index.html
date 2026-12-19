@@ -238,6 +238,7 @@ html.zoom-active .nav::before{-webkit-backdrop-filter:none;backdrop-filter:none}
 .pj-more .pj-text h3{font-size:calc(max(15px,2.3cqw) * var(--k,1));white-space:nowrap}
 .pj-more .pj-text h3 .t2{display:inline}   /* "More projects" on one line */   /* a little bigger than the project titles */
 .pj-more .pj-text p{max-width:22ch}
+.pj-grid .mt-e{background:#e9e6ec;box-shadow:inset 0 0 0 1.5px rgba(23,19,28,.06)}
 .pj-grid .mt-n{background:#17131c;color:#fff;font-size:2.2cqw;letter-spacing:-.03em}
 .pj-ph{width:100%;height:100%;display:grid;place-items:center;font-weight:800;font-size:5.2cqw;letter-spacing:-.05em;color:#fff}
 .pj-ph.c0{background:linear-gradient(150deg,#c02324,#7a0f12)}
@@ -1284,10 +1285,10 @@ const arrowIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14
 const titleHTML = t => { const w = t.trim().split(/\s+/); if (w.length < 2) return esc(t);
   const last = w.pop(); return `<span class="t1">${esc(w.join(' '))}</span> <span class="t2">${esc(last)}</span>`; };
 const tileHTML = (m, k) => m.thumb ? `<span class="mt"><img src="${esc(m.thumb)}" alt="" loading="lazy" draggable="false"></span>` : `<span class="mt pj-ph c${k % 3}">${esc(((m.title || '?').match(/\d+/) || [(m.title || '?').trim()[0]])[0])}</span>`;
-const moreSlide = i => { const src = MORE.length ? MORE : P.filter(p => !p.all);   // nothing else yet: show the iPad's own projects
+const moreSlide = i => { const src = MORE;   // only the projects that are not on the iPad (none yet = empty slots)
   const extra = src.length > 4 ? src.length - 3 : 0, shown = extra ? src.slice(0, 3) : src.slice(0, 4);
   return `<article class="pj-slide pj-more" aria-label="${i + 1} of ${N}" aria-hidden="true">
-  <div class="pj-thumb pj-grid">${shown.map(tileHTML).join('')}${extra ? `<span class="mt mt-n">+${extra}</span>` : ''}</div>
+  <div class="pj-thumb pj-grid">${shown.map(tileHTML).join('')}${extra ? `<span class="mt mt-n">+${extra}</span>` : ''}${'<span class="mt mt-e"></span>'.repeat(Math.max(0, 4 - shown.length - (extra ? 1 : 0)))}</div>
   <div class="pj-text"><span class="tz" aria-hidden="true"></span><h3>${titleHTML('More Projects')}</h3><p>${MORE.length ? `${MORE.length} more project${MORE.length > 1 ? 's' : ''}, and every project in one place.` : 'Every project in one place.'}</p>
   <button class="pj-go" type="button" data-i="${i}" tabindex="-1">View All Projects${arrowIcon}</button>
 </article>`; };
