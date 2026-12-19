@@ -3,6 +3,7 @@
 import {parseHTML} from 'linkedom';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {protect} from './protect.mjs';
 import {renderHome, renderProject, paths, hasPage, slugOf, PROJECT_ID, DATASET} from './render.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -64,11 +65,14 @@ await fs.writeFile(path.join(OUT, '_redirects'), lines.join('\n') + '\n');
 const today = new Date().toISOString().slice(0, 10);
 const pages = [SITE + '/', ...ready.map((p) => `${SITE}/${slugOf(p)}`)];
 await fs.writeFile(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
-await fs.writeFile(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /preview.html\n\nSitemap: ${SITE}/sitemap.xml\n`);
+// normal search engines are welcome; the known AI-training and AI-copying crawlers are asked to stay out
+const AI_BOTS = ['GPTBot', 'ChatGPT-User', 'OAI-SearchBot', 'ClaudeBot', 'Claude-Web', 'anthropic-ai', 'CCBot', 'Google-Extended', 'PerplexityBot', 'Perplexity-User', 'Bytespider', 'Amazonbot', 'Applebot-Extended', 'cohere-ai', 'Meta-ExternalAgent', 'FacebookBot', 'Diffbot', 'ImagesiftBot', 'Omgilibot', 'Timpibot', 'img2dataset'];
+await fs.writeFile(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /preview.html\n\n${AI_BOTS.map(b => `User-agent: ${b}\nDisallow: /\n`).join('\n')}\nSitemap: ${SITE}/sitemap.xml\n`);
 // draft preview needs the templates and the renderer in the browser
 await fs.mkdir(path.join(OUT, '_tpl'), {recursive: true});
 await fs.copyFile(path.join(ROOT, 'templates', 'project.html'), path.join(OUT, '_tpl', 'project.html'));
 await fs.copyFile(path.join(ROOT, 'index.html'), path.join(OUT, '_tpl', 'index.html'));
 await fs.mkdir(path.join(OUT, 'cms'), {recursive: true});
 await fs.copyFile(path.join(ROOT, 'cms', 'render.mjs'), path.join(OUT, 'cms', 'render.mjs'));
+await protect(OUT, {projectSlugs: ready.map(slugOf), sectionNames: [P.about, P.showcase, P.connect]});
 console.log(`✓ Built from ${source}: main page + ${ready.length} project page(s): ${ready.map((p) => '/' + slugOf(p)).join(', ')}`);
