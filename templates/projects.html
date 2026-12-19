@@ -89,6 +89,8 @@ h1 .w{display:inline-block}
 .c4{background:radial-gradient(circle at 30% 30%,#b6a2ff,#5a3fc0 60%,#1d1046)}
 .c5{background:radial-gradient(circle at 60% 20%,#f4a7c2,#b4426e 60%,#43122a)}
 .tile.hide{display:none}
+.tile.was{box-shadow:0 0 0 3px var(--red);transition:box-shadow .6s ease}
+.tile{transition:box-shadow .9s ease}
 
 /* the cover that grows to fill the screen when a project is opened */
 .zoom{position:fixed;z-index:100;overflow:hidden;border-radius:18px;pointer-events:none;background:#000}
@@ -175,7 +177,7 @@ var SDA = window.SD || {}, PROJECTS = SDA.projects || [], TAGS = SDA.tags || [];
   pb.addEventListener('blur', function(){ hold = false; });
   (function loop(){ if (!hold) pn.classList.add('back'); setTimeout(function(){ if (!hold) pn.classList.remove('back'); setTimeout(loop, 1700); }, 3600); })();
 
-  /* coming back from a project page: start on its cover, full screen, and shrink back into the grid */
+  /* coming back from a project page: the page fades in on that project's cover, which is gently marked for a moment */
   var back = null; try { back = JSON.parse(sessionStorage.getItem('sd:allReturn') || 'null'); sessionStorage.removeItem('sd:allReturn'); } catch(_){}
   var fromProject = back && tiles[back.i];
   if (g && !reduce && !fromProject){
@@ -184,43 +186,26 @@ var SDA = window.SD || {}, PROJECTS = SDA.projects || [], TAGS = SDA.tags || [];
     g.from(tiles, {opacity:0, y:30, scale:.96, duration:.75, ease:'power3.out', stagger:.05, delay:.3});
   }
   if (fromProject){
-    var t0 = tiles[back.i], p0 = PROJECTS[back.i];
+    var t0 = tiles[back.i];
     t0.scrollIntoView({block:'center', behavior:'instant'});
-    if (g && !reduce){
-      var r0 = t0.getBoundingClientRect(), z0 = document.createElement('div');
-      z0.className = 'zoom'; z0.innerHTML = cover(p0, back.i); z0.style.cssText = 'left:0;top:0;width:'+innerWidth+'px;height:'+innerHeight+'px;border-radius:0';
-      g.set(z0.firstChild, {opacity:0}); document.body.appendChild(z0); document.body.classList.add('zooming');
-      g.timeline({delay:.05}).to(z0.firstChild, {opacity:1, duration:.3})
-        .to(z0, {left:r0.left, top:r0.top, width:r0.width, height:r0.height, borderRadius:18, duration:.7, ease:'power3.inOut'}, '-=.1')
-        .call(function(){ z0.remove(); document.body.classList.remove('zooming'); });
-    }
+    if (g && !reduce){ g.from('main', {opacity:0, duration:.5, ease:'power1.out'}); t0.classList.add('was'); setTimeout(function(){ t0.classList.remove('was'); }, 1600); }
   }
 
-  /* open a project: its cover grows to fill the screen (like opening a photo), then the project page opens */
+  /* open a project: the cover gives a small press, the page fades to black, then the project page opens */
   var busy = false;
-  function say(t){ toast.textContent = t; toast.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(function(){ toast.classList.remove('on'); }, 2600); }
+  function say(tx){ toast.textContent = tx; toast.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(function(){ toast.classList.remove('on'); }, 2600); }
   grid.addEventListener('click', function(e){
     var t = e.target.closest('.tile'); if (!t) return;
     e.preventDefault(); if (busy) return;
-    var i = +t.dataset.i, p = PROJECTS[i], r = t.getBoundingClientRect(), msg = 'This project\u2019s page is coming soon';
-    var go = function(){ try { sessionStorage.setItem('sd:via', JSON.stringify({i:i})); } catch(_){} location.href = p.url; };
-    if (!g || reduce){ if (p.url) go(); else say(msg); return; }
+    var i = +t.dataset.i, p = PROJECTS[i];
+    if (!p.url){ if (g && !reduce) g.fromTo(t, {scale:1}, {scale:.97, duration:.1, yoyo:true, repeat:1}); say('This project\u2019s page is coming soon'); return; }
     busy = true;
-    var z = document.createElement('div'); z.className = 'zoom'; z.innerHTML = cover(p, i);
-    z.style.cssText = 'left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';
-    document.body.appendChild(z); document.body.classList.add('zooming');
-    g.to(t, {scale:.96, duration:.12, yoyo:true, repeat:1});
-    var tl = g.timeline();
-    tl.to(z, {left:0, top:0, width:innerWidth, height:innerHeight, borderRadius:0, duration:.7, ease:'power3.inOut'}, .1);
-    if (p.url){
-      tl.to(z.firstChild, {opacity:0, duration:.3}, '-=.15').call(go);
-    } else {
-      tl.call(function(){ say(msg); }, null, '+=.1')
-        .to(z, {left:r.left, top:r.top, width:r.width, height:r.height, borderRadius:18, duration:.6, ease:'power3.inOut'}, '+=.5')
-        .call(function(){ z.remove(); document.body.classList.remove('zooming'); busy = false; });
-    }
+    var go = function(){ try { sessionStorage.setItem('sd:via', JSON.stringify({i:i})); } catch(_){} location.href = p.url; };
+    if (!g || reduce) return go();
+    g.timeline().to(t, {scale:.97, duration:.12, ease:'power2.out'}).to(t, {scale:1, duration:.2, ease:'power2.out'})
+      .to('main,.pn', {opacity:0, duration:.35, ease:'power1.in'}, .1).call(go);
   });
-  addEventListener('pageshow', function(e){ if (e.persisted){ document.documentElement.classList.remove('leaving'); [].slice.call(document.querySelectorAll('.zoom')).forEach(function(z){ z.remove(); }); document.body.classList.remove('zooming'); busy = false; } });
+  addEventListener('pageshow', function(e){ if (e.persisted){ document.documentElement.classList.remove('leaving'); if (g) g.set('main,.pn', {opacity:1}); busy = false; } });
 
   /* back to the main page: land on the Showcase and pull back out of the iPad's "More projects" screen */
   pb.addEventListener('click', function(e){

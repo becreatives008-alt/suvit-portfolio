@@ -981,7 +981,9 @@ $('.pn-back').addEventListener('click', e => {
   goMain({to:'showcase', zoom:+($('.pn-back').dataset.zoom || 0)}, e);
 });
 // Home (data-to=top) = the Press Enter page: no note, so the main page shows its hero
-document.querySelectorAll('a[data-to]').forEach(a => a.addEventListener('click', e => { const t = a.dataset.to; goMain(t === 'top' ? null : {to:t}, e); }));
+document.querySelectorAll('a[data-to]').forEach(a => a.addEventListener('click', e => { const t = a.dataset.to;
+  if (t === 'showcase'){ e.preventDefault(); try { sessionStorage.removeItem('sd:via'); } catch(err){} document.documentElement.classList.add('leaving'); setTimeout(() => { location.href = '/projects/'; }, 140); return; }   // Showcase = the All Projects page
+  goMain(t === 'top' ? null : {to:t}, e); }));
 document.querySelectorAll('.gf[data-slide]').forEach(a => a.addEventListener('click', e => goMain({to:'showcase', slide:+a.dataset.slide}, e)));
 addEventListener('pageshow', e => { if (e.persisted) document.documentElement.classList.remove('leaving'); });
 // phone menu
