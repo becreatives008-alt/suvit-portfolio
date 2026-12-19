@@ -99,6 +99,26 @@ function personData(doc, {home = {}, settings = {}, site = '', image}) {
   doc.head.appendChild(el);
 }
 
+// ---------- All projects page ----------
+export const ALL_PATH = 'projects';
+// every project: the 3 on the iPad first (in iPad order), then the rest (newest first)
+export function allProjects(projects = [], home = {}) {
+  const fids = (home.featured || []).map((r) => r._ref);
+  const list = projects.filter((p) => p.showcaseTitle || p.heroHeading);
+  const rank = (p) => { const k = fids.indexOf(p._id); return k < 0 ? 99 : k; };
+  return list.slice().sort((a, b) => rank(a) - rank(b) || String(b._createdAt || '').localeCompare(String(a._createdAt || '')))
+    .map((p) => { const t = img(p.showcaseImage, {w: 900, h: 1125});
+      return {title: p.showcaseTitle || p.heroHeading, thumb: t && t.url, alt: t && t.alt, url: projectUrl(p) || undefined, tags: (p.tagNames || []).filter(Boolean), featured: fids.slice(0, 3).includes(p._id)}; });
+}
+export function renderAll(doc, {home = {}, settings = {}, projects = [], tags = [], site = ''}) {
+  const list = allProjects(projects, home);
+  const used = new Set(list.flatMap((p) => p.tags));
+  injectSD(doc, {paths: paths(settings), projects: list, tags: (tags || []).map((t) => t.title).filter((t) => t && used.has(t)), slide: Math.min(3, (home.featured || []).length)});
+  meta(doc, {title: 'All Projects · ' + (settings.siteTitle || 'Suvit Dashora'), description: 'Every packaging and branding project by Suvit Dashora, in one place.', url: site ? `${site}/${ALL_PATH}/` : ''});
+  const pb = doc.querySelector('#back'); if (pb) pb.setAttribute('href', '/' + paths(settings).showcase);
+  return doc;
+}
+
 // ---------- main page ----------
 export function renderHome(doc, {home = {}, settings = {}, projects = [], site = ''}) {
   const P = paths(settings);
@@ -111,7 +131,10 @@ export function renderHome(doc, {home = {}, settings = {}, projects = [], site =
     showcase: {button: home.showcaseButton, projects: featured.map((p) => {
       const t = img(p.showcaseImage, {w: 900, h: 1250});
       return {title: p.showcaseTitle, description: p.showcaseDescription, thumb: t && t.url, url: projectUrl(p) || undefined, alt: t && t.alt};
-    })},
+    }),
+    // the iPad's 4th screen: the projects that are not on the iPad, and the All projects page
+    more: allProjects(projects, home).filter((p) => !p.featured).map((p) => ({title: p.title, thumb: p.thumb})),
+    allUrl: '/' + ALL_PATH + '/'},
   };
   // drop empty values so the page keeps its built-in defaults for anything not filled in
   const prune = (o) => { for (const k in o) { const v = o[k]; if (v == null || v === '' || (Array.isArray(v) && !v.length)) delete o[k]; else if (typeof v === 'object' && !Array.isArray(v)) prune(v); } return o; };
