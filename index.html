@@ -2325,6 +2325,7 @@ window.navActive = () => ft.getBoundingClientRect().top <= innerHeight * .55 ? '
 {
 let r = null;
 try { r = JSON.parse(sessionStorage.getItem('sd:return') || 'null'); sessionStorage.removeItem('sd:return'); } catch(e){}
+window.__sdReturn = r;   // the Showcase heading reads this: no intro when coming back from a project
 const h = location.hash.slice(1);
 if (!r && ['about', 'showcase', 'connect'].includes(h)) r = {to:h};
 // clean addresses (/about-me, /showcase, /lets-connect) open their section directly
@@ -2364,7 +2365,8 @@ var art=document.getElementById('pjArt'),pin=document.querySelector('.duo-pin'),
 var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var rows=[],mode=null,waved=false,done=false,tl=null,vis=false,GAP=0;
 var oneLine=function(){return !matchMedia('(max-width:760px)').matches};
-var waitOn=!reduce&&!!g;if(waitOn)duo.classList.add('hd-wait');
+var back=window.__sdReturn&&(window.__sdReturn.zoom!=null||window.__sdReturn.slide!=null);if(back)done=true;   /* back from a project: heading already in place, the iPad zoom-out plays */
+var waitOn=!reduce&&!!g&&!back;if(waitOn)duo.classList.add('hd-wait');
 function release(){duo.classList.remove('hd-wait')}
 function build(){
   mode=oneLine();txt.innerHTML='';rows=[];
@@ -2430,6 +2432,9 @@ build();
 @media (prefers-color-scheme:dark){.lc-cap b{color:#e0353a}}
 .hint.show{opacity:1}
 .hint-lc{z-index:40}
+/* the heading steps aside while the iPad zooms into (or back out of) a project */
+html.zoom-active .pj-hd{opacity:0!important;transition:none}
+.pj-hd{transition:opacity .35s}
 /* Let's Connect words: the same letter size as "My work, in your hands." (one-line layout) */
 @media (min-width:761px){.lc-big{width:min(calc(6.2 * clamp(40px, 6.4vw, 92px)), 92vw)!important}
   .duo .lc-art{margin-top:calc(.128 * min(calc(6.2 * clamp(40px, 6.4vw, 92px)), 92vw) + var(--aw) * .012)!important}}   /* the iPad starts just under the bigger words */
