@@ -256,7 +256,7 @@ export function renderProject(doc, {project: p, home = {}, settings = {}, projec
     const ci = f.querySelector('.gf-card img'); if (t && ci) { ci.setAttribute('src', t.url); ci.setAttribute('alt', t.alt); }
   });
   // menu links → clean addresses of the main page
-  doc.querySelectorAll('a[data-to]').forEach((a) => { const k = a.getAttribute('data-to'); a.setAttribute('href', k === 'top' ? '/' : '/' + P[k]); });
+  doc.querySelectorAll('a[data-to]').forEach((a) => { const k = a.getAttribute('data-to'); a.setAttribute('href', k === 'top' ? '/' : k === 'showcase' ? '/' + ALL_PATH + '/' : '/' + P[k]); });
   const back = doc.querySelector('.pn-back'); if (back){ back.setAttribute('href', '/' + P.showcase); back.setAttribute('data-zoom', String(Math.max(0, featured.findIndex((x) => x._id === p._id)))); }
   footer(doc, home, settings);
   // Google & sharing: the hero title, the hero intro (trimmed to Google's ~155 letters), the hero box picture
