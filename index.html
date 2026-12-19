@@ -229,6 +229,16 @@ html.zoom-active .nav::before{-webkit-backdrop-filter:none;backdrop-filter:none}
 .pj-app-in .pj-page{opacity:1}
 .pj-wake{position:absolute;inset:0;z-index:7;background:#0c0b0f;pointer-events:none}
 .pj-thumb img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pj-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:.55cqw;padding:.55cqw;background:#f1eff3}
+.pj-grid .mt{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:.8cqw;font-weight:800;font-size:2.6cqw;color:#fff;background:#e4e1e8}
+.pj-grid .mt img{position:absolute;inset:0}
+.pj-more .pj-text{right:8cqw}   /* clear of the next arrow */
+.pj-more .pj-text .tz{display:none}
+.pj-more .pj-go{white-space:nowrap}
+.pj-more .pj-text h3{font-size:calc(max(15px,2.3cqw) * var(--k,1));white-space:nowrap}
+.pj-more .pj-text h3 .t2{display:inline}   /* "More projects" on one line */   /* a little bigger than the project titles */
+.pj-more .pj-text p{max-width:22ch}
+.pj-grid .mt-n{background:#17131c;color:#fff;font-size:2.2cqw;letter-spacing:-.03em}
 .pj-ph{width:100%;height:100%;display:grid;place-items:center;font-weight:800;font-size:5.2cqw;letter-spacing:-.05em;color:#fff}
 .pj-ph.c0{background:linear-gradient(150deg,#c02324,#7a0f12)}
 .pj-ph.c1{background:linear-gradient(150deg,#2b2635,#0f0c14)}
@@ -1263,14 +1273,25 @@ const showcaseContent = Object.assign({        // each value becomes an editable
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const g = window.gsap, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const P = showcaseContent.projects, N = P.length;
+// the 3 Showcase projects, then (when there are more projects) a 4th "More projects" slide that opens the All projects page
+const P = showcaseContent.projects.slice(), MORE = showcaseContent.more || [], ALL = showcaseContent.allUrl;
+const hasAll = !!ALL; if (hasAll) P.push({title:'All Projects', url:ALL, all:true});
+const N = P.length;
 const sec = $('#showcase'), screen = $('#pjScreen'), track = $('#pjTrack'), device = $('#pjDevice');
 const arrowIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 // title: on tablets and computers the last word ("Packaging") gets its own line, the rest stays together
 const titleHTML = t => { const w = t.trim().split(/\s+/); if (w.length < 2) return esc(t);
   const last = w.pop(); return `<span class="t1">${esc(w.join(' '))}</span> <span class="t2">${esc(last)}</span>`; };
-track.innerHTML = P.map((p, i) => `<article class="pj-slide" aria-label="${i + 1} of ${N}"${i ? ' aria-hidden="true"' : ''}>
+const tileHTML = (m, k) => m.thumb ? `<span class="mt"><img src="${esc(m.thumb)}" alt="" loading="lazy" draggable="false"></span>` : `<span class="mt pj-ph c${k % 3}">${esc(((m.title || '?').match(/\d+/) || [(m.title || '?').trim()[0]])[0])}</span>`;
+const moreSlide = i => { const src = MORE.length ? MORE : P.filter(p => !p.all);   // nothing else yet: show the iPad's own projects
+  const extra = src.length > 4 ? src.length - 3 : 0, shown = extra ? src.slice(0, 3) : src.slice(0, 4);
+  return `<article class="pj-slide pj-more" aria-label="${i + 1} of ${N}" aria-hidden="true">
+  <div class="pj-thumb pj-grid">${shown.map(tileHTML).join('')}${extra ? `<span class="mt mt-n">+${extra}</span>` : ''}</div>
+  <div class="pj-text"><span class="tz" aria-hidden="true"></span><h3>${titleHTML('More Projects')}</h3><p>${MORE.length ? `${MORE.length} more project${MORE.length > 1 ? 's' : ''}, and every project in one place.` : 'Every project in one place.'}</p>
+  <button class="pj-go" type="button" data-i="${i}" tabindex="-1">View All Projects${arrowIcon}</button>
+</article>`; };
+track.innerHTML = P.map((p, i) => p.all ? moreSlide(i) : `<article class="pj-slide" aria-label="${i + 1} of ${N}"${i ? ' aria-hidden="true"' : ''}>
   <div class="pj-thumb">${p.thumb ? `<img src="${esc(p.thumb)}" alt="${esc(p.title)}" loading="lazy" draggable="false">` : `<div class="pj-ph c${i % 3}">${String(i + 1).padStart(2, '0')}</div>`}</div>
   <div class="pj-text"><span class="tz" aria-hidden="true"></span><h3>${titleHTML(p.title)}</h3><p>${esc(p.description)}</p>
   <button class="pj-go" type="button" data-i="${i}"${i ? ' tabindex="-1"' : ''}>${esc(matchMedia('(hover:none) and (pointer:coarse)').matches ? String(showcaseContent.button).replace(/^Click\b/i, 'Tap') : showcaseContent.button)}${arrowIcon}</button></div>
@@ -1340,10 +1361,10 @@ fitText(); addEventListener('resize', fitText); if (document.fonts) document.fon
 
 
 let idx = 0;
-function show(i, dir){
+function show(i, dir, now){
   idx = Math.max(0, Math.min(N - 1, i));
   const x = -idx * 100;
-  if (g && !reduce) g.to(track, {xPercent:x, duration:.6, ease:'power3.out', onUpdate:parallax}); else track.style.transform = `translateX(${x}%)`;
+  if (g && !reduce && !now) g.to(track, {xPercent:x, duration:.6, ease:'power3.out', onUpdate:parallax}); else if (g){ g.killTweensOf(track); g.set(track, {xPercent:x}); parallax(); } else track.style.transform = `translateX(${x}%)`;
   slides.forEach((s, k) => { s.setAttribute('aria-hidden', k !== idx); s.querySelector('.pj-go').tabIndex = k === idx ? 0 : -1; });
   dots.forEach((d, k) => d.classList.toggle('on', k === idx));
   $('#pjPrev').disabled = idx === 0;
@@ -1442,7 +1463,7 @@ function openProject(i){
   const go = P[i].url;                                                                       // a finished project page: zoom into a black screen, then open it
   if (go) g.set(app, {background:'#000'});
   g.timeline({onComplete(){
-      if (go){ try { sessionStorage.setItem('sd:from', String(i)); } catch(e){} location.href = go; return; }
+      if (go){ try { sessionStorage.setItem('sd:from', String(i)); sessionStorage.removeItem('sd:via'); } catch(e){} location.href = go; return; }
       g.set(page, {opacity:0}); zoom.classList.add('on'); document.documentElement.classList.add('menu-open'); g.to(page, {opacity:1, duration:.35}); g.set(zoom, {clearProps:'all'});   // swap to the real page, pixel for pixel
       g.set(art, {clearProps:'transform,transformOrigin'}); sec.classList.remove('zooming');
       g.set(app, {display:'none'}); g.set(chrome, {clearProps:'opacity'});
@@ -1487,7 +1508,7 @@ track.addEventListener('click', e => { const b = e.target.closest('.pj-go'); if 
 // back from a project page: start zoomed in on the black screen and pull back out to the iPad in the hands
 addEventListener('pageshow', e => {                                                     // browser Back into a page left zoomed in: pull back out
   if (e.persisted && cam && sec.classList.contains('zooming')){ busyZoom = false; window.pjZoomOut(cam.i); } });
-window.pjShow = i => { if (i !== idx && i >= 0 && i < N) show(i, i > idx ? 1 : -1); };
+window.pjShow = i => { if (i !== idx && i >= 0 && i < N) show(i, 0, true); };   // coming back: already on that screen, no slide
 window.pjZoomOut = i => {
   if (!g || reduce){ return; }
   busyZoom = true; document.documentElement.classList.add('zoom-active'); g.set(device, {rotation:0, x:0, y:0, scale:1});
@@ -1520,8 +1541,9 @@ if (g && !reduce){
       .from('.pj-status', {opacity:0, duration:.4}, '<+.2')
       .from(['.pj-slide:first-child .pj-thumb', '.pj-slide:first-child .pj-text > :not(.tz)'], {y:18, opacity:0, duration:.6, stagger:.08, ease:'power3.out'}, '<+.1')
       .add(() => g.set('#pjWake', {display:'none'}))
-      .to(track, {xPercent:-7, duration:.45, ease:'power2.inOut', onUpdate:parallax}, '+=.3')
-      .to(track, {xPercent:0, duration:.6, ease:'elastic.out(1,.6)', onUpdate:parallax});
+      // the little swipe nudge, only on the first screen (coming back to another screen must not jump to the first)
+      .add(() => { if (idx === 0) g.timeline().to(track, {xPercent:-7, duration:.45, ease:'power2.inOut', onUpdate:parallax})
+        .to(track, {xPercent:0, duration:.6, ease:'elastic.out(1,.6)', onUpdate:parallax}); }, '+=.3');
   }), {threshold:.35});
   io.observe(sec);
 }
