@@ -2,6 +2,12 @@
   "name": "suvit-portfolio",
   "private": true,
   "type": "module",
-  "scripts": {"build": "node cms/build.mjs"},
-  "dependencies": {"linkedom": "^0.18.5"}
+  "scripts": {
+    "build": "node cms/build.mjs"
+  },
+  "dependencies": {
+    "linkedom": "^0.18.5",
+    "sharp": "^0.34.4",
+    "terser": "^5.36.0"
+  }
 }

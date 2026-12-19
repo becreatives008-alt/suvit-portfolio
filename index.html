@@ -5,7 +5,7 @@
 <style>html::after{content:'';position:fixed;inset:0;z-index:2147483647;background:#000;opacity:0;pointer-events:none;transition:opacity .22s ease}html.sd-black::after{opacity:1}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light dark"><meta name="robots" content="index, follow, noai, noimageai">
 <meta name="supported-color-schemes" content="light dark">
 <meta name="darkreader-lock">
 <title>Suvit Dashora — Packaging Design</title>
@@ -683,6 +683,17 @@ html.zoom-active .duo .lc{visibility:hidden}
 }
 
 </style>
+<style id="sd-hd">
+/* Showcase heading: every letter rises out of its baseline, one after another (same as "Let's Connect") */
+.pj-hd{position:absolute;left:0;right:0;top:6%;z-index:6;pointer-events:none;text-align:center;white-space:nowrap}
+.pj-hd .hd-txt{margin:0;font:800 clamp(40px,6.4vw,92px)/1.06 "Plus Jakarta Sans",sans-serif;letter-spacing:-.045em;color:#17131c}
+.pj-hd .ln{display:block;overflow:hidden;padding:.02em .08em .3em;margin:-.02em -.08em -.3em;clip-path:inset(-60% -5% 0 -5%)}
+.pj-hd .ch{display:inline-block;will-change:transform}
+.pj-hd .ch.hl{color:#c02324}
+.duo .pj-art,.duo .pj::after{transition:opacity .9s ease}
+.duo.hd-wait .pj-art,.duo.hd-wait .pj::after{opacity:0;pointer-events:none}
+@media (prefers-color-scheme:dark){.pj-hd .hd-txt{color:#f5f5f7}.pj-hd .ch.hl{color:#e0353a}}
+</style>
 <style id="sd-noscrollbar">html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}</style>
 <style id="sd-dark">
 /* dark mode: used only when the phone or browser is set to dark. Light stays the default. */
@@ -692,7 +703,6 @@ body{background:#0b0b0d;color:#f5f5f7}
 .ph{--red:#e0353a;--ink2:#f5f5f7;background:#111114}
 .ph-sub{color:#a1a1a6}
 .ph-wipe{background:var(--red,#e0353a)}
-.ph-wipe span{color:#0b0b0d}
 .nav::before{background:linear-gradient(#0b0b0d 0,#0b0b0d calc(100% - 22px),rgba(11,11,13,.85) calc(100% - 11px),rgba(11,11,13,0))}
 .nav-logo{color:#f5f5f7}
 .nav-logo i{background:#e0353a}
@@ -710,24 +720,6 @@ body{background:#0b0b0d;color:#f5f5f7}
 .ab-card{background:#0b0b0d}
 .pj{color:#f5f5f7}
 .pj::after{background:radial-gradient(closest-side,rgba(245,245,247,.16),rgba(245,245,247,0))}
-.pj-screen{background:#0b0b0d}
-.pj-thumb{background:#1d1d20}
-.pj-status{color:#f5f5f7}
-.pj-status .l span+span{color:#b0b0b6}
-.pj-batt b{background:linear-gradient(90deg,var(--bc,#f5f5f7) var(--lvl,100%),rgba(245,245,247,.38) var(--lvl,100%));color:#0b0b0d}
-.pj-batt i{background:#f5f5f7}
-.pj-homebar{background:#f5f5f7}
-.pj-glass{background:linear-gradient(118deg,rgba(11,11,13,0) 30%,rgba(11,11,13,.22) 42%,rgba(11,11,13,0) 52%,rgba(11,11,13,0) 64%,rgba(11,11,13,.1) 70%,rgba(11,11,13,0) 76%)}
-.pj-app{background:#0b0b0d}
-.pj-ph{color:#0b0b0d}
-.pj-ph.c0{background:linear-gradient(150deg,#e0353a,#7a0f12)}
-.pj-ph.c1{background:linear-gradient(150deg,#f0eef3,#0f0c14)}
-.pj-text p{color:#a1a1a6}
-.pj-go{border:1.5px solid #f5f5f7;background:#0b0b0d;color:#f5f5f7}
-.pj-go:hover,.pj-go:focus-visible{background:#e0353a;border-color:#e0353a}
-.pj-arrow{background:rgba(11,11,13,.92);color:#f5f5f7}
-.pj-dots i{background:#33333a}
-.pj-dots i.on{background:#e0353a}
 .pj-zoom{background:#0b0b0d}
 .pj-back{border:1.5px solid #f5f5f7;background:#0b0b0d;color:#f5f5f7}
 .pj-back:hover{background:#f5f5f7;color:#0b0b0d}
@@ -736,8 +728,6 @@ body{background:#0b0b0d;color:#f5f5f7}
 .lc{background:#0b0b0d}
 .lc-stage::before{background:radial-gradient(closest-side,rgba(245,245,247,.07),rgba(245,245,247,0))}
 .lc-hint path{stroke:#f5f5f7}
-.lc-screen{background:#0b0b0d}
-.lc-glass{background:linear-gradient(115deg,rgba(11,11,13,0) calc(30% + var(--gx,0%)),rgba(11,11,13,.22) calc(41% + var(--gx,0%)),rgba(11,11,13,0) calc(52% + var(--gx,0%)))}
 .lc-env .bd{background:#0b0b0d}
 .lc-env .bd::before{background:linear-gradient(to top right,transparent 49.4%,rgba(245,245,247,.09) 50%,transparent 50.6%),linear-gradient(to top left,transparent 49.4%,rgba(245,245,247,.09) 50%,transparent 50.6%)}
 .lc-env .fl{background:linear-gradient(#1a1a1d,#2a2a2e)}
@@ -747,8 +737,6 @@ body{background:#0b0b0d;color:#f5f5f7}
 .lc-big .w0 path{fill:#f5f5f7}
 .lc-big .sel .frame{border:1.5px solid #e0353a}
 .lc-big .sel .hdl{background:#0b0b0d;border:1.5px solid #e0353a}
-:where(.lc,.lc-bottom) .fe{--eb:rgba(245,245,247,.12);--el:rgba(245,245,247,.22);--el2:rgba(245,245,247,.13)}
-:where(.lc,.lc-bottom) .fe.red{--el:rgba(11,11,13,.4);--el2:rgba(11,11,13,.22)}
 @media (max-width:759px){.lc-cap{color:#a1a1a6}.lc-cap svg{color:#e0353a}}
 .lc-plain{color:#9a9aa2}
 .lc-plain a{color:#f5f5f7;border-bottom:1.5px solid rgba(224,53,58,.35)}
@@ -756,32 +744,9 @@ body{background:#0b0b0d;color:#f5f5f7}
 .lc-plain button{border:1px solid #2c2c31;background:#0b0b0d;color:#f5f5f7}
 .lc-plain button:hover{border-color:#3a3a40}
 .lc-plain button.ok{background:#f5f5f7;border-color:#f5f5f7;color:#0b0b0d}
-:where(.lc,.lc-bottom) .tip{color:#0b0b0d}
-:where(.lc,.lc-bottom) .tip kbd{background:rgba(11,11,13,.16);border:1px solid rgba(11,11,13,.22)}
-.lc-fbg{background:#0b0b0d}
-:where(.lc,.lc-bottom) .sheet{--acc:#e0353a;background:#0b0b0d}
-:where(.lc,.lc-bottom) .sb .bt b{color:#0b0b0d}
-:where(.lc,.lc-bottom) .send{color:#0b0b0d}
-:where(.lc,.lc-bottom) .row{border-bottom:1px solid #2a2a2e}
-:where(.lc,.lc-bottom) .row input::placeholder{color:#3a3a40}
-:where(.lc,.lc-bottom) .chip{background:#2a1214}
-:where(.lc,.lc-bottom) .body textarea::placeholder{color:#3a3a40}
-:where(.lc,.lc-bottom) .att{border:1px solid #2a2a2e}
-:where(.lc,.lc-bottom) .att .ic{background:#1a1a1d}
-:where(.lc,.lc-bottom) .att .x{background:#2a2a2e}
-:where(.lc,.lc-bottom) .tb{border-top:1px solid #2a2a2e;background:#151518}
-:where(.lc,.lc-bottom) .tb button:hover{background:#222226}
-:where(.lc,.lc-bottom) .done{background:#0b0b0d}
-:where(.lc,.lc-bottom) .done .ok{color:#0b0b0d}
-:where(.lc,.lc-bottom) .done p{color:#a1a1a6}
-:where(.lc,.lc-bottom) .done button{border:1px solid #2a2a2e;background:#0b0b0d}
 .lc-back{background:rgba(245,245,247,.35)}
 .lc-bottom{background:#0b0b0d}
 .pj::after{background:linear-gradient(rgba(11,11,13,0),rgba(11,11,13,.8) 55%,#0b0b0d 90%)}
-.st-cover{background:#0b0b0d}
-.st-cover p{color:#f5f5f7}
-.st-cover em{color:#e0353a}
-.duo .lc .sb .dt{color:#b0b0b6}
 .lc-plain a:hover{color:#e0353a}
 .fs2{background:#0b0b0d;color:#f5f5f7}
 .fs2-kick{color:#e0353a}
@@ -796,9 +761,12 @@ body{background:#0b0b0d;color:#f5f5f7}
 .fs2-logo{color:#f5f5f7}
 .fs2-logo i{color:#e0353a}
 .fs2-esc:focus-visible{outline:2px solid #e0353a}
+.pj-screen,.pj-text,.pj-text *:not(.pj-go){color:#17131c}.pj-text p{color:#625d6b}.lc-screen{color:#17131c}
 
 }
 </style>
+
+
 
 
 </head>
@@ -867,7 +835,7 @@ body{background:#0b0b0d;color:#f5f5f7}
     <div class="ab-col r" id="abEdu"></div>
   </div>
 </section>
-<div class="duo" id="duo"><div class="duo-pin"><section class="pj" id="showcase" aria-label="Showcase">
+<div class="duo" id="duo"><div class="duo-pin"><div class="pj-hd" id="pjHd"><h2 class="hd-txt" id="pjHdTxt" aria-label="My work, in your hands."></h2></div><section class="pj" id="showcase" aria-label="Showcase">
   <div class="pj-art" id="pjArt">
     <div class="pj-device" id="pjDevice">
       <img src="assets/showcase2/ipad.webp" alt="" width="2400" height="1089" loading="lazy">
@@ -1098,7 +1066,7 @@ const aboutContent = Object.assign({          // each value becomes an editable 
   name: "I am Suvit Dashora",
   highlight: ["Suvit", "Dashora"],
   description: "Hi, I’m Suvit Dashora. I love bringing creativity and fresh ideas into my work. For me, design isn’t just about making things look good - it’s about making them meaningful and right for the client. Outside of design, I enjoy music, movies, and video games, which often inspire new ideas in my projects.",
-  skillsLabel: "Skills I know",
+  skillsLabel: "Tools I know",
   experienceTitle: "Professional Background",
   experience: [
     {title: "Jr. Graphic Designer", place: "Loyka, Navi Mumbai (Maharashtra)", dates: "June 2024 - Present"},
@@ -2157,7 +2125,7 @@ function layout(){
     const h0 = need(400), h1 = need(700), k = (h1 - h0) / 300;
     const maxW = innerWidth <= 760 ? innerWidth - 40 : Math.min(1100, innerWidth * .8);
     duo.style.setProperty('--lcaw', Math.max(240, Math.min(maxW, 400 + (H - h0) / k)).toFixed(1) + 'px'); }
-  R = Math.round(innerHeight * (innerWidth <= 760 ? 1.5 : 1.8));   // how much scrolling the story takes
+  R = Math.round(innerHeight * (innerWidth <= 760 ? 1.15 : 1.4));   // how much scrolling the story takes
   duo.style.height = (H + R) + 'px';
   // Showcase rests with its Pencil a short, even gap below the last thing in About (About peeks in above it)
   if (about){
@@ -2167,7 +2135,7 @@ function layout(){
     const visible = Math.max(...lis, sr.top + sy + sr.height * .8);
     const duoTop0 = about.offsetTop + about.offsetHeight;
     const pencil = duoTop0 + H - pjArt.offsetHeight + pjArt.offsetHeight * .019;
-    const want = innerWidth <= 760 ? 96 : 140;   // clear breathing room between About and Showcase
+    const want = Math.max(innerWidth <= 760 ? 96 : 140, window.__hdNeed || 0);   // clear breathing room between About and Showcase
     duo.style.marginTop = Math.min(0, want - (pencil - visible)) + 'px';
   }
   const Q = off(pjScr, pin), qw = pjScr.offsetWidth;
@@ -2220,31 +2188,31 @@ function frame(){
   m2.style.opacity = a2;           m2.style.transform = `translateY(${((1 - out3(a2)) * 25).toFixed(1)}%)`;
 
   // 5. the iPad travels to its place; the keyboard rises from below and meets it, never in front of it
-  const t = io3(seg(p, .24, 1));
+  const t = io3(seg(p, .24, .8));
   const s = G.s0 + (1 - G.s0) * t, X = G.X0 * (1 - t), Y = G.Y0 * (1 - t);
   const iBot = Y + (s - 1) * G.padB;                                       // how far the iPad's bottom still is from home
-  const kb = Math.max((1 - io3(seg(p, .32, .97))) * G.kOff, iBot);
-  if (p < .999){
+  const kb = Math.max((1 - io3(seg(p, .32, .8))) * G.kOff, iBot);
+  if (p < .8 && !landed){
     padL.style.transform = `translate(${X.toFixed(2)}px,${Y.toFixed(2)}px) scale(${s.toFixed(5)})`;
     kbL.style.transform = `translateY(${kb.toFixed(2)}px)`;
-    floor.style.translate = `0 ${kb.toFixed(2)}px`; floor.style.opacity = (seg(p, .7, 1) * .9).toFixed(3);
+    floor.style.translate = `0 ${kb.toFixed(2)}px`; floor.style.opacity = (seg(p, .55, .8) * .9).toFixed(3);
   } else { padL.style.transform = kbL.style.transform = floor.style.translate = floor.style.opacity = ''; }
-  envs.style.opacity = seg(p, .5, .9).toFixed(3);
+  envs.style.opacity = seg(p, .42, .8).toFixed(3);
 
   // 6. the mail slides up over the words
-  const ml = io3(seg(p, .6, .84));
-  if (form && form.parentNode === lcScr) form.style.translate = p < .999 ? `0 ${((1 - ml) * G.scrH).toFixed(1)}px` : '';
-  cover.style.display = p < .999 ? '' : 'none';
+  const ml = io3(seg(p, .5, .74));
+  if (form && form.parentNode === lcScr) form.style.translate = (p < .8 && !landed) ? `0 ${((1 - ml) * G.scrH).toFixed(1)}px` : '';
+  cover.style.display = (p < .8 && !landed) ? '' : 'none';
 
   // 7a. the heading: rises once the iPad is (almost) home, and is only put back after scrolling clearly away.
   //     The wide gap stops touch scrolling / the iPad toolbar resizing from stopping it half-way.
-  if (p >= .99 && !headUp){ headUp = true; window.lcPlayHeading && window.lcPlayHeading(.1); }
-  else if (p < .85 && headUp){ headUp = false; window.lcHideHeading && window.lcHideHeading(); }
+  if (p >= .8 && !headUp){ headUp = true; window.lcPlayHeading && window.lcPlayHeading(.1); }
+  else if (p < .7 && headUp){ headUp = false; window.lcHideHeading && window.lcHideHeading(); }
   // 7. landed: everything becomes usable; scrolling back up undoes it
-  if (p >= .999 && !landed){
+  if (p >= .8 && !landed){
     landed = true; duo.classList.remove('wait');
     window.lcLanded && window.lcLanded(); hover(true);
-  } else if (p < .985 && landed){
+  } else if (p < .76 && landed){
     landed = false; duo.classList.add('wait');
     window.lcLeft && window.lcLeft(); hover(false);
   } else if (!landed) duo.classList.add('wait');
@@ -2256,8 +2224,10 @@ window.navTarget = sec => sec === 'showcase' ? Math.round(ends()[0]) : sec === '
 // the menu follows the story: About until the Showcase iPad reaches the middle of the screen, Showcase while
 // the project is shown and the hands let go, Let's Connect as soon as the keyboard rises to meet the iPad
 window.navActive = () => {
-  if (pjDev.getBoundingClientRect().top > innerHeight * .5 && progress() === 0) return 'about';
-  return progress() < .3 ? 'showcase' : 'connect';
+  // Showcase starts as soon as its heading reaches the middle of the screen (the iPad sits lower, under the heading)
+  const hdEl = document.getElementById('pjHd'), top = (hdEl || pjDev).getBoundingClientRect().top;
+  if (top > innerHeight * .62 && progress() === 0) return 'about';
+  return progress() < .5 ? 'showcase' : 'connect';
 };
 
 // ---------- Click Here: first bring the whole Showcase iPad into view, then the zoom plays (as on the main site) ----------
@@ -2287,7 +2257,7 @@ if (fine){
     const [a, b] = ends(), sy = scrollY, r = pjScr.getBoundingClientRect(), p = progress();
     let to = null;
     if (dir > 0 && sy < a - 2 && r.top < innerHeight - 40 && r.bottom > innerHeight) to = a;   // the Showcase iPad cut off at the bottom
-    else if (dir > 0 && p > .9 && p < .999) to = b;                                            // almost landed: finish the landing
+    else if (dir > 0 && p > .6 && p < .8) to = b;                                            // almost landed: finish the landing
     if (to == null) return;
     snapping = true; scrollTo({top:Math.round(to), behavior:'smooth'});
     setTimeout(() => { snapping = false; lastY = scrollY; }, 900);
@@ -2386,5 +2356,184 @@ if (r && window.sdEnter){
 
 </script>
 <form name="contact" method="POST" data-netlify="true" netlify-honeypot="company" enctype="multipart/form-data" hidden aria-hidden="true"><input type="hidden" name="form-name" value="contact"><input name="company"><input type="email" name="email"><input name="subject"><textarea name="message"></textarea><input type="file" name="attachment"></form>
+<script id="sd-hd-js">
+(function(){
+var hd=document.getElementById('pjHd'),txt=document.getElementById('pjHdTxt'),g=window.gsap;
+if(!hd||!txt)return;
+var art=document.getElementById('pjArt'),pin=document.querySelector('.duo-pin'),duo=document.getElementById('duo');
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var rows=[],mode=null,waved=false,done=false,tl=null,vis=false,GAP=0;
+var oneLine=function(){return !matchMedia('(max-width:760px)').matches};
+var waitOn=!reduce&&!!g;if(waitOn)duo.classList.add('hd-wait');
+function release(){duo.classList.remove('hd-wait')}
+function build(){
+  mode=oneLine();txt.innerHTML='';rows=[];
+  var lines=mode?[[['My work, in your ',0],['hands.',1]]]:[[['My work,',0]],[['in your ',0],['hands.',1]]];
+  lines.forEach(function(parts){var ln=document.createElement('span');ln.className='ln';ln.setAttribute('aria-hidden','true');var chs=[];
+    parts.forEach(function(p){p[0].split('').forEach(function(c){var sp=document.createElement('span');sp.className='ch'+(p[1]?' hl':'');sp.textContent=c===' '?'\u00a0':c;ln.appendChild(sp);chs.push(sp)})});
+    txt.appendChild(ln);rows.push(chs)});
+  if(g&&!reduce&&!done)g.set(rows.flat(),{yPercent:140,rotation:7,transformOrigin:'0% 100%'});
+}
+function off(el,anc){var x=0,y=0;while(el&&el!==anc){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return{x:x,y:y}}
+function place(){
+  var H=hd.offsetHeight;GAP=Math.round(art.offsetHeight*.12)+8;
+  var y=off(art,pin).y;hd.style.top=(y-H-GAP)+'px';
+  if(g){var top=y-H-GAP;if(done)g.set(hd,{y:0});else g.set(hd,{y:Math.max(0,pin.offsetHeight*.4-(top+H/2))})}
+}
+function need(){ /* tell the Showcase how much room the heading needs above the iPad, then let it re-measure */
+  var H=hd.offsetHeight,n=H+GAP+44;
+  if(Math.abs((window.__hdNeed||0)-n)>2){window.__hdNeed=n;dispatchEvent(new Event('resize'))}
+}
+function play(){
+  if(reduce||!g){rows.flat().forEach(function(c){c.style.transform='none'});release();done=true;return}
+  if(done){g.set(rows.flat(),{yPercent:0,rotation:0});return}
+  if(tl)tl.kill();g.set(rows.flat(),{yPercent:140,rotation:7,transformOrigin:'0% 100%'});
+  tl=g.timeline({defaults:{duration:1.05,ease:'expo.out'}});
+  rows.forEach(function(r,i){tl.to(r,{yPercent:0,rotation:0,stagger:.07},i?.28:0)});
+  tl.to(hd,{y:0,duration:.95,ease:'power3.inOut'},'+=.55').call(function(){done=true;release();setTimeout(wave,350)},null,'<+=.2');
+}
+function wave(){
+  if(reduce||!g||waved||!rows.length)return;waved=true;
+  var last=rows[rows.length-1],word=last.filter(function(c){return c.classList.contains('hl')}),dot=word[word.length-1];
+  if(!dot||dot.textContent!=='.')return;
+  var letters=word.slice(0,-1);
+  rows.forEach(function(r){r[0].parentNode.style.overflow='visible';r[0].parentNode.style.clipPath='none'});
+  /* the word tilts side to side, a wave runs through the letters */
+  var t=g.timeline({delay:.2});
+  t.to(letters,{rotation:-9,transformOrigin:'50% 100%',duration:.16,ease:'sine.inOut',stagger:.045,yoyo:true,repeat:5},0);
+  t.to(letters,{rotation:0,duration:.2,ease:'sine.out'},'>');
+}
+function stop(){if(done)return;if(tl)tl.kill();tl=null;g&&g.set(rows.flat(),{yPercent:140,rotation:7});place()}
+function fade(){var d=scrollY-duo.offsetTop,k=Math.min(1,Math.max(0,d/(innerHeight*.3)));hd.style.opacity=String(1-k)}
+function check(){
+  var r=hd.getBoundingClientRect(),o=parseFloat(hd.style.opacity||1),inView=r.top>=0&&r.bottom<=innerHeight&&scrollY>=duo.offsetTop-innerHeight*.9&&o>.8;
+  if(inView&&!vis){vis=true;play()}else if(!inView&&vis&&(r.top>innerHeight||r.bottom<0||o<.3)){vis=false;stop()}}
+addEventListener('scroll',function(){fade();check();if(!done&&scrollY>duo.offsetTop+innerHeight*.6){release();done=true;if(g)g.set(rows.flat(),{yPercent:0,rotation:0});place()}},{passive:true});
+var rp=function(){if(oneLine()!==mode){build()}place()};addEventListener('resize',function(){requestAnimationFrame(function(){requestAnimationFrame(rp)})});
+/* safety net: if the iPad moved for any other reason (phone toolbar, late images), follow it */
+var lastY=-1;setInterval(function(){var y=off(art,pin).y+art.offsetHeight;if(Math.abs(y-lastY)>1){lastY=y;place()}},400);
+build();
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){place();need();setTimeout(function(){place();need();fade();check()},500)});
+})();
+</script>
+<style id="sd-hint-css">
+/* little hand-drawn arrow notes beside the iPads: they tell the visitor what to do, then step aside */
+.hint{position:absolute;z-index:7;display:flex;align-items:flex-start;gap:6px;font:500 clamp(13px,1.45vw,22px)/1.15 "Plus Jakarta Sans",sans-serif;color:#17131c;opacity:0;pointer-events:none;transition:opacity .6s ease .1s;white-space:nowrap}
+.hint b{font-weight:800;color:#c02324}
+.hint svg{flex:none;width:clamp(46px,5vw,78px);height:auto;margin-top:.9em;overflow:visible}
+.hint path{fill:none;stroke:#17131c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hint.flip svg{transform:scaleX(-1)}
+.hint.top{flex-direction:column;align-items:center;gap:0;text-align:center;font-size:clamp(12px,1.9vw,17px)}
+.hint.top svg{order:2;margin-top:5px!important;width:clamp(30px,4vw,40px);margin:0;transform:rotate(78deg)}
+.hint.top.flip svg{transform:scaleX(-1) rotate(78deg)}
+.lc-cap .cap-arrow{width:34px!important;height:auto!important;flex:none;transform:rotate(-62deg)!important;overflow:visible;margin:-14px 2px 0 0}.lc-cap .cap-arrow path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.lc-cap b{color:#c02324;font-weight:800}.lc-cap .cap-arrow{color:inherit!important}
+@media (prefers-color-scheme:dark){.lc-cap b{color:#e0353a}}
+.hint.show{opacity:1}
+.hint-lc{z-index:40}
+/* Let's Connect words: the same letter size as "My work, in your hands." (one-line layout) */
+@media (min-width:761px){.lc-big{width:min(calc(6.2 * clamp(40px, 6.4vw, 92px)), 92vw)!important}
+  .duo .lc-art{margin-top:calc(.128 * min(calc(6.2 * clamp(40px, 6.4vw, 92px)), 92vw) + var(--aw) * .012)!important}}   /* the iPad starts just under the bigger words */
+html.zoom-active .hint,.duo.moving .hint-pj,.duo:has(.lc.focus) .hint,html.locked .hint{opacity:0!important;transition-delay:0s}
+@media (prefers-color-scheme:dark){.hint{color:#f5f5f7}.hint b{color:#e0353a}.hint path{stroke:#f5f5f7}}
+</style>
+<script id="sd-hint-js">
+(function(){
+  var duo=document.getElementById('duo'),pin=duo&&duo.querySelector('.duo-pin'),art=document.getElementById('pjArt'),lcScr=document.getElementById('lcScreen'),lc=document.getElementById('connect');
+  if(!pin||!art)return;
+  var touch=matchMedia('(hover:none) and (pointer:coarse)').matches,phone=function(){return matchMedia('(max-width:760px)').matches};
+  var SQ='<svg viewBox="0 0 90 70" aria-hidden="true"><path d="M4 8 C 30 2, 44 18, 30 30 C 18 40, 30 54, 46 44 C 58 36, 48 24, 40 34 C 34 44, 52 60, 84 62 M 74 54 L 84 62 L 72 67"/></svg>';
+  function mk(cls,html,flip){var d=document.createElement('div');d.className='hint '+cls;d.setAttribute('aria-hidden','true');d.innerHTML=flip?SQ+'<span>'+html+'</span>':'<span>'+html+'</span>'+SQ;if(flip)d.classList.add('flip');pin.appendChild(d);return d}
+  var hl=mk('hint-pj hp-l','<b>Swipe</b> to see<br>the projects'),
+      hr=mk('hint-pj hp-r',(touch?'<b>Tap here</b>':'<b>Click here</b>')+' to view<br>the project',true),
+      hp=mk('hint-pj hp-p','<b>Swipe</b> to see the projects'),
+      hc=mk('hint-lc',(touch?'<b>Tap</b>':'<b>Click</b>')+' the screen<br>to send me a message');
+  hp.classList.remove('flip');hp.classList.add('down');hp.innerHTML='<span>'+(touch?'<b>Swipe</b> to see the projects':'<b>Swipe</b> to see the projects')+'</span>'+SQ;
+  var off=function(el,anc){var x=0,y=0;while(el&&el!==anc){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return{x:x,y:y}};
+  function place(){
+    var W=art.offsetWidth,Hh=art.offsetHeight,o=off(art,pin),ph=phone(),side=!ph&&(o.x+W*.205)>=190;
+    hp.style.display='none';hl.style.display=hr.style.display=side?'':'none';   /* not enough room beside the iPad: no notes */
+    if(side){hl.style.translate=hr.style.translate='';
+      var top=o.y+Hh*.1;
+      hl.style.top=hr.style.top=top+'px';
+      hl.style.left='auto';hl.style.right=(pin.offsetWidth-(o.x+W*.205))+'px';
+      hr.style.right='auto';hr.style.left=(o.x+W*.795)+'px';
+      [hl,hr].forEach(function(e){var r=e.getBoundingClientRect(),pr=pin.getBoundingClientRect();e.dataset.fit=(r.left>=pr.left+4&&r.right<=pr.right-4)?'1':'0'});
+    }
+    // Let's Connect: sits left of the iPad, pointing at its screen (computers and tablets)
+    if(lcScr){var r=lcScr.getBoundingClientRect(),pr=pin.getBoundingClientRect();
+      hc.style.display=ph?'none':'';
+      hc.style.left='auto';hc.style.right=(pr.right-r.left+4)+'px';hc.style.top=(r.top-pr.top+r.height*.16)+'px';
+      hc.dataset.fit=(r.left-pr.left>hc.offsetWidth+16)?'1':'0'}
+    update();
+  }
+  function update(){
+    var wait=duo.classList.contains('hd-wait'),moving=duo.classList.contains('moving'),landed=!duo.classList.contains('wait');
+    var showPj=!wait&&!moving&&document.documentElement.classList.contains('hint-ready');
+    [hl,hr].forEach(function(e){e.classList.toggle('show',showPj&&e.dataset.fit==='1')});hp.classList.toggle('show',showPj);
+    hc.classList.toggle('show',landed&&hc.dataset.fit==='1'&&!(lc&&lc.classList.contains('focus')));
+  }
+  var lastWait=null;new MutationObserver(function(){var w=duo.classList.contains('wait');if(w!==lastWait){lastWait=w;if(!w)setTimeout(place,60);else update()}else update()}).observe(duo,{attributes:true,attributeFilter:['class']});
+  if(lc)new MutationObserver(function(){place()}).observe(lc,{attributes:true,attributeFilter:['class']});
+  addEventListener('resize',function(){requestAnimationFrame(function(){requestAnimationFrame(place)})});
+  var lastA='';setInterval(function(){var o=off(art,pin),k=o.x+','+o.y+','+art.offsetWidth;if(k!==lastA){lastA=k;place()}},400);
+  addEventListener('scroll',function(){update()},{passive:true});
+  // the notes appear a moment after the heading has finished and the iPad is in
+  var iv=setInterval(function(){if(!duo.classList.contains('hd-wait')){clearInterval(iv);setTimeout(function(){document.documentElement.classList.add('hint-ready');place()},900)}},250);
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){place();setTimeout(place,700);setTimeout(place,2500)});
+  addEventListener('load',place);
+  place();
+})();
+</script>
+<style id="sd-guard-css">img,svg,video{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}img{user-select:none;-webkit-user-select:none}@media print{html{display:none!important}}</style>
+<script id="sd-guard">
+/* Light protection for this site. It stops casual copying; it can't stop a determined person (nothing on the web can). */
+(function(){
+  var ALLOWED = ['localhost','127.0.0.1','suvit-portfolio.be-creatives008.workers.dev'];   // add the real domain here when it is bought, e.g. 'suvitdashora.com'
+  var h = location.hostname.toLowerCase();
+  var ok = ALLOWED.some(function(a){ return h === a || h.slice(-(a.length + 1)) === '.' + a; }) || /\.be-creatives008\.workers\.dev$/.test(h);
+  if (!ok){ document.documentElement.innerHTML = '<body style="margin:0;display:grid;place-items:center;min-height:100vh;font:16px system-ui;color:#555">This is an unauthorised copy of a site by Suvit Dashora.</body>'; return; }
+  /* download watermark: an invisible copy with "© Suvit Dashora" sits on top of each project picture.
+     Visitors see the clean picture; "Save image" / long-press "Download image" gets the watermarked copy. */
+  var WM = window.__WM || {};
+  if (Object.keys(WM).length){
+    var st = document.createElement('style');
+    st.textContent = 'img.wm-shield{position:absolute!important;opacity:0!important;z-index:2;margin:0!important;padding:0!important;border:0!important;max-width:none!important;-webkit-touch-callout:default!important;user-select:auto!important;-webkit-user-select:auto!important;pointer-events:auto!important;filter:none!important}';
+    document.head.appendChild(st);
+    var wmFor = function(src){ for (var id in WM) if (src && src.indexOf(id) > -1) return WM[id]; return null; };
+    var fit = function(img, sh){
+      var par = img.parentElement; if (!par) return;
+      var same = img.offsetParent === par;
+      sh.style.left = (same ? img.offsetLeft : 0) + 'px'; sh.style.top = (same ? img.offsetTop : 0) + 'px';
+      sh.style.width = (img.offsetWidth || par.offsetWidth) + 'px'; sh.style.height = (img.offsetHeight || par.offsetHeight) + 'px';
+      var cs = getComputedStyle(img); sh.style.objectFit = cs.objectFit; sh.style.objectPosition = cs.objectPosition; sh.style.borderRadius = cs.borderRadius; sh.style.transform = cs.transform === 'none' ? '' : cs.transform;
+    };
+    var arm = function(img){
+      if (img.__wm || img.classList.contains('wm-shield')) return;
+      var u = wmFor(img.currentSrc || img.src); if (!u) return;
+      img.__wm = 1;
+      var par = img.parentElement; if (getComputedStyle(par).position === 'static') par.style.position = 'relative';
+      var sh = document.createElement('img'); sh.className = 'wm-shield'; sh.src = u; sh.alt = img.alt || ''; sh.setAttribute('aria-hidden', 'true'); sh.loading = 'lazy';
+      par.appendChild(sh); fit(img, sh);
+      if (window.ResizeObserver) new ResizeObserver(function(){ fit(img, sh); }).observe(img);
+      img.addEventListener('load', function(){ fit(img, sh); });
+    };
+    var scan = function(root){ (root.querySelectorAll ? root.querySelectorAll('img') : []).forEach(arm); if (root.tagName === 'IMG') arm(root); };
+    var go = function(){ scan(document); new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(n){ if (n.nodeType === 1) scan(n); }); if (m.type === 'attributes' && m.target.tagName === 'IMG'){ m.target.__wm = 0; arm(m.target); } }); }).observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:['src']}); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  }
+  var typing = function(t){ return t && t.closest && t.closest('input,textarea,[contenteditable="true"],.wm-shield'); };
+  document.addEventListener('contextmenu', function(e){ if (!typing(e.target)) e.preventDefault(); }, true);
+  document.addEventListener('dragstart', function(e){ if (e.target && e.target.tagName === 'IMG' && !e.target.classList.contains('wm-shield')) e.preventDefault(); }, true);
+  document.addEventListener('keydown', function(e){
+    var k = (e.key || '').toLowerCase(), c = e.ctrlKey || e.metaKey;
+    if (e.key === 'F12' ||
+        (c && e.shiftKey && 'ijcke'.indexOf(k) > -1 && k.length === 1) ||
+        (c && e.altKey && 'iujc'.indexOf(k) > -1 && k.length === 1) ||
+        (c && !e.shiftKey && 'usp'.indexOf(k) > -1 && k.length === 1)) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  addEventListener('beforeprint', function(){ document.documentElement.style.display = 'none'; });
+  addEventListener('afterprint', function(){ document.documentElement.style.display = ''; });
+})();
+</script>
 </body>
 </html>
