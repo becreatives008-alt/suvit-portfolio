@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="play"><head><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" class="play"><head><meta name="robots" content="index, follow, noai, noimageai"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Tanishq Diamond Box — Suvit Dashora</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1095,4 +1095,55 @@ if (ft){
 }
 })();
 
-</script></body></html>
+</script><style id="sd-guard-css">img,svg,video{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}img{user-select:none;-webkit-user-select:none}@media print{html{display:none!important}}</style>
+<script id="sd-guard">
+/* Light protection for this site. It stops casual copying; it can't stop a determined person (nothing on the web can). */
+(function(){
+  var ALLOWED = ['localhost','127.0.0.1','suvit-portfolio.be-creatives008.workers.dev'];   // add the real domain here when it is bought, e.g. 'suvitdashora.com'
+  var h = location.hostname.toLowerCase();
+  var ok = ALLOWED.some(function(a){ return h === a || h.slice(-(a.length + 1)) === '.' + a; }) || /\.be-creatives008\.workers\.dev$/.test(h);
+  if (!ok){ document.documentElement.innerHTML = '<body style="margin:0;display:grid;place-items:center;min-height:100vh;font:16px system-ui;color:#555">This is an unauthorised copy of a site by Suvit Dashora.</body>'; return; }
+  /* download watermark: an invisible copy with "© Suvit Dashora" sits on top of each project picture.
+     Visitors see the clean picture; "Save image" / long-press "Download image" gets the watermarked copy. */
+  var WM = window.__WM || {};
+  if (Object.keys(WM).length){
+    var st = document.createElement('style');
+    st.textContent = 'img.wm-shield{position:absolute!important;opacity:0!important;z-index:2;margin:0!important;padding:0!important;border:0!important;max-width:none!important;-webkit-touch-callout:default!important;user-select:auto!important;-webkit-user-select:auto!important;pointer-events:auto!important;filter:none!important}';
+    document.head.appendChild(st);
+    var wmFor = function(src){ for (var id in WM) if (src && src.indexOf(id) > -1) return WM[id]; return null; };
+    var fit = function(img, sh){
+      var par = img.parentElement; if (!par) return;
+      var same = img.offsetParent === par;
+      sh.style.left = (same ? img.offsetLeft : 0) + 'px'; sh.style.top = (same ? img.offsetTop : 0) + 'px';
+      sh.style.width = (img.offsetWidth || par.offsetWidth) + 'px'; sh.style.height = (img.offsetHeight || par.offsetHeight) + 'px';
+      var cs = getComputedStyle(img); sh.style.objectFit = cs.objectFit; sh.style.objectPosition = cs.objectPosition; sh.style.borderRadius = cs.borderRadius; sh.style.transform = cs.transform === 'none' ? '' : cs.transform;
+    };
+    var arm = function(img){
+      if (img.__wm || img.classList.contains('wm-shield')) return;
+      var u = wmFor(img.currentSrc || img.src); if (!u) return;
+      img.__wm = 1;
+      var par = img.parentElement; if (getComputedStyle(par).position === 'static') par.style.position = 'relative';
+      var sh = document.createElement('img'); sh.className = 'wm-shield'; sh.src = u; sh.alt = img.alt || ''; sh.setAttribute('aria-hidden', 'true'); sh.loading = 'lazy';
+      par.appendChild(sh); fit(img, sh);
+      if (window.ResizeObserver) new ResizeObserver(function(){ fit(img, sh); }).observe(img);
+      img.addEventListener('load', function(){ fit(img, sh); });
+    };
+    var scan = function(root){ (root.querySelectorAll ? root.querySelectorAll('img') : []).forEach(arm); if (root.tagName === 'IMG') arm(root); };
+    var go = function(){ scan(document); new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(n){ if (n.nodeType === 1) scan(n); }); if (m.type === 'attributes' && m.target.tagName === 'IMG'){ m.target.__wm = 0; arm(m.target); } }); }).observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:['src']}); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  }
+  var typing = function(t){ return t && t.closest && t.closest('input,textarea,[contenteditable="true"],.wm-shield'); };
+  document.addEventListener('contextmenu', function(e){ if (!typing(e.target)) e.preventDefault(); }, true);
+  document.addEventListener('dragstart', function(e){ if (e.target && e.target.tagName === 'IMG' && !e.target.classList.contains('wm-shield')) e.preventDefault(); }, true);
+  document.addEventListener('keydown', function(e){
+    var k = (e.key || '').toLowerCase(), c = e.ctrlKey || e.metaKey;
+    if (e.key === 'F12' ||
+        (c && e.shiftKey && 'ijcke'.indexOf(k) > -1 && k.length === 1) ||
+        (c && e.altKey && 'iujc'.indexOf(k) > -1 && k.length === 1) ||
+        (c && !e.shiftKey && 'usp'.indexOf(k) > -1 && k.length === 1)) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  addEventListener('beforeprint', function(){ document.documentElement.style.display = 'none'; });
+  addEventListener('afterprint', function(){ document.documentElement.style.display = ''; });
+})();
+</script>
+</body></html>
