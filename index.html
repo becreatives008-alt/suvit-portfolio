@@ -40,9 +40,12 @@ h1,h2,h3,p{margin:0}
 .ph-stage > *, .ph-body > *{position:absolute;display:block;max-width:none}
 .ph-stage img{height:auto}
 .ph-body{inset:0;transform-origin:50% 80%}
-.ph-char{left:22.049%;top:4.015%;width:54.097%}
+.ph-char{left:21.215%;top:4.015%;width:54.931%}
 .ph-arm{pointer-events:none;left:46.944%;top:29.773%;width:29.271%;height:auto;aspect-ratio:843/740}
-.ph-kb{left:-52.083%;top:10.606%;width:204.167%}
+.ph-kb{left:-52.083%;top:10.606%;width:204.167%;z-index:1}
+.ph-body{z-index:2}
+.ph-enter{z-index:3}
+.ph-arm{z-index:4}
 .ph-enter .kg{position:absolute;inset:0;width:100%;filter:drop-shadow(0 0 6px #ff2d2d) drop-shadow(0 0 18px #ff2d2d) drop-shadow(0 0 40px #ff3b3b);opacity:.35;animation:kglow 2.2s ease-in-out infinite;pointer-events:none}
 .ph-enter .kt{position:relative}
 .ph-enter:hover .kg,.ph-enter:focus-visible .kg{animation-duration:1s}
@@ -791,10 +794,10 @@ body{background:#0b0b0d;color:#f5f5f7}
   </div>
   <div class="ph-stage" id="phStage">
     <div class="ph-body" id="phBody">
-      <img class="ph-char" src="assets/hero/character.webp" alt="Illustrated Suvit sitting behind a giant keyboard" width="1558" height="1020" fetchpriority="high">
+      <img class="ph-char" src="assets/hero/character.webp" alt="Illustrated Suvit sitting behind a giant keyboard" width="1582" height="1020" fetchpriority="high">
     </div>
-    <img class="ph-kb" src="assets/hero/keyboard.webp" alt="" width="4410" height="885">
-        <button class="ph-enter" id="phEnter" type="button" aria-label="Press Enter to go to the About section"><img class="kg" src="assets/hero/enter.webp" alt="" width="1056" height="261"><img class="kt" src="assets/hero/enter.webp" alt="" width="1056" height="261"></button>
+    <img class="ph-kb" src="assets/hero/keyboard.webp" alt="" width="5880" height="1180">
+        <button class="ph-enter" id="phEnter" type="button" aria-label="Press Enter to go to the About section"><img class="kg" src="assets/hero/enter.webp" alt="" width="1057" height="261"><img class="kt" src="assets/hero/enter.webp" alt="" width="1057" height="261"></button>
     <canvas class="ph-arm" id="phArm" width="843" height="740" aria-hidden="true"></canvas>
     <span class="ph-ring" id="phRing"></span>
   </div>
@@ -924,8 +927,11 @@ body{background:#0b0b0d;color:#f5f5f7}
       <div class="fs2-sign"><a class="fs2-logo" href="#about" aria-label="Back to the start">SD<i>.</i></a><p>© 2026 Suvit Dashora · Packaging Designer</p></div>
     </div>
     <div class="fs2-art">
-      <img src="assets/footer/esc_art.webp" srcset="assets/footer/esc_art_s.webp 1200w, assets/footer/esc_art.webp 2180w" sizes="(max-width:900px) 100vw, 62vw"
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/footer/esc_art_dark_s.webp 1200w, assets/footer/esc_art_dark.webp 2180w" sizes="(max-width:900px) 100vw, 62vw">
+        <img src="assets/footer/esc_art.webp" srcset="assets/footer/esc_art_s.webp 1200w, assets/footer/esc_art.webp 2180w" sizes="(max-width:900px) 100vw, 62vw"
            alt="Suvit climbing out of the open Esc key of a lavender keyboard" width="2180" height="1286" decoding="async">
+      </picture>
       <button class="fs2-esc" id="fs2Esc" type="button" aria-label="Esc: back to the start"></button>
     </div>
   </div>
@@ -2516,7 +2522,7 @@ html.zoom-active .hint,.duo.moving .hint-pj,.duo:has(.lc.focus) .hint,html.locke
 <script id="sd-guard">
 /* Light protection for this site. It stops casual copying; it can't stop a determined person (nothing on the web can). */
 (function(){
-  var ALLOWED = ['localhost','127.0.0.1','suvit-portfolio.be-creatives008.workers.dev'];   // add the real domain here when it is bought, e.g. 'suvitdashora.com'
+  var ALLOWED = ['localhost','127.0.0.1','suvitdesign.com','suvit-portfolio.be-creatives008.workers.dev'];   // add the real domain here when it is bought, e.g. 'suvitdashora.com'
   var h = location.hostname.toLowerCase();
   var ok = ALLOWED.some(function(a){ return h === a || h.slice(-(a.length + 1)) === '.' + a; }) || /\.be-creatives008\.workers\.dev$/.test(h);
   if (!ok){ document.documentElement.innerHTML = '<body style="margin:0;display:grid;place-items:center;min-height:100vh;font:16px system-ui;color:#555">This is an unauthorised copy of a site by Suvit Dashora.</body>'; return; }
