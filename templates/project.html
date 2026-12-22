@@ -927,7 +927,7 @@ html.leaving body{opacity:0;transition:opacity .26s ease}
       <div class="fs2-sign"><a class="fs2-logo" href="#about" aria-label="Back to the start">SD<i>.</i></a><p>© 2026 Suvit Dashora · Packaging Designer</p></div>
     </div>
     <div class="fs2-art">
-      <img src="/assets/footer/esc_art.webp" srcset="/assets/footer/esc_art_s.webp 1200w, /assets/footer/esc_art.webp 2180w" sizes="(max-width:900px) 100vw, 62vw"
+      <img src="/assets/footer/esc_art_dark.webp" srcset="/assets/footer/esc_art_dark_s.webp 1200w, /assets/footer/esc_art_dark.webp 2180w" sizes="(max-width:900px) 100vw, 62vw"
            alt="Suvit climbing out of the open Esc key of a lavender keyboard" width="2180" height="1286" decoding="async">
       <button class="fs2-esc" id="fs2Esc" type="button" aria-label="Esc: back to the start"></button>
     </div>
@@ -1111,7 +1111,7 @@ if (ft){
 <script id="sd-guard">
 /* Light protection for this site. It stops casual copying; it can't stop a determined person (nothing on the web can). */
 (function(){
-  var ALLOWED = ['localhost','127.0.0.1','suvit-portfolio.be-creatives008.workers.dev'];   // add the real domain here when it is bought, e.g. 'suvitdashora.com'
+  var ALLOWED = ['localhost','127.0.0.1','suvitdesign.com','suvit-portfolio.be-creatives008.workers.dev'];   // add the real domain here when it is bought, e.g. 'suvitdashora.com'
   var h = location.hostname.toLowerCase();
   var ok = ALLOWED.some(function(a){ return h === a || h.slice(-(a.length + 1)) === '.' + a; }) || /\.be-creatives008\.workers\.dev$/.test(h);
   if (!ok){ document.documentElement.innerHTML = '<body style="margin:0;display:grid;place-items:center;min-height:100vh;font:16px system-ui;color:#555">This is an unauthorised copy of a site by Suvit Dashora.</body>'; return; }
