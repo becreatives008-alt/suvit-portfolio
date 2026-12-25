@@ -74,7 +74,7 @@ function footer(doc, home = {}, settings = {}) {
   if (home.footerTitle1 || home.footerTitle2) set(doc.querySelector('.fs2-title'), `${esc(home.footerTitle1 || '')}<br><em>${esc(home.footerTitle2 || '')}</em>`);
   txt(doc.querySelector('.fs2-sub'), home.footerSub);
   const links = [...doc.querySelectorAll('.fs2-social a')], urls = [home.footerBehance || settings.behance, home.footerLinkedin || settings.linkedin, home.footerInstagram || settings.instagram], names = ['Behance', 'LinkedIn', 'Instagram'];
-  links.forEach((a, i) => { if (urls[i]) { a.setAttribute('href', urls[i]); a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); a.setAttribute('aria-label', names[i]); } });
+  links.forEach((a, i) => { if (urls[i]) { a.setAttribute('href', urls[i]); a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); a.setAttribute('aria-label', names[i]); } else a.remove(); });   // no link yet = no dead button
 }
 
 function injectSD(doc, data) {
@@ -84,6 +84,16 @@ function injectSD(doc, data) {
 }
 
 
+// structured data: a note in the page's code that tells Google what the page is
+function graph(doc, items) {
+  const old = doc.querySelector('script[type="application/ld+json"]'); if (old) old.remove();
+  const el = doc.createElement('script'); el.setAttribute('type', 'application/ld+json');
+  el.textContent = JSON.stringify({'@context': 'https://schema.org', '@graph': items}).replace(/</g, '\\u003c');
+  doc.head.appendChild(el);
+}
+const crumbs = (site, list) => ({'@type': 'BreadcrumbList', itemListElement: list.map(([name, url], i) => ({'@type': 'ListItem', position: i + 1, name, item: site + url}))});
+const byline = (site) => ({'@type': 'Person', '@id': site + '/#suvit', name: 'Suvit Dashora', url: site + '/'});
+export const designName = (n) => (/packaging|design/i.test(n) ? n : `${n} Packaging Design`);
 // For Google: a hidden note that says who this site is about (name, job, links). Visitors never see it.
 function personData(doc, {home = {}, settings = {}, site = '', image}) {
   const [name, job] = String(settings.siteTitle || '').split(/\s+[—–-]\s+/);
@@ -92,15 +102,38 @@ function personData(doc, {home = {}, settings = {}, site = '', image}) {
   if (site) person.url = site + '/';
   if (settings.siteDescription) person.description = settings.siteDescription;
   if (sameAs.length) person.sameAs = sameAs;
-  const data = {'@context': 'https://schema.org', '@graph': [person, {'@type': 'WebSite', name: settings.siteTitle || person.name, ...(site ? {url: site + '/'} : {}), author: {'@type': 'Person', name: person.name}}]};
-  const old = doc.querySelector('script[type="application/ld+json"]'); if (old) old.remove();
-  const el = doc.createElement('script'); el.setAttribute('type', 'application/ld+json');
-  el.textContent = JSON.stringify(data).replace(/</g, '\\u003c');
-  doc.head.appendChild(el);
+  if (image) person.image = image;
+  person['@id'] = (site || '') + '/#suvit'; person.knowsAbout = ['Packaging design', 'Gift box design', 'Pouch design', 'Food packaging', 'Brand identity', 'Graphic design'];
+  graph(doc, [person, {'@type': 'WebSite', '@id': (site || '') + '/#site', name: settings.siteTitle || person.name, ...(site ? {url: site + '/'} : {}), inLanguage: 'en', author: {'@id': person['@id']}}]);
 }
 
 // ---------- All projects page ----------
 export const ALL_PATH = 'projects';
+// hand-made project pages (not from Sanity): each one is a folder in the repo with its own index.html
+export const EXTRA = [{title: 'Calm Within Tea Packaging', slug: 'calm-within', thumb: '/assets/calm-within/cover.webp', small: '/assets/calm-within/cover_s.webp', alt: 'Two lavender Calm Within tea pouches', tags: [], challenge: true, wide: '/assets/calm-within/cover_w.webp'}];
+// every project page gets its own colours and one moving moment behind the pack: [word in the address, page, glow, accent, card, moment, big heading word]
+const WORLDS = [
+  ['tanishq', '#061a28', '#125378', '#8fd3f5', '#0d2a3d', 'facets', '#17597f'],
+  ['creme', '#1c0a2b', '#56248a', '#e8c26a', '#2c1541', 'mandala', '#5f2f99'],
+  ['puffkins', '#3a0710', '#a81c2c', '#ffc27a', '#520f1a', 'pop', '#a02432'],
+  ['marwar', '#3a1602', '#b4560a', '#ffcf4a', '#532205', 'powder', '#a84f0b'],
+  ['calm', '#120d26', '#3f2f8c', '#cbb6ff', '#1c1538', 'petal', '#5a4ab6'],
+  ['diwali', '#1b0b45', '#5a1fa8', '#ffe600', '#2b1562', 'sparks', '#5f2cb8'],
+];
+const shade = (hex, k) => '#' + rgb(hex, '60,60,70').split(',').map((v) => Math.round(v * k).toString(16).padStart(2, '0')).join('');
+// a new project takes its colours from its own pack: one hue, used for the light, the big words, the cards and the highlighted words
+const hsl = (h, s, l) => { const f = (n) => { const k = (n + h / 30) % 12, a = s * Math.min(l, 1 - l); return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }; return '#' + f(0) + f(8) + f(4); };
+export function autoLook(p) {
+  const pk = p.heroPalette || p.palette || {}, hex = p.colorDark || pk.vibrant?.background || pk.darkVibrant?.background || pk.dominant?.background || folderColors(p).dark;
+  const [r, g, b] = rgb(hex, '90,70,160').split(',').map((v) => v / 255), M = Math.max(r, g, b), m = Math.min(r, g, b), d = M - m;
+  let h = !d ? 0 : M === r ? ((g - b) / d + 6) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60;
+  if (M < .08 || d / (M || 1) < .14) h = 258; else if (h > 72 && h < 172) h = 42;      // grey packs: lavender, green packs: gold (the site uses no green)
+  const a = h; if (h > 28 && h <= 72) h = 26 + (h - 28) * .12;      // yellow turns olive when it is dark, so the light goes amber and only the words stay yellow
+  return {base: ['#0b0b0d', hsl(h, .62, .30), hsl(a, .85, .78), hsl(h, .30, .10), 'plain', hsl(h, .55, .40)],
+    vars: `;--cd:${hsl(h, .28, .09)};--bw:${hsl(h, .55, .40)};--mt:${hsl(h, .14, .76)};--ln:${hsl(a, .85, .78)}38;--lit:${hsl(h, .62, .20)};--fl:${hsl(h, .62, .34)}`};
+}
+export function world(p) { const s = slugOf(p), w = WORLDS.find((x) => s.includes(x[0])); return w ? w.slice(1) : autoLook(p).base; }
+export const isChallenge = (p) => p?.section === 'challenge';   // set in Sanity: interview assignments, shown in their own part
 // every project: the 3 on the iPad first (in iPad order), then the rest (newest first)
 export function allProjects(projects = [], home = {}) {
   const fids = (home.featured || []).map((r) => r._ref);
@@ -108,13 +141,18 @@ export function allProjects(projects = [], home = {}) {
   const rank = (p) => { const k = fids.indexOf(p._id); return k < 0 ? 99 : k; };
   return list.slice().sort((a, b) => rank(a) - rank(b) || String(b._createdAt || '').localeCompare(String(a._createdAt || '')))
     .map((p) => { const t = img(p.showcaseImage, {w: 900, h: 1125});
-      return {title: p.showcaseTitle || p.heroHeading, thumb: t && t.url, alt: t && t.alt, url: projectUrl(p) || undefined, tags: (p.tagNames || []).filter(Boolean), featured: fids.slice(0, 3).includes(p._id)}; });
+      const ts = img(p.showcaseImage, {w: 480, h: 600});
+      return {about: p.showcaseDescription, title: p.showcaseTitle || p.heroHeading, thumb: t && t.url, small: ts && ts.url, alt: (t && t.alt) || `${designName(p.showcaseTitle || p.heroHeading)} by Suvit Dashora`, url: projectUrl(p) || undefined, tags: (p.tagNames || []).filter(Boolean), challenge: isChallenge(p) || undefined, featured: fids.slice(0, 3).includes(p._id)}; })
+    .concat(EXTRA.map((e) => ({title: e.title, thumb: e.thumb, small: e.small, alt: e.alt, url: `/${e.slug}/`, tags: e.tags, challenge: e.challenge, wide: e.wide, featured: false})));
 }
 export function renderAll(doc, {home = {}, settings = {}, projects = [], tags = [], site = ''}) {
   const list = allProjects(projects, home);
-  const used = new Set(list.flatMap((p) => p.tags));
+  const used = new Set(list.filter((p) => !p.challenge).flatMap((p) => p.tags));
   injectSD(doc, {paths: paths(settings), projects: list, tags: (tags || []).map((t) => t.title).filter((t) => t && used.has(t)), slide: Math.min(3, (home.featured || []).length)});
-  meta(doc, {title: 'All Projects · ' + (settings.siteTitle || 'Suvit Dashora'), description: 'Every packaging and branding project by Suvit Dashora, in one place.', url: site ? `${site}/${ALL_PATH}/` : ''});
+  meta(doc, {title: 'All Projects · ' + (settings.siteTitle || 'Suvit Dashora'), description: clip(`Packaging design projects by Suvit Dashora: ${list.filter((p) => !p.challenge).map((p) => p.title.replace(/ Packaging$/, '')).join(', ')} and more.`, 155), image: list[0]?.thumb, url: site ? `${site}/${ALL_PATH}/` : ''});
+  const tag = (p) => `<a class="tile" href="${esc(p.url || '#')}">${p.thumb ? `<img src="${esc(p.small || p.thumb)}" alt="${esc(p.alt || '')}" loading="lazy">` : ''}<span class="meta"><b>${esc(p.title)}</b></span></a>`;
+  set(doc.querySelector('#grid'), list.filter((p) => !p.challenge && p.url).map(tag).join('')); set(doc.querySelector('#chg'), list.filter((p) => p.challenge && p.url).map(tag).join(''));
+  if (site) graph(doc, [{'@type': 'CollectionPage', name: 'All Projects', url: `${site}/${ALL_PATH}/`, inLanguage: 'en', author: byline(site), mainEntity: {'@type': 'ItemList', itemListElement: list.filter((p) => p.url).map((p, i) => ({'@type': 'ListItem', position: i + 1, name: p.title, url: site + p.url}))}}, crumbs(site, [['Home', '/'], ['All Projects', `/${ALL_PATH}/`]])]);
   const pb = doc.querySelector('#back'); if (pb) pb.setAttribute('href', '/' + paths(settings).showcase);
   return doc;
 }
@@ -130,16 +168,24 @@ export function renderHome(doc, {home = {}, settings = {}, projects = [], site =
       experienceTitle: home.experienceTitle, experience: home.experience, educationTitle: home.educationTitle, education: home.education},
     showcase: {button: home.showcaseButton, projects: featured.map((p) => {
       const t = img(p.showcaseImage, {w: 900, h: 1250});
-      return {title: p.showcaseTitle, description: p.showcaseDescription, thumb: t && t.url, url: projectUrl(p) || undefined, alt: t && t.alt};
+      return {title: p.showcaseTitle, description: p.showcaseDescription, thumb: t && t.url, url: projectUrl(p) || undefined, alt: (t && t.alt) || `${designName(p.showcaseTitle)} by Suvit Dashora`};
     }),
     // the iPad's 4th screen: the projects that are not on the iPad, and the All projects page
-    more: allProjects(projects, home).filter((p) => !p.featured).map((p) => ({title: p.title, thumb: p.thumb})),
+    more: allProjects(projects, home).filter((p) => !p.featured && p.url).sort((a, b) => !!a.challenge - !!b.challenge).map((p) => ({title: p.title, thumb: p.small || p.thumb})),
+    total: allProjects(projects, home).filter((p) => p.url).length,   // every project on the All Projects page
     allUrl: '/' + ALL_PATH + '/'},
   };
   // drop empty values so the page keeps its built-in defaults for anything not filled in
   const prune = (o) => { for (const k in o) { const v = o[k]; if (v == null || v === '' || (Array.isArray(v) && !v.length)) delete o[k]; else if (typeof v === 'object' && !Array.isArray(v)) prune(v); } return o; };
   if (SD.showcase.projects.length !== 3) delete SD.showcase.projects;
   injectSD(doc, prune(SD));
+  // the words of the page, for Google (the page's own scripts turn them into the animated version)
+  { const li = (e) => `<li><b>${esc(e.title)}</b> ${esc(e.place)} ${esc(e.dates)}</li>`;
+    if (home.heroHeadline) txt(doc.querySelector('#phTitle'), home.heroHeadline); if (home.heroSub) txt(doc.querySelector('#phSub'), home.heroSub);
+    if (home.aboutName) txt(doc.querySelector('#abName'), home.aboutName); if (home.aboutText) txt(doc.querySelector('#abDesc'), home.aboutText);
+    if (home.experience) set(doc.querySelector('#abExp'), `<h3>${esc(home.experienceTitle || '')}</h3><ul>${home.experience.map(li).join('')}</ul>`);
+    if (home.education) set(doc.querySelector('#abEdu'), `<h3>${esc(home.educationTitle || '')}</h3><ul>${home.education.map(li).join('')}</ul>`);
+    set(doc.querySelector('#pjTrack'), allProjects(projects, home).filter((p) => p.url).map((p) => `<article><h3><a href="${esc(p.url)}">${esc(p.title)}</a></h3>${p.about ? `<p>${esc(p.about)}</p>` : ''}</article>`).join('') + `<p><a href="/${ALL_PATH}/">All projects</a></p>`); }
   // About pictures
   const cards = [...doc.querySelectorAll('.ab-card img')];
   (home.skills || []).slice(0, cards.length).forEach((s, i) => { const t = img(s, {w: 400}); if (t) { cards[i].setAttribute('src', t.url); cards[i].setAttribute('alt', s.name || t.alt); } });
@@ -174,20 +220,33 @@ export function richToHtml(blocks) {                                   // bold �
   return blocks.map((b) => (b.children || []).map((c) => ((c.marks || []).includes('strong') ? `<span class="hl">${esc(c.text)}</span>` : esc(c.text))).join('')).join(' ');
 }
 export const richToText = (blocks) => (Array.isArray(blocks) ? blocks.map((b) => (b.children || []).map((c) => c.text || '').join('')).join(' ') : '');
+// key words, used only while nothing is marked bold in Sanity for that text (bold in Sanity always wins)
+const KEYWORDS = {
+  marwar: [['stands out on shelves', 'traditional roots', 'recognisable brand identity'], ['clearly differentiates each spice', 'unified brand identity'], ['bold spice specific colours', 'trust icons'], ['eye catching', 'authentic feel']],
+  puffkins: [['flavour-specific packaging', 'health benefits', 'strong shelf appeal'], ['distinguish each flavour', 'consistent visual identity'], ['bold colours', 'appetising visuals'], ['fresh, vibrant and cohesive']],
+  diwali: [['festive spirit', 'traditional cultural symbolism'], ['stands out on shelves', 'joy of Diwali'], ['festive motifs', 'striking yellow panel'], ['balanced tradition', 'ideal for gifting']],
+  creme: [['everyday bliss', 'cohesive luxury identity'], ['its own identity', 'balance variety with consistency'], ['mandala-inspired patterns', 'gold accents'], ['distinct yet connected', 'luxurious']],
+};
+const keyed = (p, n, htmlText, blocks) => {
+  if (!htmlText || htmlText.includes('class="hl"')) return htmlText;
+  const k = Object.keys(KEYWORDS).find((x) => slugOf(p).includes(x)); return k && KEYWORDS[k][n] ? highlight(richToText(blocks), KEYWORDS[k][n]) : htmlText;
+};
 function readProject(p) {
   const old = p.hero || {};
   const hh = p.heroHeading ? splitHeading(p.heroHeading) : (old.bigWord ? {big: old.bigWord, line: old.title} : null);
-  const cards = [1, 2, 3].map((n) => ({title: p[`card${n}Heading`], html: richToHtml(p[`card${n}Description`])})).filter((c) => c.title || c.html)
+  const cards = [1, 2, 3].map((n) => ({title: p[`card${n}Heading`], html: keyed(p, n, richToHtml(p[`card${n}Description`]), p[`card${n}Description`])})).filter((c) => c.title || c.html)
     .concat((p.moreCards || []).map((c) => ({title: c.heading, html: richToHtml(c.description)})));
   return {
     heading: hh,
-    descHtml: p.heroDescription ? richToHtml(p.heroDescription) : (old.description ? highlight(old.description, old.highlights) : null),
+    descHtml: p.heroDescription ? keyed(p, 0, richToHtml(p.heroDescription), p.heroDescription) : (old.description ? highlight(old.description, old.highlights) : null),
     descText: p.heroDescription ? richToText(p.heroDescription) : old.description,
     image: p.heroImage || old.image,
     closeups: p.closeups || old.closeups || [],
     cards: cards.length ? cards : (p.cards || []).map((c) => ({title: c.title, html: highlight(c.text, c.highlights)})),
     renders: [p.render1, p.render2, p.render3, ...(p.moreRenders || [])].filter((r) => r && r.asset).length
       ? [p.render1, p.render2, p.render3, ...(p.moreRenders || [])].filter((r) => r && r.asset) : (p.renders || []),
+    process: (p.processImages || []).filter((r) => r?.image?.asset),
+    processHead: p.processHeading ? splitHeading(p.processHeading, {section: true}) : null,
     story: p.storyHeading ? splitHeading(p.storyHeading, {section: true}) : null,
     output: p.outputHeading ? splitHeading(p.outputHeading, {section: true}) : null,
     more: p.moreHeading ? splitHeading(p.moreHeading, {section: true}) : null,
@@ -195,18 +254,71 @@ function readProject(p) {
   };
 }
 
+export function processSection(doc, items) {
+  const sec = doc.querySelector('#process'); if (!sec) return;
+  if (!items.length) { sec.remove(); return; }
+  sec.querySelector('.pr-row').innerHTML = items.map((t, i) => `<figure class="pr-i" style="--a:${(t.w / t.h).toFixed(4)}"><button type="button" aria-label="Open process picture ${i + 1} full screen"><img src="${esc(t.url)}" data-full="${esc(t.full || t.url)}" alt="${esc(t.alt || t.caption || 'Process picture ' + (i + 1))}" width="${t.w}" height="${t.h}" loading="lazy"></button>${t.caption ? `<figcaption><b>${String(i + 1).padStart(2, '0')}</b>${esc(t.caption)}</figcaption>` : ''}</figure>`).join('');
+}
+// old design next to the new one, with a slider, and the points on why the new one is better (left out when there are no two pictures)
+export function compareSection(doc, {old, now, heading, title, points = [], last}) {
+  const h = splitHeading(heading || 'Redesign Old vs new', {section: true}), pic = (t, alt) => `<img src="${esc(t.url)}" alt="${esc(t.alt || alt)}" width="${t.w}" height="${t.h}" loading="lazy" draggable="false">`;
+  const t = doc.createElement('div'), pts = points.filter(Boolean).slice(0, 4);
+  t.innerHTML = (old && now ? `<section class="cmp-s" id="compare">
+  <h2 class="tx-head"><span class="tx-big" aria-hidden="true" style="--n:${h.big.length}">${esc(h.big)}</span><span class="tx-sub">${words(h.line)}</span></h2>
+  <div class="cmp" id="cmp">
+    <div class="cmp-l cmp-new">${pic(now, 'The new design')}</div>
+    <div class="cmp-l cmp-old">${pic(old, 'The old design')}</div>
+    <span class="cmp-t o">Old</span><span class="cmp-t n">New</span>
+    <button class="cmp-h" type="button" role="slider" aria-label="Compare the old and new design" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M10 7l-7 7 7 7M18 7l7 7-7 7"/></svg></i></button>
+  </div>
+  <p class="cmp-p">Drag to compare the two designs</p>
+</section>` : '') + (pts.length ? `<section class="why" aria-label="${esc(title || 'Why it’s better')}">
+  <h3>${esc(title || 'Why it’s better')}</h3>
+  <ol>${pts.map((x, i) => `<li><b>${String(i + 1).padStart(2, '0')}</b>${x}</li>`).join('')}</ol>
+  ${last ? `<p class="last">${last}</p>` : ''}
+</section>` : '');
+  const at = doc.querySelector('#process') || doc.querySelector('#output'); [...t.children].forEach((e) => at.before(e));
+}
+const rich = (t) => [{children: t.split('**').map((x, i) => ({text: x, marks: i % 2 ? ['strong'] : []})).filter((c) => c.text)}];
+export function renderCalm(doc, ctx) {
+  const A = '/assets/calm-within/', p = {_id: 'calm-within', section: 'challenge', slug: {current: 'calm-within'}, heroHeading: 'Calm Within', outputHeading: 'Output In the real world', storyHeading: 'Story Behind the pack',
+    heroDescription: rich('The goal of this redesign was to make the packaging more **clear, calm, and trustworthy** while keeping the **soothing nature of the brand** alive.'),
+    card1Heading: 'The Goal', card1Description: rich('This short comparison highlights how the new design improves the **overall communication**, presentation, and **connects better with the product’s purpose**.'),
+    card2Heading: 'What Worked', card2Description: rich('**Calming color tones** and a soft gradient. It gives a **nature-inspired look** that connects to the product name “Calm Within.”'),
+    card3Heading: 'What Didn’t', card3Description: rich('**No product image** – the biggest drawback. Without a tea cup or tea leaves, it’s hard for buyers to quickly identify it’s a tea product. An **overly scenic illustration** distracts from the message, and it **doesn’t stand out enough** on a retail shelf.'),
+    seo: {title: 'Hill Queen Tea, Calm Within — Suvit Dashora', description: 'Packaging redesign for Hill Queen Tea’s Calm Within flower tea by Suvit Dashora: what changed, and why it works better.'}};
+  renderProject(doc, {...ctx, project: p});
+  const pic = (sel, src, alt, w, h) => { const e = doc.querySelector(sel); e.setAttribute('src', A + src); e.setAttribute('alt', alt); e.setAttribute('width', w); e.setAttribute('height', h); };
+  pic('.ph-box img', 'hero.webp', 'Two new Calm Within tea pouches by Hill Queen Tea', 1600, 1600); pic('.pd-box img', 'pouch_old.webp', 'The old Calm Within pouch', 748, 1175);
+  doc.querySelectorAll('.shot img').forEach((e) => e.setAttribute('src', A + 'hero.webp'));
+  doc.querySelector('.pd-box').setAttribute('style', `--ar:${(748 / 1175).toFixed(4)}`);
+  doc.querySelector('.dk-stack').innerHTML = [['pair.webp', 'Two Calm Within pouches side by side'], ['studio.webp', 'Studio shoot of the Calm Within pouch on a wooden table'], ['shelf.webp', 'The Calm Within pouch held in front of a shop shelf']].map(([s, a], i) => `<button class="dk-c" type="button" aria-label="Open picture ${i + 1} full screen"><img src="${A}${s}" alt="${a}"></button>`).join('');
+  const li = (t) => richToHtml(rich(t));
+  compareSection(doc, {old: {url: A + 'pouch_old.webp', alt: 'Old Calm Within pouch with a lavender field and no tea cup', w: 748, h: 1175}, now: {url: A + 'pouch_new.webp', alt: 'New Calm Within pouch with a cup of tea in the middle', w: 955, h: 1660},
+    points: [li('Shows an **actual tea cup**, which instantly tells the customer it’s a tea product.'), li('The **steam from the cup** connects nicely with the “calm” theme.'), li('**Clean and focused composition** removes unnecessary background clutter.'), li('**Easier for first-time buyers** to understand the product and its purpose.')],
+    last: li('It helps customers **instantly recognize** what the product is, while keeping the **calm and soothing feel** of the brand intact.')});
+  meta(doc, {title: p.seo.title, description: p.seo.description, image: (ctx.site || '') + A + 'cover.webp', url: ctx.site ? `${ctx.site}/calm-within/` : ''});
+  if (ctx.site) workData(doc, {name: 'Hill Queen Tea, Calm Within packaging redesign', description: p.seo.description, image: ctx.site + A + 'cover.webp', url: '/calm-within/', site: ctx.site});
+  return doc;
+}
+function workData(doc, {name, description, image, url, site, date}) {
+  graph(doc, [{'@type': 'CreativeWork', name, description, url: site + url, ...(image ? {image} : {}), ...(date ? {dateModified: date} : {}), genre: 'Packaging design', inLanguage: 'en', creator: byline(site)}, crumbs(site, [['Home', '/'], ['All Projects', `/${ALL_PATH}/`], [name, url]])]);
+}
 export function renderProject(doc, {project: p, home = {}, settings = {}, projects = [], site = ''}) {
-  const P = paths(settings), R = readProject(p), h = {bigWord: R.heading?.big, title: R.heading?.line, image: R.image, closeups: R.closeups};
+  const full = p.heroHeading || p.showcaseTitle || '', P = paths(settings), R = readProject(p), h = {bigWord: R.heading?.big, title: R.heading?.line, image: R.image, closeups: R.closeups};
+  { const [c0, c1, c2, c3, fx, c4] = world(p), el = doc.documentElement; el.setAttribute('style', `--w0:${c0};--w1:${c1};--w2:${c2};--w3:${c3};--w4:${c4}${fx === 'plain' ? autoLook(p).vars : ''}`); el.setAttribute('data-fx', fx); }
   // hero
   const hb = doc.querySelector('.ph-head .tx-big'), hs = doc.querySelector('.ph-head .tx-sub');
   if (h.bigWord) { txt(hb, h.bigWord); hb.setAttribute('style', `--n:${h.bigWord.length}`); }
   if (h.title) set(hs, words(h.title));
+  { const a = h.bigWord || '', b = (h.title || '').trim(); const e = doc.querySelector('.ph-head'); if (e) { e.setAttribute('style', `--mn:${Math.max(3, a.length)};--mm:${Math.max(3, b.length)}`); if (/[gjpqy]/.test(a)) e.classList.add('desc'); } }   // phone title: both lines sized to fit
   doc.querySelector('.ph-head')?.setAttribute('aria-label', [h.bigWord, h.title].filter(Boolean).join(' '));
+  if (isChallenge(p)) { const e = doc.createElement('span'), hd = doc.querySelector('.ph-head'), n = p.challengeNote || 'Interview assignment'; e.className = 'ph-kick'; e.textContent = 'Design challenge · ' + n; hd.prepend(e); hd.setAttribute('aria-label', `${hd.getAttribute('aria-label')}, design challenge, ${n}`); }
   if (R.descHtml) set(doc.querySelector('.ph-desc'), R.descHtml);
   const hero = img(h.image, {w: 2000});
   if (hero) {
     const el = doc.querySelector('.ph-box img');
-    el.setAttribute('src', hero.url); el.setAttribute('alt', hero.alt); el.setAttribute('width', hero.w); el.setAttribute('height', hero.h);
+    el.setAttribute('src', hero.url); el.setAttribute('fetchpriority', 'high'); el.setAttribute('alt', hero.alt || `${full} packaging design by Suvit Dashora`); el.setAttribute('width', hero.w); el.setAttribute('height', hero.h);
     const big = img(h.image, {w: 2400});
     [...doc.querySelectorAll('.shot')].forEach((s, i) => {
       s.querySelector('img')?.setAttribute('src', big.url);
@@ -233,12 +345,17 @@ export function renderProject(doc, {project: p, home = {}, settings = {}, projec
     cards.forEach((c, i) => { const e = cardEls[i]; txt(e.querySelector('.n'), String(i + 1).padStart(2, '0')); txt(e.querySelector('h3'), c.title); set(e.querySelector('p'), c.html || ''); });
   }
   const st = img(p.storyImage, {w: 1400});
-  if (st) { const e = doc.querySelector('.pd-box img'); e.setAttribute('src', st.url); e.setAttribute('alt', st.alt); e.setAttribute('width', st.w); e.setAttribute('height', st.h);
-    doc.querySelector('.pd-box').setAttribute('style', `--story-img:url(${st.url})`); }
+  if (st && p.storyRect) { const [x, y, w, h] = p.storyRect; st.url = st.url.replace(/&w=\d+/, `&w=${Math.min(1400, w)}`) + `&rect=${x},${y},${w},${h}`; st.w = w; st.h = h; }   // empty space around the pack is trimmed off
+  if (st) { const e = doc.querySelector('.pd-box img'); e.setAttribute('src', st.url); e.setAttribute('alt', st.alt || `${full} packaging, front view`); e.setAttribute('width', st.w); e.setAttribute('height', st.h);
+    doc.querySelector('.pd-box').setAttribute('style', `--ar:${(st.w / st.h).toFixed(4)}`); }
+  // process: sketches and real photos, each in its own shape. No pictures in Sanity = no section
+  if (p.compareOld?.asset && p.compareNew?.asset) compareSection(doc, {old: img(p.compareOld, {w: 1200}), now: img(p.compareNew, {w: 1200}), heading: p.compareHeading, points: (p.betterPoints || []).map((x) => richToHtml(x.text)), last: p.betterLast ? richToHtml(p.betterLast) : ''});
+  processSection(doc, R.process.slice(0, 8).map((r) => { const t = img(r.image, {w: 1000}), b = img(r.image, {w: 2000}); return t && {...t, full: b.url, caption: r.caption}; }).filter(Boolean));
+  head('#process .tx-head', R.processHead);
   // final renders: any number, each cropped to the card shape around its focus point
   const stack = doc.querySelector('.dk-stack');
   if (stack && R.renders.length) {
-    stack.innerHTML = R.renders.slice(0, 6).map((r, i) => { const t = img(r, {w: 1200, h: 1708}); return t ? `<button class="dk-c" type="button" aria-label="Open render ${i + 1} full screen"><img src="${t.url}" alt="${esc(t.alt)}"></button>` : ''; }).join('');
+    stack.innerHTML = R.renders.slice(0, 6).map((r, i) => { const t = img(r, {w: 1200, h: 1708}); return t ? `<button class="dk-c" type="button" aria-label="Open render ${i + 1} full screen"><img src="${t.url}" alt="${esc(t.alt || `${full} packaging, final picture ${i + 1}`)}"></button>` : ''; }).join('');
   }
   // folders: the other two Showcase projects
   const featured = (home.featured || []).map((r) => projects.find((x) => x._id === r._ref)).filter(Boolean).slice(0, 3);
@@ -261,10 +378,12 @@ export function renderProject(doc, {project: p, home = {}, settings = {}, projec
   footer(doc, home, settings);
   // Google & sharing: the hero title, the hero intro (trimmed to Google's ~155 letters), the hero box picture
   const seo = p.seo || {};
-  const title = seo.title || [h.bigWord, h.title].filter(Boolean).join(' ') + ' — Suvit Dashora';
+  const title = seo.title || designName([h.bigWord, h.title].filter(Boolean).join(' ')) + ' — Suvit Dashora';
   const desc = seo.description || clip(R.descText, 155);
   const share = img(seo.image, {w: 1200, h: 630}) || img(h.image, {w: 1200, h: 630, fit: 'fill'});
-  meta(doc, {title, description: desc, image: share && share.url + (share.url.includes('fit=fill') ? '&bg=000000' : ''), url: site && slugOf(p) ? `${site}/${slugOf(p)}` : ''});
+  meta(doc, {title, description: desc, image: share && share.url + (share.url.includes('fit=fill') ? '&bg=000000' : ''), url: site && slugOf(p) ? `${site}/${slugOf(p)}/` : ''});
+  if (site && slugOf(p)) workData(doc, {name: designName(full), description: desc, image: share && share.url, url: `/${slugOf(p)}/`, site, date: p._updatedAt});
+  doc.querySelectorAll('.tx-head .tx-sub').forEach((e) => { if (e.previousSibling?.nodeType !== 3) e.before(' '); }); doc.querySelector('.ph-kick')?.after(' ');   // so the headings read as separate words
   injectSD(doc, {paths: P, email: home.connectEmail || settings.email});
   return doc;
 }

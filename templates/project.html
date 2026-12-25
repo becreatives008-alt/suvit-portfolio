@@ -14,7 +14,7 @@
 .fs2-kick{margin:0 0 14px;font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#c02324}
 .fs2-title{margin:0;font-weight:800;font-size:clamp(46px,5.4vw,92px);line-height:.98;letter-spacing:-.045em}
 .fs2-title em{font-style:normal;color:#c02324}
-.fs2-sub{margin:20px 0 0;font-size:clamp(16px,1.35vw,20px);font-weight:500;color:#6e6874;max-width:36ch;line-height:1.45}
+.fs2-sub{margin:20px 0 0;font-size:clamp(16px,1.35vw,20px);font-weight:500;color:#6e6874;max-width:36ch;line-height:1.45;text-wrap:balance}
 .fs2-social{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
 .fs2-social a{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px 0 7px;border-radius:999px;border:1px solid #e7e3ea;background:#fff;font-size:15px;font-weight:600;color:#2b2630;transition:border-color .2s,color .2s,transform .2s}
 .fs2-social a:hover{border-color:#c02324;color:#c02324;transform:translateY(-2px)}
@@ -849,7 +849,261 @@ html.play .shot::after{animation:sweep 2s cubic-bezier(.45,0,.55,1) both}
 .pd-box img{backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(0)}
 .pd-box::before,.pd-box::after{will-change:transform}
 html.leaving body{opacity:0;transition:opacity .26s ease}
-</style><style id="sd-noscrollbar">html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}</style><style>.tw-m{display:none}@media (hover:none),(pointer:coarse){.tw-pc{display:none}.tw-m{display:inline}}</style></head><body>
+</style><style id="sd-v2">
+/* ================= each project has its own colour world (set at build: --w0 page, --w1 glow, --w2 accent, --w3 cards) ================= */
+:root{--w0:#0b0b0d;--w1:#2a2a30;--w2:#f5f5f7;--w3:#1d1d1f;--hl:var(--w2)}
+main{position:relative;z-index:3;background:var(--w0);border-radius:0 0 clamp(28px,4vw,64px) clamp(28px,4vw,64px);overflow:clip}
+main,.pd-card p,.ph-desc,.pf-head p{--mute:color-mix(in srgb,var(--w2) 22%,#cfcfd6)}
+.pd-card{background:var(--w3)}
+.hl{color:var(--w2)}
+.tx-big,.ph-head .tx-big{color:color-mix(in srgb,var(--w2) 34%,transparent)!important;-webkit-text-fill-color:currentColor!important}
+.ph-spot{background:radial-gradient(58vmax 48vmax at 70% 48%,var(--w1),transparent 72%)}
+.ph-fx{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.ph{isolation:isolate}.ph-head,.ph-desc{z-index:4}
+@media (min-width:861px){.ph-fx{-webkit-mask:linear-gradient(90deg,transparent 30%,#000 52%);mask:linear-gradient(90deg,transparent 30%,#000 52%)}}
+@media (max-width:860px){.ph-fx{-webkit-mask:linear-gradient(transparent 22%,#000 34%,#000 74%,transparent 84%);mask:linear-gradient(transparent 22%,#000 34%,#000 74%,transparent 84%)}}
+/* hero: the brand name is the loudest word, the pack takes the full height of the screen */
+.ph-head .tx-big{font-size:var(--fs);color:#fff!important;-webkit-mask-image:none;mask-image:none;line-height:1;padding:0 0 .06em;margin:0}
+.ph-head .tx-sub{position:static;display:block;margin-top:.12em;font-size:calc(var(--fs) * .46);line-height:1.1;color:var(--w2)}
+.ph-desc{color:#e6e6ec!important;font-size:18px}
+.ph-box{transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform}
+@media (min-width:861px){
+  .ph{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:1fr auto auto 1fr;column-gap:2vw;padding:76px clamp(24px,5vw,80px) 0;max-width:none}
+  .ph-head{--fs:min(8.4vw,17svh,calc(37vw / (var(--n,7) * .56)),150px);grid-area:2/1;text-align:left;margin:0 0 26px}
+  .ph-desc{grid-area:3/1;margin:0;max-width:31em;text-align:left}
+  .ph-stage{grid-area:1/2/5/3;width:100%;height:calc(100svh - 76px);margin:0;padding:1.5vh 0 3vh;align-items:center}
+}
+@media (max-width:860px){
+  .ph-head{--fs:min(19vw,10.5svh,calc(88vw / (var(--n,7) * .56)))}
+  .ph-head .tx-sub{font-size:calc(var(--fs) * .46)}
+  .ph-stage{width:100vw;margin-top:0}.ph-spot{background:radial-gradient(70vmax 50vmax at 50% 52%,var(--w1),transparent 72%)}
+  .ph-desc{font-size:16px}
+}
+.skip .ph-stage{animation:none}
+</style>
+<style id="sd-v3">
+/* ================= one piece: navbar, page and footer share the project's colour; its accent replaces red ================= */
+:root{--w4:#3a3a42;--red:var(--w2);--bg:var(--w0);--sh:color-mix(in srgb,var(--w0) 38%,#000)}
+html,body{background:var(--w0)}
+main{border-radius:0;overflow:visible;overflow-x:clip}
+.pn{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0}
+.pn::before{content:"";position:absolute;inset:0 0 -26px;z-index:-1;pointer-events:none;background:linear-gradient(var(--w0) 66%,color-mix(in srgb,var(--w0) 80%,transparent) 80%,transparent)}
+.pn-sheet{background:var(--w0)!important}
+.pn-sheet a.cur{color:var(--w2)!important}
+/* ---- headings: the big word is one clean solid shade of the page colour ---- */
+.tx-head:not(.ph-head) .tx-big{color:var(--w4)!important;-webkit-text-fill-color:var(--w4)!important;-webkit-mask-image:none!important;mask-image:none!important}
+.tx-head:not(.ph-head) .tx-sub{font-size:clamp(30px,3.7vw,58px);top:50%;color:#fff}
+.pd-card h3{font-size:clamp(30px,2.9vw,44px)}
+.pd-card .n{font-size:15px;color:var(--w2)}
+@media (max-width:860px){
+  .ph-head{--fs:min(23vw,12.5svh,calc(94vw / (var(--n,7) * .5)))}
+  .ph-head .tx-sub{font-size:calc(var(--fs) * .47)}
+  .tx-head:not(.ph-head) .tx-big{font-size:min(31vw,calc(97vw / (var(--n,6) * .54)))}
+  .tx-head:not(.ph-head) .tx-sub{font-size:min(11.2vw,54px);top:46%}
+  .pf-head .tx-sub{font-size:min(10.4vw,50px)!important}
+  .pd-card h3{font-size:34px;margin:12px 0 14px}.pd-card p{font-size:18px}.pd-card .n{font-size:14px}
+  .ph-desc{font-size:17px}
+}
+/* ---- soft shadows, in a deep shade of the page colour instead of black ---- */
+.pd-card{border-top:1px solid rgba(255,255,255,.07);box-shadow:0 -14px 60px -22px color-mix(in srgb,var(--sh) 55%,transparent);justify-content:center}
+.ph-stage::before,.pd-box .pd-contact{display:none}
+.ph-box::after{left:16%;right:16%;bottom:-1%;height:9%;background:radial-gradient(closest-side,color-mix(in srgb,var(--sh) 62%,transparent),color-mix(in srgb,var(--sh) 26%,transparent) 52%,transparent);filter:blur(16px)}
+.pd-box::before{left:-6%;right:-6%;bottom:-8%;height:18%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--sh) 58%,transparent),color-mix(in srgb,var(--sh) 24%,transparent) 50%,transparent);filter:blur(20px)}
+.pd-box::after{left:20%;right:20%;top:auto;bottom:-2.4%;height:7%;border-radius:50%;opacity:1;transform:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--sh) 80%,transparent),color-mix(in srgb,var(--sh) 34%,transparent) 55%,transparent);filter:blur(11px)}
+.dk-c{box-shadow:0 26px 70px -26px color-mix(in srgb,var(--sh) 80%,transparent);background:var(--w3)}
+.dk-c::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.gf-card{box-shadow:0 10px 30px -6px color-mix(in srgb,var(--sh) 55%,transparent)}
+.gf-front{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -18px 30px rgba(var(--c2),.3),0 18px 46px -16px color-mix(in srgb,var(--sh) 70%,transparent)}
+/* ---- hero: a pool of light behind the pack, which is gone before the hero ends ---- */
+.ph-spot,html .ph-spot{background:radial-gradient(34vmax 32vmax at 70% 50%,color-mix(in srgb,var(--w1) 72%,#fff 14%),transparent 74%),radial-gradient(62vmax 46vmax at 70% 48%,var(--w1),transparent 76%);
+  -webkit-mask-image:linear-gradient(#000 52%,transparent 96%);mask-image:linear-gradient(#000 52%,transparent 96%)}
+.ph-fx{-webkit-mask:none!important;mask:none!important;opacity:.85}
+.ph{overflow:visible;overflow-x:clip}
+@media (max-width:860px){.ph-spot,html .ph-spot{background:radial-gradient(62vmin 62vmin at 50% 50%,color-mix(in srgb,var(--w1) 72%,#fff 14%),transparent 76%),radial-gradient(74vmax 46vmax at 50% 48%,var(--w1),transparent 76%)}}
+/* the page opens straight on the hero: the pack and the words settle in gently */
+.ph-stage{animation:heroIn 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+/* ---- story: the pack fills its side of the screen ---- */
+.pd-box{--ar:1.156}
+.pd-box>img{filter:brightness(1.05) saturate(1.1)}
+@media (min-width:861px){
+  .pd{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:5vw}
+  .pd-box{--bw:min(calc((min(100vw,1400px) - 88px - 5vw) * .57),calc(72svh * var(--ar)));width:var(--bw);margin:0 auto;top:calc(50svh - var(--bw) / var(--ar) / 2 + 34px)}
+}
+@media (max-width:860px){.pd-box{width:min(94vw,calc(60svh * var(--ar)));max-width:none;margin:0 auto 34px;left:0}.pd-art{display:flex;justify-content:center;margin-inline:-14px}}
+@media (prefers-reduced-motion:reduce){.ph-stage{animation:none}}
+</style>
+<style id="sd-v4">
+/* headings: the big word fades out towards its foot */
+.tx-head:not(.ph-head) .tx-big{color:color-mix(in srgb,var(--w4) 88%,#fff)!important;-webkit-text-fill-color:color-mix(in srgb,var(--w4) 88%,#fff)!important;-webkit-mask-image:linear-gradient(#000 8%,rgba(0,0,0,.62) 48%,transparent 90%)!important;mask-image:linear-gradient(#000 8%,rgba(0,0,0,.62) 48%,transparent 90%)!important}
+/* phones: the two lines of the name are close in size and sit together as one title */
+@media (max-width:860px){
+  .ph-head{--fs:min(23vw,12svh,calc(92vw / (var(--mn,7) * .5)));margin-bottom:6px}
+  .ph-head .tx-big{line-height:.9;padding:0}
+  .ph-head .tx-sub{font-size:min(calc(var(--fs) * .82),calc(90vw / (var(--mm,8) * .56)));line-height:1;margin-top:.05em}
+  .ph-head.desc .tx-sub{margin-top:.17em}
+}
+.ph-head .tx-big{transition:none!important;animation:none!important;opacity:1!important;filter:none!important;transform:none!important}
+.ph-box{transition:none!important;transform:none!important}
+/* Crème Cocoa: rich purple across the hero and the whole gold pattern */
+html[data-fx=mandala] .ph-spot{background:radial-gradient(40vmax 38vmax at 70% 50%,color-mix(in srgb,var(--w1) 70%,#b06cff 30%),transparent 78%),radial-gradient(96vmax 74vmax at 66% 48%,color-mix(in srgb,var(--w1) 94%,#8a3fe0 6%),color-mix(in srgb,var(--w1) 52%,transparent) 58%,transparent 86%);-webkit-mask-image:linear-gradient(#000 70%,transparent 99%);mask-image:linear-gradient(#000 70%,transparent 99%)}
+html[data-fx=mandala] .ph-fx{opacity:1}
+@media (max-width:860px){html[data-fx=mandala] .ph-spot{background:radial-gradient(82vmin 82vmin at 50% 52%,color-mix(in srgb,var(--w1) 70%,#b06cff 30%),transparent 80%),radial-gradient(110vmax 66vmax at 50% 50%,var(--w1),transparent 84%)}}
+</style>
+<style id="sd-v5">
+/* the footer is exactly the main page's (dark version), on every project page */
+.fs2{--red:#e0353a;background:#0b0b0d!important;color:#f5f5f7!important}
+.fs2-sub{color:#9a9aa2!important}.fs2-hint{color:#8a8490!important}.fs2-sign p{color:#9a94a0!important}
+.fs2-social a{border-color:#2a2a2e!important;background:#0b0b0d!important;color:#e8e6ec!important}.fs2-social a:hover{color:#e0353a!important}
+.fs2-sign{border-color:#eeeaf0!important}
+/* the page's colour goes dark slowly before the footer, so there is no hard cut */
+.pm{padding-bottom:20px!important}
+main::after{content:"";display:block;height:46vh;margin-top:-4vh;background:linear-gradient(transparent,color-mix(in srgb,#0b0b0d 34%,transparent) 30%,color-mix(in srgb,#0b0b0d 78%,transparent) 68%,#0b0b0d)}
+html{background:#0b0b0d}
+.pn::after{content:"";position:absolute;inset:0 0 -26px;z-index:-1;pointer-events:none;background:linear-gradient(#0b0b0d 66%,rgba(11,11,13,.8) 80%,transparent);opacity:0;transition:opacity .45s ease}
+html.at-foot .pn::after{opacity:1}
+.pn::before{transition:opacity .45s ease}html.at-foot .pn::before{opacity:0}
+html.at-foot:not(.menu-open) .pn-back,html.at-foot:not(.menu-open) .pn-back *{color:#f5f5f7!important}
+html.at-foot:not(.menu-open) .pn-sd .dot{background:#e0353a!important}html.at-foot:not(.menu-open) .pn-arrow path{stroke:#e0353a!important}
+</style>
+
+
+<style id="sd-film">html.play .ph-head{opacity:0}html.play .ph-head.on{opacity:1;transition:opacity 1.2s ease}</style>
+<style id="sd-process">
+/* ================= process: sketches and real photos, above the final renders ================= */
+.pr{max-width:1148px;margin:0 auto;padding:100px 44px 20px}
+.pr .tx-head{text-align:center;margin-bottom:56px}
+.pr .tx-big{font-size:clamp(96px,min(16vw,25svh),250px)}
+.pr-row{--rh:300px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.pr-i{margin:0;flex:var(--a) 1 calc(var(--a) * var(--rh));max-width:calc(var(--a) * var(--rh) * 1.6);min-width:0}
+.pr-i button{display:block;width:100%;aspect-ratio:var(--a);padding:0;border:0;border-radius:22px;overflow:hidden;background:var(--w3);cursor:zoom-in;position:relative}
+.pr-i button::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);pointer-events:none}
+.pr-i img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.pr-i button:focus-visible{outline:2px solid #f5f5f7;outline-offset:4px}
+.pr-i figcaption{display:flex;gap:10px;padding:12px 4px 10px;font-size:15px;line-height:1.4;color:#cfcfd6}
+.pr-i figcaption b{color:var(--w2);font-weight:600}
+@media (hover:hover){.pr-i button:hover img{transform:scale(1.03)}}
+@media (max-width:860px){
+  .pr{padding:80px 0 10px}.pr .tx-head{margin-bottom:34px}
+  .pr .tx-big{font-size:min(25vw,calc(94vw / (var(--n,7) * .6)))}.pr .tx-sub{font-size:min(10.4vw,50px)!important}
+  .pr-row{--rh:min(74vw,400px);flex-wrap:nowrap;justify-content:flex-start;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:0 20px;scroll-padding:0 20px;scrollbar-width:none}
+  .pr-row::-webkit-scrollbar{display:none}
+  .pr-i{flex:0 0 auto;width:min(82vw,calc(var(--a) * var(--rh)));max-width:none;scroll-snap-align:center}
+}
+#lb{z-index:9000}#lb button[hidden]{display:none}
+</style>
+<style id="sd-vio">
+/* ===== black page, one light in the pack's own colour that travels round the screen (same black as the footer) ===== */
+html.vio{--w0:#0b0b0d!important;--w3:var(--cd)!important;--w4:var(--bw)!important;--cd:#10151d;--bw:#22659f;--mt:#b6c0cc;--ln:rgba(110,176,240,.22);--lit:#0e3a78;--sh:#000!important;background:#0b0b0d}
+html.vio body{background:#0b0b0d!important}html.vio main{background:none!important;border-radius:0!important}
+#vio{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;z-index:0;pointer-events:none}
+html.vio .ph-spot,html.vio .ph-beam{display:none!important}html.vio #hero{background:none!important}
+html.vio main,html.vio .pd-card p,html.vio .ph-desc,html.vio .pf-head p{--mute:var(--mt)!important}
+html.vio .pd-card{background:color-mix(in srgb,var(--cd) 80%,transparent);border-top-color:var(--ln)}
+html.vio .tx-head:not(.ph-head) .tx-big{color:var(--bw)!important;-webkit-text-fill-color:var(--bw)!important}
+html.vio main::after{height:16vh;margin-top:0;background:none}
+html.vio .pn::before{background:linear-gradient(rgba(11,11,13,.86),rgba(11,11,13,.74) 40%,rgba(11,11,13,.38) 72%,rgba(11,11,13,.12) 88%,transparent);bottom:-52px;opacity:0;transition:opacity .4s}html.vio.past .pn::before{opacity:1}
+html.rv .ph-stage,html.rv .ph-head,html.rv .ph-desc,html.rv .pn{opacity:0!important}
+html.rv.rv-t .ph-head,html.rv.rv-t .pn,html.rv.rv-t .ph-desc{opacity:1!important;transition:opacity 1s ease}html.rv.rv-p .ph-stage{opacity:1!important;transition:none!important}html.rv .ph-stage{transition:none!important}
+html.vio .ph-fx{opacity:1;transition:opacity 1.6s ease .3s}html.rv .ph-fx{opacity:0!important;transition:none}
+html.vio[data-fx=powder]{--cd:#1c130c;--bw:#a04a12;--ln:rgba(255,176,92,.22);--mt:#cbbfb4;--lit:#5c2207}
+.vfront{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;z-index:4;pointer-events:none}
+html.vio[data-fx=mandala]{--cd:#191019;--bw:#6a2c8e;--ln:rgba(235,190,120,.22);--mt:#cbbfcd;--lit:#3a1050}
+html.vio[data-fx=pop]{--cd:#1d0f11;--bw:#a02432;--ln:rgba(255,150,120,.2);--mt:#cdbdbc;--lit:#5c0d17}
+html.vio[data-fx=sparks]{--cd:#16111f;--bw:#5a2fa8;--ln:rgba(190,150,255,.2);--mt:#c3bbce;--lit:#2a1460}
+/* ---- phones: these three packs are wide groups, so they may run a little past the screen edges ---- */
+@media (max-width:860px) and (orientation:portrait) and (max-width:600px){
+  html.vio[data-fx=powder] .ph-box{height:142%;max-height:111vw;max-width:none;flex:none;translate:0 2.5%}
+  html.vio[data-fx=pop] .ph-box{height:150%;max-height:112vw;max-width:none;flex:none;translate:0 -2%}
+  html.vio[data-fx=mandala] .ph-box{height:120%;max-height:108vw;max-width:none;flex:none}
+}
+/* ---- shadows that follow the pack's own shape, on a floor lit in the pack's colour ---- */
+html.vio .ph-box::after,html.vio .pd-box::after{display:none}
+html.vio .ph-box::before{content:"";display:block;position:absolute;z-index:0;left:-4%;right:-4%;top:18%;bottom:-12%;height:auto;border-radius:50%;pointer-events:none;filter:none;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--fl) 78%,transparent),color-mix(in srgb,var(--fl) 40%,transparent) 50%,transparent)}
+html.vio .ph-box>img{filter:drop-shadow(0 .9vmin .8vmin rgba(0,0,0,.34)) drop-shadow(0 4.4vmin 3.4vmin rgba(0,0,0,.55))}
+html.vio.rv .ph-box>img{filter:none}html.vio.rv .ph-box::before{opacity:0}
+html.vio .ph-box>img{transition:filter 1.1s ease}html.vio .ph-box::before{transition:opacity 1.1s ease}
+html.vio .pd-box::before{display:block;left:-9%;right:-9%;bottom:var(--fb,-11%);height:var(--fh,34%);border-radius:50%;filter:none;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--fl) 88%,transparent),color-mix(in srgb,var(--fl) 42%,transparent) 50%,transparent)}
+html.vio .pd-box>img{filter:brightness(1.05) saturate(1.1) drop-shadow(0 .5vmin .45vmin rgba(0,0,0,.6)) drop-shadow(0 2.4vmin 2vmin rgba(0,0,0,.5))}
+html.vio{--fl:#1d5c9c}html.vio[data-fx=powder]{--fl:#8a3d0c}html.vio[data-fx=pop]{--fl:#8c1a28}html.vio[data-fx=mandala]{--fl:#58248a}html.vio[data-fx=sparks]{--fl:#4a2596}
+html.vio .pd-box::before{background:radial-gradient(closest-side,color-mix(in srgb,var(--fl) 96%,#fff 4%),color-mix(in srgb,var(--fl) 56%,transparent) 46%,color-mix(in srgb,var(--fl) 14%,transparent) 78%,transparent)}
+html.vio[data-fx=powder]{--fb:-19%;--fh:44%;--fl:#94430f}html.vio[data-fx=pop]{--fb:-32%;--fh:66%;--fl:#951d2c}html.vio[data-fx=mandala]{--fb:-14%;--fh:36%;--fl:#6a2ea2}html.vio[data-fx=sparks]{--fb:-12%;--fh:34%;--fl:#5228a6}
+/* ===== Calm Within ===== */
+html.vio[data-fx=petal]{--cd:#15121f;--bw:#5a4ab6;--ln:rgba(200,178,255,.2);--mt:#c3bdd2;--lit:#2b2160;--fl:#5a45a8;--fb:-11%;--fh:32%}
+html[data-fx=petal] .pd-card p+p{margin-top:12px}
+.cmp-s{max-width:1236px;margin:0 auto;padding:120px 44px 20px}
+.cmp-s .tx-head,.why .tx-head{text-align:center;margin-bottom:56px}
+.cmp-s .tx-big{font-size:clamp(96px,min(16vw,25svh),250px)}
+.cmp{--x:50%;position:relative;height:min(76svh,720px);border-radius:30px;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;isolation:isolate}
+.cmp-l{position:absolute;inset:0;display:grid;grid-template:100%/100%;place-items:center}
+.cmp-l::before{content:"";position:absolute;left:50%;bottom:3%;width:min(62%,560px);height:13%;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(10,6,28,.62),rgba(10,6,28,.26) 52%,transparent)}
+.cmp-l img{position:relative;height:84%;width:auto;max-width:none;object-fit:contain;filter:drop-shadow(0 1vmin 1vmin rgba(10,6,28,.35))}
+.cmp-new{background:radial-gradient(60% 64% at 50% 46%,color-mix(in srgb,var(--fl) 60%,#fff 40%),transparent 80%),linear-gradient(color-mix(in srgb,var(--fl) 74%,#000),var(--fl) 55%,color-mix(in srgb,var(--fl) 42%,#000))}
+html[data-fx=petal] .cmp-new{background:radial-gradient(56% 62% at 50% 46%,#ffb9ae,transparent 78%),linear-gradient(#4a5cb8,#9a78cf 34%,#c987b4 60%,#6d479f 82%,#36245f)}
+.cmp-old{background:radial-gradient(56% 62% at 50% 46%,#4a4553,transparent 78%),linear-gradient(#211d29,#35303d 60%,#1b1821);clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp-t{position:absolute;top:22px;padding:9px 17px;border-radius:999px;background:rgba(14,10,28,.62);color:#fff;font-size:15px;font-weight:600;transition:opacity .25s}
+.cmp-t.o{left:22px}.cmp-t.n{right:22px}
+.cmp-h{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;padding:0;border:0;background:#fff;cursor:ew-resize}
+.cmp-h i{position:absolute;left:50%;top:50%;width:56px;height:56px;translate:-50% -50%;border-radius:50%;background:#fff;box-shadow:0 8px 26px rgba(8,4,24,.45);display:grid;place-items:center}
+.cmp-h svg{width:28px;height:28px;stroke:#3d2f86;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cmp-h:focus-visible{outline:none}.cmp-h:focus-visible i{outline:3px solid var(--w2);outline-offset:3px}
+.cmp-p{margin:18px 0 0;text-align:center;font-size:15px;color:var(--mt)}
+.why{max-width:1236px;margin:0 auto;padding:70px 44px 30px}
+.why h3{margin:0 0 26px;font-size:clamp(30px,2.9vw,44px);font-weight:700;letter-spacing:-.03em;color:#fff;text-align:center}
+.why ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.why li{padding:30px 32px 32px;border-radius:26px;background:color-mix(in srgb,var(--cd) 80%,transparent);border-top:1px solid var(--ln);font-size:19px;line-height:1.5;color:var(--mt)}
+.why li b{display:block;margin-bottom:12px;font-size:15px;font-weight:600;color:var(--w2)}
+.why .last{max-width:32ch;margin:54px auto 0;text-align:center;font-size:clamp(21px,2vw,28px);line-height:1.4;font-weight:500;color:#e9e5f4}
+@media (max-width:860px){
+  .cmp-s{padding:90px 14px 10px}.cmp-s .tx-head{margin-bottom:34px}.cmp-s .tx-big{font-size:min(24vw,calc(94vw / (var(--n,8) * .58)))}
+  .cmp{height:min(72svh,136vw);border-radius:26px}.cmp-l img{height:80%}.cmp-l::before{width:80%;bottom:5%}
+  .cmp-t{top:16px}.cmp-t.o{left:16px}.cmp-t.n{right:16px}
+  .why{padding:50px 20px 20px}.why ol{grid-template-columns:1fr;gap:12px}.why li{padding:24px 24px 26px;font-size:18px}
+}
+html.vio[data-fx=petal] .pd-box::after{content:"Old design";display:block;left:50%;right:auto;top:auto;bottom:-52px;width:max-content;height:auto;translate:-50% 0;padding:8px 16px;border-radius:999px;background:color-mix(in srgb,var(--cd) 82%,transparent);border:1px solid var(--ln);filter:none;color:var(--mt);font-size:14px;font-weight:600;opacity:1;transform:none}
+@media (min-width:861px){html[data-fx=petal] .pd-box{top:calc(50svh - var(--bw) / var(--ar) / 2 + 18px)!important}}
+@media (max-width:860px){html[data-fx=petal] .pd-box{margin-bottom:88px!important}html[data-fx=petal] .pd-head .tx-sub{font-size:min(10vw,50px)!important}}
+.ph-kick{display:block;text-transform:none;margin-bottom:18px;font-size:clamp(14px,1.15vw,17px);line-height:1.3;font-weight:600;letter-spacing:0;color:var(--w2)}
+@media (max-width:860px){.ph-kick{margin-bottom:12px;font-size:14px;text-align:center}}
+/* ---- all three pouches stay inside the screen on phones ---- */
+@media (max-width:860px) and (orientation:portrait) and (max-width:600px){
+  html.vio[data-fx=powder] .ph-box{max-height:97.5vw}
+  html.vio[data-fx=pop] .ph-box{max-height:93.5vw;translate:0 -2%}
+  html.vio[data-fx=mandala] .ph-box{max-height:99vw}
+}
+/* ---- process: pictures are laid down like sheets on a table ---- */
+.pr.lay .pr-i{opacity:1;translate:none;transition:none}
+.pr.lay .pr-i button{opacity:0;transform:translateY(-46px) rotate(var(--t)) scale(1.16);box-shadow:0 60px 80px -20px rgba(0,0,0,.7);transition:opacity .4s ease var(--d,0s),transform 1.05s cubic-bezier(.16,.9,.24,1) var(--d,0s),box-shadow 1.05s ease var(--d,0s)}
+.pr.lay .pr-i figcaption{opacity:0;transform:translateY(10px);transition:opacity .5s ease calc(var(--d,0s) + .62s),transform .6s cubic-bezier(.2,.8,.2,1) calc(var(--d,0s) + .62s)}
+.pr.lay .pr-i.on button{opacity:1;transform:none;box-shadow:0 10px 26px -12px rgba(0,0,0,.6)}
+.pr.lay .pr-i.on figcaption{opacity:1;transform:none}
+@media (max-width:860px){.pr.lay .pr-i button{transform:translateX(74vw) rotate(calc(var(--t) * .7))}.pr-row{padding-block:14px 6px}}
+/* ---- why it's better ---- */
+.why.go h3 i{display:inline-block;font-style:normal;opacity:0;filter:blur(10px);transform:translateY(-16px);transition:opacity .6s ease,filter .7s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i) * .13s)}
+.why.go h3.on i{opacity:1;filter:none;transform:none}
+.why ol{position:relative}
+.why.go li{opacity:0;transform:translate(var(--x,0),var(--y,0)) rotate(var(--r,0)) scale(.94);transition:opacity .45s ease,transform 1.15s cubic-bezier(.2,.85,.2,1) .28s}
+.why.go li:nth-child(1){z-index:4}.why.go li:nth-child(2){z-index:3}.why.go li:nth-child(3){z-index:2}.why.go li{position:relative;background:var(--cd)}
+.why.go li.on{opacity:1;transform:none}
+.why.go li .hl{color:var(--mt);transition:color .8s ease,text-shadow 1.4s ease}
+.why.go li.on .hl{color:var(--w2);animation:hlUp 1.5s ease both}
+.why.go li:nth-child(1) .hl{transition-delay:1.15s;animation-delay:1.15s}.why.go li:nth-child(2) .hl{transition-delay:1.35s;animation-delay:1.35s}.why.go li:nth-child(3) .hl{transition-delay:1.55s;animation-delay:1.55s}.why.go li:nth-child(4) .hl{transition-delay:1.75s;animation-delay:1.75s}
+@keyframes hlUp{0%,100%{text-shadow:none}40%{text-shadow:0 0 22px color-mix(in srgb,var(--w2) 80%,transparent)}}
+.why.go .last u{text-decoration:none;opacity:.18;transition:opacity .45s ease}.why.go .last u.on{opacity:1}
+@media (max-width:860px){.why.go li{transform:translateY(54px) scale(.95);transition:opacity .6s ease,transform .9s cubic-bezier(.2,.85,.2,1)}.why.go li .hl{transition-delay:.6s!important;animation-delay:.6s!important}}
+/* ---- less empty space before the footer ---- */
+html.vio main::after{height:3vh}
+.pm{padding-bottom:0!important}
+/* ---- tighter step from the story to the final render ---- */
+.pd{padding-bottom:5vh}
+#output{padding-top:64px}
+@media (max-width:860px){.pd{padding-bottom:3vh}#output{padding-top:56px}}
+</style>
+<script id="sd-vio-pre">(function(){var r=document.documentElement;r.classList.remove('play');r.classList.add('vio');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)r.classList.add('hold','rv')})();
+</script>
+<style id="sd-noscrollbar">html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}</style><style>.tw-m{display:none}@media (hover:none),(pointer:coarse){.tw-pc{display:none}.tw-m{display:inline}}</style></head><body>
 <header class="pn" id="pn">
   <a class="pn-back" href="/index.html#showcase" aria-label="Back to the portfolio">
     <span class="pn-sd" aria-hidden="true"><span class="s">S</span><span class="d">D</span><i class="dot"></i>
@@ -864,18 +1118,19 @@ html.leaving body{opacity:0;transition:opacity .26s ease}
 <main>
   <!-- 1. hero -->
   <section class="ph" id="hero">
+    <div class="ph-film" aria-hidden="true"><div class="shot s1" style="--x:64%;--y:42%;--dx:6%;--dy:-2%"><img src="/assets/tanishq/box3_hi.webp" alt=""></div><div class="shot s2" style="--x:20%;--y:12%;--dx:-5%;--dy:3%"><img src="/assets/tanishq/box3_hi.webp" alt=""></div><div class="shot s3" style="--x:40%;--y:72%;--dx:5%;--dy:2%"><img src="/assets/tanishq/box3_hi.webp" alt=""></div></div>
     <div class="ph-beam" aria-hidden="true"></div>
     <div class="ph-glow" aria-hidden="true"></div>
-    <div class="ph-film" aria-hidden="true"><div class="shot s1" style="--x:64%;--y:42%;--dx:6%;--dy:-2%"><img src="/assets/tanishq/box3_hi.webp" alt=""></div><div class="shot s2" style="--x:20%;--y:12%;--dx:-5%;--dy:3%"><img src="/assets/tanishq/box3_hi.webp" alt=""></div><div class="shot s3" style="--x:40%;--y:72%;--dx:5%;--dy:2%"><img src="/assets/tanishq/box3_hi.webp" alt=""></div></div>
     <div class="ph-spot" aria-hidden="true"></div>
     <h1 class="tx-head ph-head" aria-label="Tanishq Diamond Box"><span class="tx-big" aria-hidden="true">Tanishq</span><span class="tx-sub" aria-hidden="true"><i>Diamond</i> <i>Box</i></span></h1>
+    <canvas class="ph-fx" id="fx" aria-hidden="true"></canvas>
     <div class="ph-stage"><div class="ph-box"><img src="/assets/tanishq/box3_hi.webp" alt="Tanishq Festival of Diamonds gift box" width="1865" height="1821"></div></div>
     <p class="ph-desc">I designed this box for Tanishq. The idea was to give it a <span class="hl">diamond-inspired shape</span> that feels <span class="hl">festive and premium</span>, while keeping the overall look <span class="hl">clean and elegant</span>.</p>
   </section>
 
   <!-- 2. the story: stacking cards + fixed box -->
   <section class="pd" id="about-project">
-    <h2 class="tx-head pd-head"><span class="tx-big" aria-hidden="true" style="--n:5">Story</span><span class="tx-sub"><i>Behind</i> <i>the</i> <i>box.</i></span></h2>
+    <h2 class="tx-head pd-head"><span class="tx-big" aria-hidden="true" style="--n:5">Story</span> <span class="tx-sub"><i>Behind</i> <i>the</i> <i>box.</i></span></h2>
     <div class="pd-cards">
       <article class="pd-card"><span class="n">01</span><h3>The Challenge</h3>
         <p>The main challenge was to design something that <span class="hl">celebrated diamonds</span> without making it feel flashy or cluttered. The packaging needed to <span class="hl">stand out on its own</span> and also <span class="hl">elevate the unboxing moment</span>.</p></article>
@@ -887,16 +1142,22 @@ html.leaving body{opacity:0;transition:opacity .26s ease}
     <div class="pd-art"><div class="pd-box"><img src="/assets/tanishq/box_story.webp" alt="" width="1300" height="1125"></div></div>
   </section>
 
-  <!-- 3. final output -->
+  <!-- 3. process: sketches and real photos (left out when the project has none in Sanity) -->
+  <section class="pr" id="process">
+    <h2 class="tx-head"><span class="tx-big" aria-hidden="true" style="--n:7">Process</span> <span class="tx-sub"><i>Sketch</i> <i>to</i> <i>shelf.</i></span></h2>
+    <div class="pr-row"></div>
+  </section>
+
+  <!-- 4. final output -->
   <section class="pf" id="output">
-    <div class="pf-head"><h2 class="tx-head"><span class="tx-big" aria-hidden="true" style="--n:6">Output</span><span class="tx-sub"><i>The</i> <i>final</i> <i>renders.</i></span></h2><p><span class="tw-pc">Click</span><span class="tw-m">Tap</span> the render to see it full screen</p></div>
+    <div class="pf-head"><h2 class="tx-head"><span class="tx-big" aria-hidden="true" style="--n:6">Output</span> <span class="tx-sub"><i>The</i> <i>final</i> <i>renders.</i></span></h2><p><span class="tw-pc">Click</span><span class="tw-m">Tap</span> the render to see it full screen</p></div>
     <div class="dk"><div class="dk-glow" aria-hidden="true"></div><div class="dk-stack"><button class="dk-c" type="button" aria-label="Open render 1 full screen"><img src="/assets/tanishq/out1.webp" alt="Tanishq diamond box held in two hands"></button><button class="dk-c" type="button" aria-label="Open render 2 full screen"><img src="/assets/tanishq/out2.webp" alt="Tanishq diamond box on a table with pearl earrings"></button><button class="dk-c" type="button" aria-label="Open render 3 full screen"><img src="/assets/tanishq/out3.webp" alt="Festival of Diamonds poster with the box held in one hand"></button></div></div>
   </section>
   <div class="pf-lb" id="lb" role="dialog" aria-label="Render"><img alt=""><button class="x" aria-label="Close">✕</button><button class="pv" aria-label="Previous">‹</button><button class="nx" aria-label="Next">›</button></div>
 
   <!-- 4. more projects: glass folders that turn and open, cards fan out -->
   <section class="pm" id="more">
-    <h2 class="tx-head"><span class="tx-big" aria-hidden="true" style="--n:8">Projects</span><span class="tx-sub"><i>More</i> <i>to</i> <i>explore.</i></span></h2>
+    <h2 class="tx-head"><span class="tx-big" aria-hidden="true" style="--n:8">Projects</span> <span class="tx-sub"><i>More</i> <i>to</i> <i>explore.</i></span></h2>
     <div class="gf-row">
       <a class="gf puff l" href="/index.html#showcase" data-slide="2" aria-label="Open Puffkins">
         <div class="gf-glow" aria-hidden="true"></div>
@@ -960,6 +1221,7 @@ const skip = () => { if (!root.classList.contains('play')) return; root.classLis
 const touch = matchMedia('(hover: none), (pointer: coarse)').matches || navigator.maxTouchPoints > 0;
 if (!touch) addEventListener('click', skip);
 setTimeout(() => { root.classList.remove('play'); endFilm(); }, 8200);
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 (document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 900))]) : Promise.resolve()).then(goHero);
 
 // back arrow loops: SD. -> arrow, holds, back to SD., again (pauses on the arrow while hovered)
@@ -1037,9 +1299,10 @@ new IntersectionObserver(es => es.forEach(e => { dkOn = e.isIntersecting; }), {t
 dk.addEventListener('mouseenter', () => dkHold = true); dk.addEventListener('mouseleave', () => dkHold = false);
 function drift(){}
 // lightbox
-const lb = $('#lb'), lbi = lb.querySelector('img'); let cur = 0;
-const show = i => { cur = (i + tiles.length) % tiles.length; lbi.src = tiles[cur].querySelector('img').src; };
-tiles.forEach((t, i) => t.addEventListener('click', () => { show(i); lb.classList.add('open'); }));
+document.body.append($('#lb'));   // above the menu, so the close button can be pressed
+const lb = $('#lb'), lbi = lb.querySelector('img'), shots = $$('.pr-i button'); let cur = 0, set = tiles;
+const show = i => { cur = (i + set.length) % set.length; const m = set[cur].querySelector('img'); lbi.src = m.dataset.full || m.src; lbi.alt = m.alt; lb.querySelector('.pv').hidden = lb.querySelector('.nx').hidden = set.length < 2; };
+[tiles, shots].forEach(g => g.forEach((t, i) => t.addEventListener('click', () => { set = g; show(i); lb.classList.add('open'); })));
 let sx2 = 0; dk.addEventListener('touchstart', e => { sx2 = e.touches[0].clientX; }, {passive:true});
 dk.addEventListener('touchend', e => { if (Math.abs(e.changedTouches[0].clientX - sx2) > 40){ next(); tickDeck(); } });
 lb.querySelector('.x').onclick = () => lb.classList.remove('open');
@@ -1085,10 +1348,10 @@ let heroDone = false;
 function markLines(el){ let top = null, l = -1; el.querySelectorAll('.dw').forEach(w => { const t = w.offsetTop; if (top === null || t > top + 4){ l++; top = t; } w.style.setProperty('--l', l); }); }
 const lineTargets = () => [phDesc, ...$$('.pd-card p')];
 const relines = () => lineTargets().forEach(markLines);
-const heroOn = () => { if (heroDone) return; heroDone = true; phHead.classList.add('on'); setTimeout(() => phDesc.classList.add('on'), 600); };
+const heroOn = () => { if (heroDone) return; heroDone = true; phHead.classList.add('on'); setTimeout(() => phDesc.classList.add('on'), 350); };
 new IntersectionObserver(es => es.forEach(e => { if (!heroDone) return; phDesc.classList.toggle('on', e.isIntersecting); }), {threshold:.3}).observe(phDesc);
-if (document.documentElement.classList.contains('play')) setTimeout(heroOn, 5300); else heroOn();
-new MutationObserver(() => { if (document.documentElement.classList.contains('skip')) heroOn(); }).observe(document.documentElement, {attributes:true, attributeFilter:['class']});
+if (root.classList.contains('hold')) addEventListener('sd:hero', heroOn, {once:true}); else if (root.classList.contains('play')) setTimeout(heroOn, 5300); else requestAnimationFrame(() => requestAnimationFrame(heroOn));
+new MutationObserver(() => { if (root.classList.contains('skip')) heroOn(); }).observe(root, {attributes:true, attributeFilter:['class']});
 
 // story cards: number, title and text rise in as each card arrives
 $$('.pd-card p').forEach(splitWords);
@@ -1101,20 +1364,90 @@ const goTop = () => scrollTo({top:0, behavior:'smooth'});
 const fe = $('#fs2Esc'); if (fe) fe.addEventListener('click', goTop);
 const fl = $('.fs2-logo'); if (fl) fl.addEventListener('click', e => { e.preventDefault(); goTop(); });
 const ft = $('#footer');
+const foot = () => root.classList.toggle('at-foot', ft && ft.getBoundingClientRect().top < innerHeight * .5); addEventListener('scroll', foot, {passive:true}); foot();   // the navbar goes dark with the footer
 if (ft){
   new IntersectionObserver(es => es.forEach(e => { if (e.intersectionRatio >= .25) ft.classList.add('on'); }), {threshold:[0, .25]}).observe(ft);
   addEventListener('keydown', e => { if (e.key !== 'Escape' || lb.classList.contains('open')) return; const r = ft.getBoundingClientRect(); if (r.top < innerHeight * .6 && r.bottom > 0) goTop(); });
 }
 })();
 
-</script><style id="sd-guard-css">img,svg,video{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}img{user-select:none;-webkit-user-select:none}@media print{html{display:none!important}}</style>
+</script><script id="sd-fx">
+/* one moving moment behind each pack, drawn on a canvas. It only runs while the hero is on screen. */
+(() => {
+"use strict";
+const root = document.documentElement, cv = document.getElementById('fx'), hero = document.getElementById('hero'), box = document.querySelector('.ph-box');
+if (!cv) return;
+const kind = root.dataset.fx || 'facets', still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const x = cv.getContext('2d'), acc = getComputedStyle(root).getPropertyValue('--w2').trim() || '#fff', TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a);
+let flash = 0, W, H, D, cx, cy, R, on = false, last = 0, T = 0, P = [];
+function size(){ D = 1;   // drawn at 1x: a little soft, so the pack stays the sharpest thing on screen
+  W = hero.clientWidth; H = hero.clientHeight; cv.width = W * D; cv.height = H * D; const s = box.getBoundingClientRect(), h = hero.getBoundingClientRect(); cx = s.left - h.left + s.width / 2; cy = s.top - h.top + s.height / 2; R = Math.min(s.width, s.height) / 2;
+  const q = document.querySelector('.ph-stage'), dc = document.querySelector('.ph-desc'), hd = document.querySelector('.ph-head'); ST = {l:q.offsetLeft, t:hd.offsetTop + hd.offsetHeight, b:dc.offsetTop}; }
+// soft dots, made once per colour
+const dots = {}; const dot = c => dots[c] || (dots[c] = (() => { const d = document.createElement('canvas'); d.width = d.height = 48; const g = d.getContext('2d'), r = g.createRadialGradient(24, 24, 0, 24, 24, 24); r.addColorStop(0, c); r.addColorStop(.35, c); r.addColorStop(1, c + '00'); g.fillStyle = r; g.fillRect(0, 0, 48, 48); return d; })());
+const put = (c, px, py, r, a) => { x.globalAlpha = a; x.drawImage(dot(c), px - r, py - r, r * 2, r * 2); };
+const drift = (p, dt, g, drag) => { p.vy += g * dt; p.vx *= 1 - drag * dt; p.vy *= 1 - drag * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.t += dt; };
+
+const FX = {
+  // Tanishq: the cut of a diamond, its edges catching a passing light
+  facets(dt){ const n = 8, a0 = T * .035, rr = [.42, .8, 1.16, 1.5].map(k => k * R), pt = (i, r, o = 0) => [cx + Math.cos(a0 + (i + o) * TAU / n) * r, cy + Math.sin(a0 + (i + o) * TAU / n) * r], light = T * .28;
+    x.lineCap = 'round'; x.strokeStyle = acc; const ln = (a, b) => { const g = Math.atan2((a[1] + b[1]) / 2 - cy, (a[0] + b[0]) / 2 - cx), k = Math.pow(Math.max(0, Math.cos(g - light)), 6); x.globalAlpha = Math.min(1, .2 + k * .5 + flash * .8); x.lineWidth = 1 + k * .8 + flash * 1.6; x.beginPath(); x.moveTo(...a); x.lineTo(...b); x.stroke(); };
+    for (let i = 0; i < n; i++){ ln(pt(i, rr[0]), pt(i + 1, rr[0])); ln(pt(i, rr[0]), pt(i, rr[1], .5)); ln(pt(i + 1, rr[0]), pt(i, rr[1], .5)); ln(pt(i, rr[1], .5), pt(i, rr[2])); ln(pt(i, rr[1], .5), pt(i + 1, rr[2])); ln(pt(i, rr[2]), pt(i + 1, rr[2])); ln(pt(i, rr[2]), pt(i, rr[3], .5)); ln(pt(i + 1, rr[2]), pt(i, rr[3], .5)); ln(pt(i, rr[3], .5), pt(i + 1, rr[3], .5)); } },
+  // Crème Cocoa: the mandala from the wrapper draws itself in gold, ring by ring
+  mandala(){ x.strokeStyle = acc; const rings = [[12, .5, .3], [16, .78, .3], [24, 1.06, .3], [32, 1.34, .28], [40, 1.62, .26]];
+    rings.forEach(([n, r0, len], k) => { const p = Math.min(1, Math.max(0, (T - .15 - k * .28) / 1.3)); if (!p) return; const e = 1 - Math.pow(1 - p, 3), a0 = T * .02 * (k % 2 ? -1 : 1), w = Math.PI / n * r0 * R * .92; x.lineWidth = 1.4; 
+      for (let i = 0; i < n; i++){ if (i / n > e * 1.2) break; x.save(); x.translate(cx, cy); x.rotate(a0 + i * TAU / n); x.translate(r0 * R, 0); const l = len * R * e; x.globalAlpha = .84 - k * .07; x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(l * .45, -w, l, 0); x.quadraticCurveTo(l * .45, w, 0, 0); x.stroke(); x.beginPath(); x.moveTo(l * .16, 0); x.quadraticCurveTo(l * .5, -w * .5, l * .8, 0); x.quadraticCurveTo(l * .5, w * .5, l * .16, 0); x.moveTo(0, 0); x.lineTo(l * .5, 0); x.stroke(); x.restore(); } }); },
+  // Marwar Spices: chilli, turmeric and coriander powder thrown into the air
+  powder(dt){ if (!P.length || P.burst){ const n = P.burst === 2 ? 420 : P.burst ? 110 : 160; P.burst = 0; for (let i = 0; i < n; i++){ const a = rnd(0, TAU), v = rnd(.4, 3.4) * R; P.push({x:cx + Math.cos(a) * R * .3, y:cy + Math.sin(a) * R * .3, vx:Math.cos(a) * v, vy:Math.sin(a) * v * .8 - R * .5, r:Math.random() < .12 ? rnd(26, 70) : rnd(1.2, 4.5), c:['#d9231c', '#f7a900', '#ff8a1f', '#ff5a1f'][i % 4], t:0, l:rnd(3, 9), s:rnd(0, 9)}); } }
+    if (P.length < 170 && Math.random() < .5) P.push({x:cx + rnd(-1.5, 1.5) * R, y:cy + R * 1.05, vx:rnd(-20, 20), vy:rnd(-90, -30), r:rnd(1, 3.6), c:['#d9231c', '#f7a900', '#ff8a1f'][Math.random() * 3 | 0], t:0, l:rnd(4, 9), s:rnd(0, 9)});
+    P.forEach(p => { drift(p, dt, p.r > 20 ? 4 : 14, 1.25); p.x += Math.sin(T * .8 + p.s) * 8 * dt; put(p.c, p.x, p.y, p.r, (p.r > 20 ? .2 : .9) * Math.min(1, p.t * 6) * Math.max(0, 1 - p.t / p.l)); }); const b = P.burst; P = P.filter(p => p.t < p.l); P.burst = b; },
+  // Puffkins: makhana popping
+  pop(dt){ if (!P.im){ P.im = fxPop.im || (fxPop.im = Object.assign(new Image(), {src:'/assets/reveal/makhana.webp'})); } const im = P.im; P.w = (P.w || 0) - dt; if (P.w < 0 || P.burst){ let n = P.burst === 2 ? 34 : P.burst ? 9 : 1; P.burst = 0; P.w = rnd(.16, .34); while (n--) P.push({x:cx + rnd(-.95, .95) * R, y:cy + R * .75, vx:rnd(-.75, .75) * R, vy:-rnd(2.1, 3.5) * R, r:rnd(.06, .1) * R, a:rnd(0, 6), va:rnd(-2.4, 2.4), t:0, m:Math.random() * 5 | 0, f:rnd(0, 12), w:rnd(7, 16) * (Math.random() < .5 ? -1 : 1)}); }
+    P.forEach(p => { drift(p, dt, R * 3.6, .1); p.a += p.va * dt; if (!im.naturalWidth) return; const k = Math.min(1, .3 + p.t * 5) * p.r * 3.1, f = ((Math.floor(p.f + p.w * p.t) % 12) + 12) % 12; const e = k * .36, u = (v, a, b) => { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); }, al = innerWidth > 860 ? u(p.x - e, ST.l, ST.l + W * .07) * u(p.y - e, 56, 130) : u(p.y - e, ST.t, ST.t + 50) * (1 - u(p.y + e, ST.b - 60, ST.b)); if (al <= 0) return; x.globalAlpha = al; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.drawImage(im, f * 160, p.m * 160, 160, 160, -k / 2, -k / 2, k, k); x.restore(); }); const b = P.burst, w = P.w; P = P.filter(p => p.y < H + 60); P.burst = b; P.w = w; P.im = im; },
+  // new projects: no moving things behind the pack
+  plain(){},
+  // Calm Within: a few petals drift by on a light wind, behind the pouches
+  petal(dt){ const im = fxPop.pt || (fxPop.pt = Object.assign(new Image(), {src:'/assets/reveal/petals.webp'})); P.w = (P.w || 0) - dt; const big = innerWidth > 860; if (P.w < 0 || P.burst){ let n = P.burst ? 10 : 1; P.burst = 0; P.w = rnd(.45, .95); while (n--) P.push({x:big ? ST.l - R * .1 : -40, y:rnd(ST.t || 60, H * .86), vx:rnd(.16, .34) * (big ? W * .62 : W), r:rnd(.10, .19) * R, a:rnd(0, 6), va:rnd(-.7, .7), t:0, m:[0, 1, 2, 2, 3, 4][Math.random() * 6 | 0], f:rnd(0, 12), w:rnd(2.4, 5), s:rnd(0, 6)}); }
+    P.forEach(p => { p.t += dt; p.a += p.va * dt; p.x += p.vx * dt; p.y += Math.sin(p.s + p.t * 1.6) * R * .10 * dt + R * .02 * dt; if (!im.naturalWidth) return; const k = p.r * 1.5, u = (v, a, b) => { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); }, f = Math.floor(p.f + p.w * p.t) % 12, al = .9 * Math.min(1, p.t * 1.4) * u(p.y - k * .5, 50, 120) * (big ? u(p.x - k * .5, ST.l, ST.l + W * .07) * (1 - u(p.y, H * .86, H * .97)) : u(p.y - k * .4, ST.t, ST.t + 40) * (1 - u(p.y + k * .4, ST.b - 50, ST.b))); if (al <= 0) return; x.globalAlpha = al; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.drawImage(im, f * 160, p.m * 160, 160, 160, -k / 2, -k / 2, k, k); x.restore(); });
+    const b = P.burst, w = P.w; P = P.filter(p => p.x < W + 60); P.burst = b; P.w = w; },
+  // Diwali: a fountain of sparks (an anaar) behind the box
+  sparks(dt){ let n = P.burst === 2 ? 300 : P.burst ? 70 : 3; P.burst = 0; if (P.length < 360) while (n--){ const a = -Math.PI / 2 + rnd(-.5, .5) * rnd(.4, 1.5), v = rnd(2, 4.1) * R; P.push({x:cx, y:cy + R * .7, vx:Math.cos(a) * v, vy:Math.sin(a) * v, r:rnd(1.2, 3.2), c:['#fff2a8', '#ffd21f', '#ff9a1f', '#ff4fa3'][Math.random() * 4 | 0], t:0, l:rnd(1.1, 2.5)}); }
+    x.globalCompositeOperation = 'lighter'; P.forEach(p => { drift(p, dt, R * 2.5, .45); const k = Math.max(0, 1 - p.t / p.l); x.globalAlpha = k; x.strokeStyle = p.c; x.lineWidth = p.r * .7; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(p.x - p.vx * .03, p.y - p.vy * .03); x.stroke(); put(p.c, p.x, p.y, p.r * 2.4, k * (.6 + .4 * Math.sin(T * 30 + p.r * 9))); }); x.globalCompositeOperation = 'source-over'; P = P.filter(p => p.t < p.l); }
+};
+// rub the drawing out behind the pack, over the words and at the edges of the hero, so nothing competes and nothing is cut
+let ST = null, OPEN = null;   // OPEN: the opening is playing, so the moment waits
+function clean(){ x.globalCompositeOperation = 'destination-out'; x.globalAlpha = 1;
+  const rich = kind === 'mandala', g = x.createRadialGradient(cx, cy, R * (rich ? .3 : .55), cx, cy, R * (rich ? .82 : 1.14)); g.addColorStop(0, '#000'); g.addColorStop(.45, 'rgba(0,0,0,.86)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const band = (x0, y0, x1, y1, a, b, c, d) => { const l = x.createLinearGradient(x0, y0, x1, y1); l.addColorStop(0, '#000'); l.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = l; x.fillRect(a, b, c, d); };
+  if (innerWidth > 860){ if (rich) band(ST.l * .8, 0, ST.l * 1.12, 0, 0, 0, ST.l * 1.12, H); else { x.fillStyle = '#000'; x.fillRect(0, 0, ST.l, H); band(ST.l, 0, ST.l + W * .08, 0, ST.l, 0, W * .08, H); } const f = rich ? .86 : .74; band(0, H, 0, H * f, 0, H * f, W, H * (1 - f)); band(0, 60, 0, rich ? 130 : 190, 0, 0, W, rich ? 130 : 190); }
+  else { x.fillStyle = '#000'; x.fillRect(0, 0, W, ST.t); x.fillRect(0, ST.b, W, H); band(0, ST.t, 0, ST.t + 60, 0, ST.t, W, 60); band(0, ST.b, 0, ST.b - 70, 0, ST.b - 70, W, 70); }
+  x.globalCompositeOperation = 'source-over'; }
+if (root.classList.contains('play')){ OPEN = {}; const go = () => { OPEN = null; }; setTimeout(go, 5000); new MutationObserver(() => { if (!root.classList.contains('play')) go(); }).observe(root, {attributes:true, attributeFilter:['class']}); }   // the moving background starts when the film ends
+const fxPop = {};
+window.sdFx = {open(o){ OPEN = o; }, hit(){ P.burst = 2; flash = 1; T = 0; }};
+function step(dt){ if (!OPEN) T += dt; flash = Math.max(0, flash - dt * .8); x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, W, H); if (OPEN) return; (FX[kind] || FX.facets)(dt); if (kind !== 'pop' && kind !== 'petal' && kind !== 'plain') clean(); x.globalAlpha = 1; }
+function loop(ts){ if (!on) return; requestAnimationFrame(loop); const dt = Math.min(.04, (ts - last) / 1000 || .016); last = ts; step(dt); }
+size(); addEventListener('resize', size); addEventListener('load', size);
+if (still){ if (kind === 'mandala' || kind === 'facets'){ T = 6; step(0); } return; }
+new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !on){ on = true; last = performance.now(); size(); requestAnimationFrame(loop); } else if (!v) on = false; }).observe(hero);
+// a click or tap on the pack sets off one more burst
+hero.addEventListener('click', e => { if (e.target.closest('.ph-stage')) P.burst = 1; });
+})();
+</script>
+
+<style id="sd-guard-css">img,svg,video{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}img{user-select:none;-webkit-user-select:none}@media print{html{display:none!important}}</style>
 <script id="sd-guard">
 /* Light protection for this site. It stops casual copying; it can't stop a determined person (nothing on the web can). */
 (function(){
   var ALLOWED = ['localhost','127.0.0.1','suvitdesign.com','suvit-portfolio.be-creatives008.workers.dev'];   // add the real domain here when it is bought, e.g. 'suvitdashora.com'
   var h = location.hostname.toLowerCase();
   var ok = ALLOWED.some(function(a){ return h === a || h.slice(-(a.length + 1)) === '.' + a; }) || /\.be-creatives008\.workers\.dev$/.test(h);
-  if (!ok){ document.documentElement.innerHTML = '<body style="margin:0;display:grid;place-items:center;min-height:100vh;font:16px system-ui;color:#555">This is an unauthorised copy of a site by Suvit Dashora.</body>'; return; }
+  if (!ok){
+    try { // a copy on another address writes to Suvit once per browser: only the address of that page and the time, nothing about the visitor
+      if (h && !/^[\d.]+$|(^|\.)(translate\.goog|googleusercontent\.com|archive\.(org|ph|today|is)|bing\.com)$/.test(h) && !localStorage.getItem('sd-c')){ localStorage.setItem('sd-c', '1');
+        fetch('https://api.web3forms.com/submit', {method:'POST', keepalive:true, headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify({access_key:'e2d48e48-cfbf-4344-9b44-e47e367c9234', subject:'Your website may have been copied: ' + h, from_name:'Website copy alert', message:'A page with the code of your portfolio opened on an address that is not yours.\n\nAddress: ' + location.href.split(/[?#]/)[0] + '\nTime: ' + new Date().toISOString() + '\n\nThe copy shows "This is an unauthorised copy" instead of your work. Open the address, take a screenshot, and send it to Claude to prepare a takedown notice.'})}).catch(function(){}); }
+    } catch(_){}
+    document.documentElement.innerHTML = '<body style="margin:0;display:grid;place-items:center;min-height:100vh;font:16px system-ui;color:#555">This is an unauthorised copy of a site by Suvit Dashora.</body>'; return; }
   /* download watermark: an invisible copy with "© Suvit Dashora" sits on top of each project picture.
      Visitors see the clean picture; "Save image" / long-press "Download image" gets the watermarked copy. */
   var WM = window.__WM || {};
@@ -1135,7 +1468,9 @@ if (ft){
       var u = wmFor(img.currentSrc || img.src); if (!u) return;
       img.__wm = 1;
       var par = img.parentElement; if (getComputedStyle(par).position === 'static') par.style.position = 'relative';
-      var sh = document.createElement('img'); sh.className = 'wm-shield'; sh.src = u; sh.alt = img.alt || ''; sh.setAttribute('aria-hidden', 'true'); sh.loading = 'lazy';
+      var sh = document.createElement('img'); sh.className = 'wm-shield'; sh.alt = '';
+      ['pointerenter','pointerdown','touchstart','contextmenu'].forEach(function(ev){ par.addEventListener(ev, function(){ if (!sh.src) sh.src = u; }, {passive:true}); });   // the watermarked copy only loads when a pointer reaches the picture
+      sh.setAttribute('aria-hidden', 'true'); sh.loading = 'lazy';
       par.appendChild(sh); fit(img, sh);
       if (window.ResizeObserver) new ResizeObserver(function(){ fit(img, sh); }).observe(img);
       img.addEventListener('load', function(){ fit(img, sh); });
@@ -1144,18 +1479,214 @@ if (ft){
     var go = function(){ scan(document); new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(n){ if (n.nodeType === 1) scan(n); }); if (m.type === 'attributes' && m.target.tagName === 'IMG'){ m.target.__wm = 0; arm(m.target); } }); }).observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:['src']}); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   }
-  var typing = function(t){ return t && t.closest && t.closest('input,textarea,[contenteditable="true"],.wm-shield'); };
+  var typing = function(t){ return t && t.closest && t.closest('input,textarea,[contenteditable="true"]'); };
   document.addEventListener('contextmenu', function(e){ if (!typing(e.target)) e.preventDefault(); }, true);
-  document.addEventListener('dragstart', function(e){ if (e.target && e.target.tagName === 'IMG' && !e.target.classList.contains('wm-shield')) e.preventDefault(); }, true);
   document.addEventListener('keydown', function(e){
-    var k = (e.key || '').toLowerCase(), c = e.ctrlKey || e.metaKey;
+    var k = (e.key || '').toLowerCase(), c = e.ctrlKey || e.metaKey, d = e.code || '';
     if (e.key === 'F12' ||
-        (c && e.shiftKey && 'ijcke'.indexOf(k) > -1 && k.length === 1) ||
-        (c && e.altKey && 'iujc'.indexOf(k) > -1 && k.length === 1) ||
-        (c && !e.shiftKey && 'usp'.indexOf(k) > -1 && k.length === 1)) { e.preventDefault(); e.stopPropagation(); }
+        (c && e.shiftKey && (/^[ijcke]$/.test(k) || /^Key[IJCKE]$/.test(d))) ||
+        (c && e.altKey && (/^[iujc]$/.test(k) || /^Key[IUJC]$/.test(d))) ||
+        (c && !e.shiftKey && !e.altKey && /^[usp]$/.test(k))) { e.preventDefault(); e.stopPropagation(); }
   }, true);
+  document.addEventListener('dragstart', function(e){ if (e.target && e.target.tagName === 'IMG' && !e.target.classList.contains('wm-shield')) e.preventDefault(); }, true);
   addEventListener('beforeprint', function(){ document.documentElement.style.display = 'none'; });
   addEventListener('afterprint', function(){ document.documentElement.style.display = ''; });
+})();
+</script>
+<script id="sd-vio-js">
+/* The reveal and the moving light, in one picture: a beam of light in the pack's colour crosses a dark, smoky floor and shows the pack; then the light opens up and becomes the page's background. */
+(() => {
+"use strict";
+const root = document.documentElement; if (!root.classList.contains('vio')) return;
+const $ = s => document.querySelector(s), box = $('.ph-box'), img = $('.ph-box img'), ft = $('#footer'), still = !root.classList.contains('rv'), phone = innerWidth <= 860;
+if (window.sdFx) sdFx.open({wait:true});
+const past = () => root.classList.toggle('past', scrollY > innerHeight * .3); addEventListener('scroll', past, {passive:true}); past();
+const cv = document.createElement('canvas'); cv.id = 'vio'; cv.setAttribute('aria-hidden', 'true'); document.body.prepend(cv);
+let front = null; const clear = () => { if (front){ const f = front; front = null; f.style.transition = 'opacity .35s'; f.style.opacity = 0; setTimeout(() => f.remove(), 400); } };
+let told = false, over = still; const tell = () => { if (!told) { told = true; root.classList.remove('hold'); dispatchEvent(new Event('sd:hero')); } };
+const EV = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+const gl = cv.getContext('webgl', {alpha:false, antialias:false, powerPreference:'high-performance'});
+const plain = () => { cv.style.background = 'radial-gradient(60vmax 50vmax at 100% 60%,var(--lit),transparent 72%),#0b0b0d'; done(); };
+function done(){ if (over && told) return; over = true; if (window.sdFx && !still) setTimeout(() => sdFx.open(null), 250); EV.forEach(e => removeEventListener(e, done)); tell(); clear(); root.classList.remove('rv', 'rv-t', 'rv-p'); }
+if (!gl) return plain();
+const VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}', FS = `precision highp float;
+uniform vec2 S;uniform float md,lw,K,T,bx,bi,bw,am,fl,gw,pk,gt;uniform vec4 B,M;uniform vec3 C1,C2,LC,SC,lc;uniform sampler2D P,V;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){return n(p)*.55+n(p*2.1+3.)*.3+n(p*4.3+7.)*.15;}
+float orb(vec2 u,float a,float z){vec2 e=vec2(.5+.60*cos(a),.5+.58*sin(a)),d=(u-e)*vec2(S.x/S.y,1.);d/=z;return exp(-pow(length(d)/.44,2.1));}
+void main(){vec2 p=vec2(gl_FragCoord.x,S.y*K-gl_FragCoord.y)/K,u=p/S;vec3 c=vec3(.0431,.0431,.051);
+ float z=S.x>S.y?1.25:.86,a=T*.34;
+ if(gw>0.){vec2 e=vec2(.5+.60*cos(a),.5+.58*sin(a));float r=length((u-e)*vec2(S.x/S.y,1.))/z;c+=gw*.80*(C1*orb(u,a,z)+C2*exp(-r/.62)*.62+C1*.58*orb(u,a+3.3,z*.62)*.55);}
+ if(fl>0.&&md<.5){float H=S.y,fy=B.y+B.w*.84;vec2 s=vec2(bx+.46*H,fy-1.3*H),e=vec2(bx,fy),x=normalize(e-s);float L=length(e-s),t=dot(p-s,x)/L,d=abs(dot(p-s,vec2(-x.y,x.x)));
+  float w=mix(.09,.21,clamp(t,0.,1.))*H*bw,bm=smoothstep(w,w*.30,d)*smoothstep(1.06,.86,t)*mix(1.05,.42,clamp(t,0.,1.))*(.62+.55*fb(p*.0045+vec2(T*.05,-T*.09)));
+  float po=exp(-pow((p.x-bx)/(.34*H*bw),2.)-pow((p.y-fy-.03*H)/(.075*H),2.)),fm=smoothstep(fy-.12*H,fy+.10*H,p.y),g=fb(p*vec2(.005,.026));
+  c+=fl*LC*(bm*.50*bi+po*(.35+.5*g)*bi*.62+fm*(.026+.085*g*g)*(.6+bi*.6));
+  float sh=exp(-pow((p.x-B.x-B.z*.5)/(B.z*.46),2.)-pow((p.y-B.y-B.w*.93)/(B.w*.09),2.));c*=1.-.72*sh*pk*fl;
+  vec2 q=(p-M.xy)/M.zw;float k=0.;if(q.x>0.&&q.y>0.&&q.x<1.&&q.y<1.){k=texture2D(V,q).r;k*=smoothstep(0.,.08,q.x)*smoothstep(1.,.92,q.x)*smoothstep(1.,.93,q.y);}
+  float wl=smoothstep(w*2.2,0.,d)*smoothstep(1.5,.8,t),lt=.15+am*.10+bi*(wl*.55+po*.62);k=k*.9;
+  vec3 sk=SC*k*lt;sk=.62*(1.-exp(-sk*1.9));c+=fl*sk;
+  vec2 v=(p-B.xy)/B.zw;if(pk>0.&&v.x>0.&&v.y>0.&&v.x<1.&&v.y<1.){vec2 eg=smoothstep(vec2(0.),vec2(.002),v)*smoothstep(vec2(0.),vec2(.002),1.-v);vec4 m=texture2D(P,v)*eg.x*eg.y;float l=smoothstep(w*1.9,w*.15,d)*bi,f=smoothstep(.40,.78,min(m.r,min(m.g,m.b)));
+   float up=1.-texture2D(P,v-vec2(-.006,.020)).a;vec3 o=m.rgb*(vec3(.030,.026,.055)+mix(LC,vec3(1.),.68)*l*1.12*(1.-am*.8)+am);
+   float bd=exp(-pow((v.x+v.y*.35-mix(-.3,1.7,gt))/.13,2.))*step(.001,gt)*step(gt,.999);o+=f*(l*.55*(1.-am)+bd*.75)+LC*up*m.a*(l*.75*(1.-am*.8)+.035*(1.-am));c=c*(1.-m.a*pk)+o*pk;}
+  c+=fl*sk*.85*smoothstep(B.y+B.w*.60,B.y+B.w*.90,p.y)*pk;}
+ else if(fl>0.&&md<1.5){ // powder: a warm light behind the pack, coloured clouds behind and in front of it
+  vec2 bc=B.xy+B.zw*.5;float hl=length((p-bc)*vec2(.8,1.))/B.w;c+=fl*C1*exp(-pow(hl/.52,2.))*bi*.95+fl*LC*exp(-pow(hl/.30,2.))*bi*.16;
+  vec2 q=(p-M.xy)/M.zw,qb=(q-.5)/1.26+vec2(.5,.52);vec2 f1=smoothstep(vec2(0.),vec2(.05),q)*smoothstep(vec2(0.),vec2(.05),1.-q),f2=smoothstep(vec2(0.),vec2(.05),qb)*smoothstep(vec2(0.),vec2(.05),1.-qb);if(S.x>S.y){f1=step(vec2(0.),q)*step(q,vec2(1.));f2=step(vec2(0.),qb)*step(qb,vec2(1.));}
+  float e1=f1.x*f1.y*fl,e2=f2.x*f2.y*fl;vec2 h1=vec2(q.x,clamp(q.y,.003,.997)*.5),h2=vec2(qb.x,clamp(qb.y,.003,.997)*.5);
+  if(md<1.1)c=c*(1.-texture2D(V,h2+vec2(0.,.5)).r*e2)+texture2D(V,h2).rgb*e2*.62;
+  vec2 v=(p-B.xy)/B.zw;if(pk>0.&&v.x>0.&&v.y>0.&&v.x<1.&&v.y<1.){vec2 eg=smoothstep(vec2(0.),vec2(.002),v)*smoothstep(vec2(0.),vec2(.002),1.-v);vec4 m=texture2D(P,v)*eg.x*eg.y;c=c*(1.-m.a*pk)+m.rgb*mix(vec3(.62,.40,.30),vec3(1.),am)*pk;}
+  vec3 fr=texture2D(V,h1).rgb;if(md>1.1)fr=mix(fr,fr*fr*1.3,.5);c=c*(1.-texture2D(V,h1+vec2(0.,.5)).r*e1)+fr*e1;}
+ else if(fl>0.){ // things around the pack: 2 = objects behind it, 3 = sparks behind it and lamps below it
+  vec2 bc=B.xy+B.zw*.5;float hl=length((p-bc)*vec2(.8,1.))/B.w;c+=fl*C1*exp(-pow(hl/.56,2.))*bi;
+  vec4 k=texture2D(V,u);if(md<2.5)c=c*(1.-k.a*fl)+k.rgb*fl*.72;else c+=k.rgb*fl;
+  vec2 v=(p-B.xy)/B.zw;if(pk>0.&&v.x>0.&&v.y>0.&&v.x<1.&&v.y<1.){vec2 eg=smoothstep(vec2(0.),vec2(.002),v)*smoothstep(vec2(0.),vec2(.002),1.-v);vec4 m=texture2D(P,v)*eg.x*eg.y;vec3 L=vec3(1.);if(md>2.5)L=mix(min(vec3(.045,.035,.085)+mix(lc,vec3(dot(lc,vec3(.4))),.42)*(.72+.28*cos(3.14*(v.y-.4))),vec3(1.25)),vec3(1.),am);c=c*(1.-m.a*pk)+m.rgb*L*pk;}}
+ c+=(h(gl_FragCoord.xy+fract(T)*61.)-.5)*.0075;gl_FragColor=vec4(c,1.);}`;
+const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; }, pg = gl.createProgram();
+gl.attachShader(pg, sh(35633, VS)); gl.attachShader(pg, sh(35632, FS)); gl.linkProgram(pg); if (!gl.getProgramParameter(pg, gl.LINK_STATUS)) return plain(); gl.useProgram(pg);
+gl.bindBuffer(34962, gl.createBuffer()); gl.bufferData(34962, new Float32Array([-1, -1, 3, -1, -1, 3]), 35044); gl.enableVertexAttribArray(0); gl.bindAttribLocation(pg, 0, 'a'); const al = gl.getAttribLocation(pg, 'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, 5126, false, 0, 0);
+const U = {}; ['S', 'K', 'T', 'bx', 'bi', 'bw', 'am', 'fl', 'gw', 'pk', 'gt', 'B', 'M', 'P', 'V', 'C1', 'C2', 'LC', 'SC', 'md', 'lw', 'lc'].forEach(k => U[k] = gl.getUniformLocation(pg, k));
+const tex = i => { const t = gl.createTexture(); gl.activeTexture(33984 + i); gl.bindTexture(3553, t); [[10242, 33071], [10243, 33071], [10241, 9729], [10240, 9729]].forEach(([a, b]) => gl.texParameteri(3553, a, b)); gl.texImage2D(3553, 0, 6408, 1, 1, 0, 6408, 5121, new Uint8Array(4)); return t; }; tex(0); tex(1); gl.uniform1i(U.P, 0); gl.uniform1i(U.V, 1);
+/* the light takes its colour from the pack: main glow, its wide haze, the beam, the smoke */
+const COL = {tanishq:[[.045,.220,.425], [.022,.075,.165], [.50,.72,1], [.56,.69,.93]], spices:[[.470,.150,.012], [.125,.042,.012], [1,.62,.28], [1,.7,.4]], cocoa:[[.290,.080,.430], [.085,.028,.130], [1,.76,.42], [1,.8,.6]], makhana:[[.500,.040,.070], [.135,.014,.030], [1,.5,.4], [1,.7,.6]], diwali:[[.235,.095,.480], [.070,.028,.150], [1,.7,.3], [1,.7,.5]], calm:[[.215,.150,.480], [.185,.060,.115], [.85,.75,1], [.8,.7,1]]}, key = {facets:'tanishq', powder:'spices', mandala:'cocoa', pop:'makhana', sparks:'diwali', petal:'calm'}[root.dataset.fx] || 'plain', hx = (n, m) => { const c = (getComputedStyle(root).getPropertyValue(n).trim().match(/^#(..)(..)(..)$/) || [0, '58', '58', '70']).slice(1).map(x => parseInt(x, 16) / 255), k = m / Math.max(.05, ...c); return c.map(x => x * k); }, col = COL[key] || [hx('--fl', .46), hx('--fl', .13), hx('--w2', 1), hx('--w2', 1)], pow = key === 'spices' || key === 'cocoa', obj = key === 'makhana' ? 'makhana' : key === 'diwali' ? 'sky' : key === 'calm' ? 'petals' : ''; ['C1', 'C2', 'LC', 'SC'].forEach((k, i) => gl.uniform3fv(U[k], col[i]));
+let W, H, K; const size = k => { W = cv.clientWidth; H = cv.clientHeight; K = k; cv.width = Math.round(W * k); cv.height = Math.round(H * k); gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U.S, W, H); gl.uniform1f(U.K, k); };
+const u = (k, v) => gl.uniform1f(U[k], v), draw = () => gl.drawArrays(4, 0, 3), cl = v => Math.min(1, Math.max(0, v)), sm = (a, b, v) => { v = cl((v - a) / (b - a)); return v * v * (3 - 2 * v); }, mix = (a, b, k) => a + (b - a) * k;
+/* the background on its own */
+const A0 = -.15; let born = 0, last = 0, lw = 0;
+const near = () => ft ? sm(H * .98, H * 1.9, ft.getBoundingClientRect().top) : 1;   // it fades out before the footer, which is the same black
+function glow(now){ requestAnimationFrame(glow); if (document.hidden || now - last < 31) return; last = now; if (innerWidth !== lw || Math.abs(cv.clientHeight - H) > 4){ lw = innerWidth; size(.5); } const g = near(); if (g <= 0 && glow.z) return; glow.z = g <= 0; u('fl', 0); u('pk', 0); u('gw', g); u('T', A0 / .34 + (now - born) / 1000); draw(); }
+const bg = t => { born = t; lw = innerWidth; size(.5); requestAnimationFrame(glow); };
+if (still){ tell(); size(.5); u('fl', 0); u('pk', 0); u('T', 0); const s = () => { u('gw', near()); draw(); }; s(); addEventListener('scroll', s, {passive:true}); addEventListener('resize', () => { size(.5); s(); }); return; }
+/* the reveal */
+size(Math.min(devicePixelRatio || 1, phone ? 2 : 1.25)); u('gw', 0); u('fl', 0); u('pk', 0); draw();
+const pic = new Image(); pic.crossOrigin = 'anonymous'; pic.src = img.currentSrc || img.src; const vd = document.createElement('video'); vd.muted = true; vd.playsInline = true; vd.setAttribute('playsinline', ''); vd.crossOrigin = 'anonymous'; vd.preload = 'auto'; if (key === 'tanishq' || pow) vd.src = key === 'spices' ? '/assets/reveal/powder.mp4' : key === 'cocoa' ? '/assets/reveal/chocolate.mp4' : '/assets/reveal/smoke.mp4';
+const sp = new Image(); if (obj === 'makhana' || obj === 'petals') sp.src = obj === 'petals' ? '/assets/reveal/petals.webp' : '/assets/reveal/makhana.webp';
+const lim = (p, ms) => Promise.race([p.then(() => 1, () => 0), new Promise(r => setTimeout(r, ms, 0))]);
+EV.forEach(e => addEventListener(e, done, {passive:true}));
+/* a sharp layer in front of the pack */
+const layer = () => { const c = document.createElement('canvas'), d = Math.min(devicePixelRatio || 1, 2); c.className = 'vfront'; c.setAttribute('aria-hidden', 'true'); c.width = W * d; c.height = H * d; document.body.appendChild(c); front = c; const x = c.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); return x; };
+let seed = 7; const rn = (a = 0, b = 1) => { seed = (seed * 16807) % 2147483647; return a + (b - a) * seed / 2147483647; };
+/* gold leaf: thin flakes that turn as they fall and flash when they face the light */
+function flakes(){ const x = layer(), n = phone ? 34 : 62, F = Array.from({length:n}, (_, i) => { const big = i % 9 === 0; return {x:rn(), y:rn(-.55, .75), v:rn(.10, .22) * (big ? 1.5 : 1), a:rn(0, 6.3), w:rn(1.6, 4.2), b:rn(0, 6.3), c:rn(1.2, 3), sw:rn(.01, .04), s:(big ? rn(9, 13) : rn(3.5, 8)) * (phone ? .8 : 1), o:1, p:Array.from({length:7}, (_, k) => [k / 7 * 6.283 + rn(-.3, .3), rn(.55, 1.1)])}; });
+  return s => { x.clearRect(0, 0, W, H); const al = sm(1.0, 1.7, s) * (1 - sm(3.5, 4.4, s)); if (al <= 0) return; for (const f of F){ const t = s - .9, y = (f.y + f.v * t * 1.9) * H, X = (f.x + Math.sin(f.b + t * f.c * .7) * f.sw) * W; if (y < -30 || y > H + 30) continue; const c1 = Math.cos(f.a + t * f.w), c2 = Math.cos(f.b + t * f.c), sp = Math.pow(Math.abs(c1 * c2), 7), g = .30 + .45 * Math.abs(c1); x.globalAlpha = al * f.o; x.fillStyle = `rgb(${mix(120, 255, Math.min(1, g + sp)) | 0},${mix(70, 226, Math.min(1, g * .82 + sp)) | 0},${mix(18, 150, Math.min(1, g * .5 + sp)) | 0})`; x.beginPath(); f.p.forEach(([a, r], k) => { const px = Math.cos(a) * r * f.s, py = Math.sin(a) * r * f.s * (.12 + .88 * Math.abs(c1)), q = f.b + t * .6, qx = X + px * Math.cos(q) - py * Math.sin(q), qy = y + px * Math.sin(q) + py * Math.cos(q); k ? x.lineTo(qx, qy) : x.moveTo(qx, qy); }); x.fill(); if (sp > .45){ const R = f.s * (2.2 + 3.2 * sp), G = x.createRadialGradient(X, y, 0, X, y, R); G.addColorStop(0, `rgba(255,238,190,${.75 * sp})`); G.addColorStop(.22, `rgba(255,205,110,${.28 * sp})`); G.addColorStop(1, 'rgba(255,180,70,0)'); x.fillStyle = G; x.fillRect(X - R, y - R, R * 2, R * 2); }
+      if (sp > .55 && f.o === 1){ const r = f.s * 3.2 * sp, gr = x.createRadialGradient(X, y, 0, X, y, r); gr.addColorStop(0, 'rgba(255,240,190,.75)'); gr.addColorStop(1, 'rgba(255,190,90,0)'); x.fillStyle = gr; x.fillRect(X - r, y - r, r * 2, r * 2); } } x.globalAlpha = 1; }; }
+/* makhana thrown up from below, some behind the pack, some in front, a few very close */
+function toss(){ const x = layer(), bc = document.createElement('canvas'); bc.width = 1024; bc.height = 512; const y = bc.getContext('2d'); y.setTransform(1024 / W, 0, 0, 512 / H, 0, 0); const U0 = Math.min(H, W * 1.5), M = [], n = phone ? [24, 28, 3] : [42, 47, 5];
+  n.forEach((q, z) => { for (let i = 0; i < q; i++){ const t0 = (z === 2 ? rn(.12, .75) : rn(.02, .95) ** 1.15), up = rn(.62, 1.18) * (z === 2 ? 1.15 : 1), g = 2.9 * (z === 2 ? 1.12 : 1); M.push({z, t0, x:z === 2 ? (i % 2 ? rn(-.01, .13) : rn(.87, 1.01)) : rn(-.03, 1.03), vx:rn(-.13, .13), v:Math.sqrt(2 * g * up), g, s:U0 * (z === 0 ? rn(.045, .075) : z === 1 ? rn(.075, .125) : rn(.22, .32)), f:rn(0, 12), w:rn(9, 24) * (rn() < .5 ? -1 : 1), a:rn(0, 6.3), va:rn(-3.4, 3.4), m:Math.floor(rn(0, 5)), b:Math.floor(rn(0, 3))}); } });
+  return s => { x.clearRect(0, 0, W, H); y.clearRect(0, 0, W, H); for (const p of M){ const t = s - p.t0; if (t < 0) continue; const Y = H + p.s * .6 - (p.v * t - .5 * p.g * t * t) * H; if (Y > H + p.s) continue; const c = p.z ? x : y, X = (p.x + p.vx * t) * W, f = ((Math.floor(p.f + p.w * t) % 12) + 12) % 12, row = p.z === 2 ? 5 + p.b : p.m; c.save(); c.translate(X, Y); c.rotate(p.a + p.va * t); c.drawImage(sp, f * 160, row * 160, 160, 160, -p.s * .65, -p.s * .65, p.s * 1.3, p.s * 1.3); c.restore(); } return bc; }; }
+/* a night sky: one rocket, a big golden firework right behind the box, then smaller ones in the box's own colours */
+function wind(){ const x = layer(), bc = document.createElement('canvas'); bc.width = 1024; bc.height = 512; const y = bc.getContext('2d'); y.setTransform(1024 / W, 0, 0, 512 / H, 0, 0); const U0 = Math.min(H, W * 1.5), M = [], n = phone ? [46, 52, 16, 6] : [96, 104, 34, 11];
+  n.forEach((q, z) => { for (let i = 0; i < q; i++){ const late = z < 2 && i % 5 === 0, t0 = z > 1 ? rn(.10, .78) : late ? rn(1.1, 1.75) : rn(0, .5) + rn(0, .55); M.push({z, t0, x:-.14 - rn(0, .1), y:rn(-.12, 1.08), v:(z === 3 ? rn(1.0, 1.35) : z === 0 ? rn(.62, .86) : rn(.72, 1.06)) * (phone ? .92 : 1), d:rn(-.13, .10), h:rn(.02, .085), q:rn(2.2, 4.2), p:rn(0, 6.3), s:U0 * (z === 0 ? rn(.050, .085) : z === 1 ? rn(.070, .125) : z === 2 ? rn(.16, .25) : rn(.34, .50)), f:rn(0, 12), w:rn(7, 15) * (rn() < .5 ? -1 : 1), a:rn(0, 6.3), va:rn(-2, 2.6), m:[0, 1, 2, 0, 1, 2, 3, 2, 4][Math.floor(rn(0, 9))], b:[0, 1, 1, 2][Math.floor(rn(0, 4))]}); } });
+  return s => { x.clearRect(0, 0, W, H); y.clearRect(0, 0, W, H); for (const p of M){ const t = s - p.t0; if (t < 0) continue; const X = (p.x + p.v * t * (.86 + .14 * Math.sin(p.p + t * 1.7))) * W; if (X > W + p.s) continue; const c = p.z ? x : y, Y = (p.y + p.d * t + p.h * Math.sin(p.p + p.q * t)) * H, f = ((Math.floor(p.f + p.w * t) % 12) + 12) % 12, row = p.z > 2 ? 5 + p.b : p.m; c.save(); c.translate(X, Y); c.rotate(p.a + p.va * t); c.drawImage(sp, f * 160, row * 160, 160, 160, -p.s * .65, -p.s * .65, p.s * 1.3, p.s * 1.3); c.restore(); } return bc; }; }
+function sky(){ const x = layer(), bc = document.createElement('canvas'); bc.width = phone ? 1024 : 2048; bc.height = 1024; const y = bc.getContext('2d'), kx = bc.width / W, ky = 1024 / H, U0 = Math.min(H * .60, W * .92), G = [255, 184, 58], G2 = [255, 118, 22];
+  const ball = (t, bx, by, r, n, a, b, o = {}) => ({t, x:bx, y:by, r:r * U0, a, b, life:o.life || 1.35, g:o.g || .20, f:o.f || 1, tr:o.tr || .16, p:Array.from({length:Math.round(n * (phone ? .6 : 1))}, () => { const z = rn(-1, 1), h = rn(0, 6.2832), q = Math.sqrt(1 - z * z), v = o.shell ? rn(.90, 1.04) : rn(.45, 1.08); return [Math.cos(h) * q * v, Math.sin(h) * q * v, rn(.72, 1), rn(0, 6.3)]; })});
+  const cy0 = phone ? .46 : .455, B = [ball(1.0, .5, cy0 - .03, 1.34, 420, G, G2, {life:2.4, g:.34, tr:.30, f:1.25}), ball(1.02, .5, cy0 - .03, .98, 120, [255, 230, 170], G, {life:1.0, shell:1, tr:.10}), ball(1.52, phone ? .22 : .19, .27, .62, 190, [255, 42, 140], [236, 14, 110], {shell:1}), ball(1.78, phone ? .80 : .81, .24, .68, 210, [255, 120, 20], [246, 62, 8]), ball(2.08, phone ? .16 : .27, phone ? .74 : .70, .50, 150, [150, 70, 255], [112, 40, 246], {shell:1}), ball(2.28, phone ? .84 : .745, phone ? .68 : .62, .58, 170, [255, 200, 30], [255, 136, 12])];
+  const stars = Array.from({length:phone ? 45 : 90}, () => [rn(), rn(0, .8), rn(.4, 1.2), rn(0, 6)]), tail = Array.from({length:70}, () => [rn(0, 1), rn(-1, 1), rn(.25, .6), rn(.5, 1)]), rain = Array.from({length:phone ? 40 : 84}, () => ({t:rn(1.35, 2.7), x:.5 + rn(-1, 1) * rn(.1, .5), y:rn(.12, .5), v:rn(.10, .22), l:rn(1.1, 2.1), r:rn(.8, 2), s:rn(0, 6), d:rn(-.03, .03)}));
+  // where a spark is, a moment after the burst: thrown out fast, slowed by the air, then pulled down
+  const at = (b, p, t, out) => { const e = (1 - Math.exp(-4.3 * t)) * b.r; out[0] = b.x * W + p[0] * e; out[1] = b.y * H + p[1] * e + b.g * H * t * t * .55 * (.4 + .6 * p[2]); return out; };
+  const c = [0, 0], d = [0, 0], col = (a, b, k, o) => `rgba(${mix(a[0], b[0], k) | 0},${mix(a[1], b[1], k) | 0},${mix(a[2], b[2], k) | 0},${o})`, rp = u => [W * (.5 + .010 * Math.sin(u * 9)), H * mix(1.08, cy0 - .03, 1 - Math.pow(1 - u, 1.7))];
+  return s => { y.setTransform(1, 0, 0, 1, 0, 0); y.globalCompositeOperation = 'source-over'; y.fillStyle = '#000'; y.fillRect(0, 0, bc.width, 1024); y.setTransform(kx, 0, 0, ky, 0, 0); y.globalCompositeOperation = 'lighter'; y.lineCap = 'round'; const lc = [0, 0, 0];
+    const so = sm(0, .5, s) * (1 - sm(2.6, 3.4, s)); for (const [a, b, r, p] of stars){ y.fillStyle = `rgba(205,196,255,${so * (.35 + .3 * Math.sin(s * 3 + p))})`; y.beginPath(); y.arc(a * W, b * H, r, 0, 6.3); y.fill(); }
+    // the rocket
+    const u = (s - .16) / .84; if (u > 0 && s < 1.5){ const ru = Math.min(1, u), [rx, ry] = rp(ru), fade = 1 - sm(1.0, 1.4, s); for (const [k, j, l, z] of tail){ const born = k * .84 + .16, t = s - born; if (t < 0 || t > l) continue; const [px, py] = rp(k), o = (1 - t / l) * fade; y.fillStyle = `rgba(255,${190 * z | 0},${90 * z | 0},${o * .9})`; y.beginPath(); y.arc(px + j * t * H * .035, py + t * t * H * .10, 1.6 * z + .4, 0, 6.3); y.fill(); }
+      if (u < 1){ const g = y.createLinearGradient(rx, ry, rx, ry + H * .17); g.addColorStop(0, 'rgba(255,238,200,.95)'); g.addColorStop(.25, 'rgba(255,176,80,.6)'); g.addColorStop(1, 'rgba(255,110,30,0)'); y.strokeStyle = g; y.lineWidth = 3.2; y.beginPath(); for (let i = 0; i <= 8; i++){ const [px, py] = rp(Math.max(0, ru - i * .018)); i ? y.lineTo(px, py) : y.moveTo(px, py); } y.stroke(); const h = y.createRadialGradient(rx, ry, 0, rx, ry, H * .055); h.addColorStop(0, 'rgba(255,244,214,1)'); h.addColorStop(.2, 'rgba(255,190,100,.55)'); h.addColorStop(1, 'rgba(255,120,40,0)'); y.fillStyle = h; y.fillRect(rx - H * .06, ry - H * .06, H * .12, H * .12); } }
+    // the fireworks: every burst is a handful of long strokes, so it stays light
+    const out = 1 - sm(3.3, 4.1, s); for (const b of B){ const t = s - b.t; if (t < 0 || t > b.life * 1.15) continue; const e = Math.exp(-t * 5.5), e2 = Math.exp(-t * 1.6), k = Math.min(1, t / (b.life * .7)), X = b.x * W, Y = b.y * H;
+      lc[0] += b.a[0] / 255 * (e * 1.0 + e2 * .42) * b.f * (b.r / U0) ** .5; lc[1] += b.a[1] / 255 * (e * 1.0 + e2 * .42) * b.f * (b.r / U0) ** .5; lc[2] += b.a[2] / 255 * (e * 1.0 + e2 * .42) * b.f * (b.r / U0) ** .5;
+      const R = b.r * 1.7, g = y.createRadialGradient(X, Y, 0, X, Y, R); g.addColorStop(0, col(b.a, [255, 255, 255], .45 * e, Math.min(1, .16 * e2 + .85 * e) * out)); g.addColorStop(.35, col(b.a, b.b, .4, (.10 * e2 + .30 * e) * out)); g.addColorStop(1, col(b.b, b.b, 0, 0)); y.fillStyle = g; y.fillRect(X - R, Y - R, R * 2, R * 2);
+      const S = 5, L = b.tr * Math.min(1, t * 5); for (let i = 0; i < S; i++){ const o = (1 - i / S) ** 1.5 * out * Math.pow(Math.max(0, 1 - t / b.life), .75); if (o < .01) continue; y.strokeStyle = col(i ? b.a : mix3(b.a, .30 * (1 - k) ** 2), b.b, Math.min(1, k * .8 + i / S * .4), o); y.lineWidth = (i ? 2.3 - i * .28 : 2.9) * (b.r > U0 * .8 ? 1.15 : 1); y.beginPath(); for (const p of b.p){ if (t > b.life * p[2]) continue; at(b, p, Math.max(0, t - L * i / S), c); at(b, p, Math.max(0, t - L * (i + 1) / S), d); y.moveTo(c[0], c[1]); y.lineTo(d[0], d[1]); } y.stroke(); }
+      y.fillStyle = col([255, 246, 224], b.a, Math.min(1, .35 + k * 1.2), .95 * out * (1 - k * .35)); y.beginPath(); for (const p of b.p){ const q = t / (b.life * p[2]); if (q > 1.1) continue; if (q > .55 && Math.sin(s * 46 + p[3] * 9) < .15) continue; at(b, p, t, c); const r = (q > .55 ? 2.3 : 1.7) * (b.r > U0 * .8 ? 1.15 : 1); y.moveTo(c[0] + r, c[1]); y.arc(c[0], c[1], r, 0, 6.3); } y.fill(); }
+    // golden sparks drifting down in front of the box
+    x.clearRect(0, 0, W, H); x.globalCompositeOperation = 'lighter'; for (const e of rain){ const t = s - e.t; if (t < 0 || t > e.l) continue; const o = Math.sin(t / e.l * 3.1416) * (.6 + .4 * Math.sin(s * 24 + e.s)) * out, X = (e.x + e.d * t + Math.sin(e.s + t * 2) * .006) * W, Y = (e.y + e.v * t) * H; if (o <= 0) continue; x.fillStyle = `rgba(255,${196 + 30 * Math.sin(e.s) | 0},110,${o})`; x.beginPath(); x.arc(X, Y, e.r, 0, 6.3); x.fill(); x.fillStyle = `rgba(255,140,40,${.17 * o})`; x.beginPath(); x.arc(X, Y, e.r * 4.5, 0, 6.3); x.fill(); } x.globalCompositeOperation = 'source-over';
+    return [bc, lc]; }; }
+const mix3 = (a, k) => a.map(v => v + (255 - v) * k);
+Promise.all([lim(pic.decode(), 3500), obj === 'sky' || key === 'plain' ? 1 : obj ? lim(sp.decode(), 3000) : lim(new Promise((r, j) => { vd.oncanplaythrough = r; vd.onerror = j; vd.load(); }), 3000)]).then(([a, v]) => {
+  if (over || !a){ done(); return bg(performance.now()); }
+  let good = false;
+  try { // the picture is copied into a square of plain pixels first: some graphics chips cut or stretch odd-sized pictures when they are loaded directly
+    const N = Math.min(phone ? 1024 : 2048, gl.getParameter(3379)), c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d', {willReadFrequently:true}); x.drawImage(pic, 0, 0, N, N); const d = x.getImageData(0, 0, N, N).data, px = new Uint8Array(d.length);
+    for (let i = 0; i < d.length; i += 4){ const a = d[i + 3]; if (a === 255){ px[i] = d[i]; px[i + 1] = d[i + 1]; px[i + 2] = d[i + 2]; } else if (a){ px[i] = d[i] * a / 255; px[i + 1] = d[i + 1] * a / 255; px[i + 2] = d[i + 2] * a / 255; } px[i + 3] = a; }
+    gl.activeTexture(33984); gl.pixelStorei(37441, false); gl.pixelStorei(3317, 1); gl.texImage2D(3553, 0, 6408, N, N, 0, 6408, 5121, px);
+    // check: draw it once, small, and compare with the real picture. If it is not the same, the page simply opens without the reveal
+    const Q = 256; u('fl', .0001); u('gw', 0); u('bi', 0); u('am', 1); u('pk', 1); u('gt', 0); u('bw', 1); u('bx', 0); gl.uniform4f(U.B, 0, 0, Q / K, Q / K); gl.uniform4f(U.M, -9e3, -9e3, 1, 1); draw(); const got = new Uint8Array(Q * Q * 4); gl.readPixels(0, cv.height - Q, Q, Q, 6408, 5121, got);
+    const t = document.createElement('canvas'); t.width = t.height = Q; const y = t.getContext('2d'); y.imageSmoothingQuality = 'high'; y.fillStyle = '#0b0b0d'; y.fillRect(0, 0, Q, Q); y.drawImage(c, 0, 0, Q, Q); const want = y.getImageData(0, 0, Q, Q).data; let df = 0;
+    for (let J = 0; J < Q; J += 16) for (let I = 0; I < Q; I += 16) for (let k = 0; k < 3; k++){ let e = 0; for (let j = J; j < J + 16; j++) for (let i = I; i < I + 16; i++) e += got[((Q - 1 - j) * Q + i) * 4 + k] - want[(j * Q + i) * 4 + k]; df += Math.abs(e) / 256; } df /= 768; good = df < 9; u('pk', 0); draw();
+  } catch (e) {} if (!good) { done(); return bg(performance.now()); }
+  const vc = document.createElement('canvas'); vc.width = 1024; vc.height = 512; const vx = vc.getContext('2d');
+  if (obj){ // drawn objects: makhana, or lamps and sparks
+    if (!v){ done(); return bg(performance.now()); }
+    const cm = key === 'calm', mk = cm || key === 'makhana', act = cm ? wind() : mk ? toss() : sky(); let b = box.getBoundingClientRect(); const nr = pic.naturalWidth / pic.naturalHeight, pw = Math.min(b.width, b.height * nr), ph = pw / nr, z0 = phone ? 1.1 : mk ? 1.26 : 1.0; let T0 = 0, st = 0; u('md', mk ? 2 : 3);
+    gl.activeTexture(33985); gl.pixelStorei(37441, true); const E = cm ? .55 : mk ? .1 : .85, stop = t => { gl.pixelStorei(37441, false); u('md', 0); done(); bg(t); };
+    requestAnimationFrame(function run(now){ T0 = T0 || now; const s = (now - T0) / 1000; if (over) return stop(Math.min(now, T0 + (1.7 + E) * 1000));
+      b = box.getBoundingClientRect(); const cx = b.left + b.width / 2, cy = b.top + b.height / 2; let X, Y, w, h, mv; if (cm){ mv = sm(2.45, 3.6, s); const k = mix((phone ? 1.06 : 1.16) * mix(1.07, 1, 1 - Math.pow(1 - cl((s - .8) / 1.6), 3)), 1, mv); w = pw * k; h = ph * k; X = mix(W / 2, cx, mv); Y = mix(H * .5, cy, mv); }
+      else if (mk){ mv = sm(2.05, 2.95, s); const q = Math.max(0, s - .58), sp1 = q > 0 ? 1 - Math.exp(-5.2 * q) * Math.cos(9.5 * q) : 0, sq = q > 0 ? Math.exp(-4.6 * q) * Math.sin(9.5 * q) * .13 : 0, q2 = Math.max(0, s - 2.86), s2 = q2 > 0 ? Math.exp(-7 * q2) * Math.sin(17 * q2) * .045 * (1 - sm(3.3, 3.5, s)) : 0, k = mix(z0, 1, mv); w = pw * k * (1 - sq + s2); h = ph * k * (1 + sq - s2); X = mix(W / 2, cx, mv); Y = mix(H * .5, cy, mv) + (1 - sp1) * H * 1.02 - Math.sin(mv * 3.1416) * H * .07 + (ph * k - h) / 2; }
+      else { mv = sm(2.75, 3.85, s); const q = Math.max(0, s - 1.0), pop = 1 - Math.exp(-5.5 * q) * Math.cos(8 * q) * .16, k = mix(1.0 * pop * mix(1, 1.05, sm(1.0, 2.8, s)), 1, mv); w = pw * k; h = ph * k; X = mix(W / 2, cx, mv); Y = mix(H * (phone ? .46 : .485), cy, mv); }
+      gl.uniform4f(U.B, X - w / 2, Y - h / 2, w, h); gl.uniform4f(U.M, 0, 0, W, H); const a = mk ? act(cm ? s + .26 : s) : act(s, X, Y, h), cv2 = mk ? a : a[0]; try { gl.texImage2D(3553, 0, 6408, 6408, 5121, cv2); } catch (e) {}
+      u('T', A0 / .34 + s - 1.7 - E); u('fl', Math.max(.0001, 1 - sm(3.0 + E * .8, 3.6 + E * .8, s))); u('bi', (mk ? sm(.05, .6, s) : .22 * sm(.0, .6, s) + .45 * sm(1.0, 1.3, s)) * (1 - sm(1.9 + E, 3.0 + E, s))); u('pk', st > 2 ? 0 : cm ? sm(.84, 1.16, s) : mk ? 1 : sm(.985, 1.03, s)); if (st > 1) st = 3; if (!mk) gl.uniform3fv(U.lc, a[1]); u('am', mk ? 1 : .22 * sm(1.0, 1.25, s) + .78 * sm(1.9, 3.1, s)); u('gw', sm(1.5 + E, 3.1 + E, s)); u('gt', 0); draw();
+      if (st < 1 && s > (cm ? 3.0 : mk ? 2.6 : 3.4)){ st = 1; root.classList.add('rv-t'); tell(); } if (st < 2 && s > 3.5 + E * .6){ st = 2; root.classList.add('rv-p'); }
+      if (s > 4.0 + E) return stop(T0 + (1.7 + E) * 1000); requestAnimationFrame(run); }); return; }
+  if (pow){ // the powder leads: the pack follows the film's own clock
+    if (!v){ done(); return bg(performance.now()); }
+    const CH = key === 'cocoa' ? 2048 : 1024; let go = 0; vc.width = 1024; vc.height = CH; u('md', key === 'cocoa' ? 1.3 : 1); let b = box.getBoundingClientRect(); const nr = pic.naturalWidth / pic.naturalHeight, pw = Math.min(b.width, b.height * nr), ph = pw / nr, z0 = phone ? 1.12 : 1.24, C = key === 'cocoa', mv0 = C ? 2.55 : 1.95, E = C ? .62 : 0, fly = C ? flakes() : null, vw = C ? Math.max(W, H * 16 / 9) * 1.05 : phone ? W * 2.2 : Math.max(W, H * 16 / 9) * 1.02, vh = phone && !C ? H * 1.04 : vw * 540 / 960; let T0 = null, st = 0;
+    const stop = t => { vd.pause(); u('md', 0); done(); bg(t); };
+    const run = now => { if (over) return stop(T0 === null ? now : Math.min(now, T0 + (1.7 + E) * 1000));
+      if (T0 === null){ if (!(vd.currentTime > 0)){ go = go || now; if (now - go > 1500) return stop(now); return requestAnimationFrame(run); } T0 = now - (vd.currentTime * 1000); }
+      b = box.getBoundingClientRect(); const cx = b.left + b.width / 2, cy = b.top + b.height / 2; const s = (now - T0) / 1000, mv = sm(mv0, mv0 + (C ? 1.3 : 1.1), s), k = mix(mix(z0 * .90, z0, 1 - Math.pow(1 - cl((s - (C ? 1.0 : .5)) / (C ? 1.9 : 1.5)), 3)), 1, mv), w = pw * k, h = ph * k, X = mix(W / 2, cx, mv) - w / 2, Y = mix(H * .5, cy, mv) - h / 2;
+      gl.uniform4f(U.B, X, Y, w, h); gl.uniform4f(U.M, W / 2 - vw / 2, H * .5 - vh / 2, vw, vh);
+      if (vd.readyState > 1){ gl.activeTexture(33985); try { vx.drawImage(vd, 0, 0, 1024, CH); gl.texImage2D(3553, 0, 6408, 6408, 5121, vc); } catch (e) {} }
+      const q = s - (C ? .75 : 0); u('T', A0 / .34 + s - 1.7 - E); u('fl', Math.max(.0001, 1 - sm(3.0 + E, 3.6 + E, s))); u('bi', sm(.25, 1.0, s) * (1 - sm(1.9 + E, 3.0 + E, s))); u('pk', st > 2 ? 0 : C ? (s > 1.2 ? 1 : 0) : sm(.58, .92, q)); if (st > 1) st = 3; u('am', C ? .55 + .45 * sm(1.7, 2.7, s) : sm(1.0, 1.9, q)); u('gw', sm(1.5 + E, 3.1 + E, s)); u('gt', 0); draw(); if (fly) fly(s, X + w / 2, w);
+      if (st < 1 && s > 2.55 + E * 1.15){ st = 1; root.classList.add('rv-t'); tell(); } if (st < 2 && s > 3.25 + E){ st = 2; root.classList.add('rv-p'); }
+      if (s > 4.0 + E) return stop(T0 + (1.7 + E) * 1000); requestAnimationFrame(run); };
+    vd.play().catch(done); return requestAnimationFrame(run); }
+  if (v && key !== 'plain') vd.play().catch(() => {});
+  let b = box.getBoundingClientRect(); const nr = pic.naturalWidth / pic.naturalHeight, pw = Math.min(b.width, b.height * nr), ph = pw / nr; let T0 = 0, st = 0;
+  requestAnimationFrame(function tick(now){ T0 = T0 || now; const s = (now - T0) / 1000;
+    if (over){ vd.pause(); return bg(now - Math.max(0, s - 2.6) * 1000); }
+    b = box.getBoundingClientRect(); const cx = b.left + b.width / 2, cy = b.top + b.height / 2; const mv = sm(2.2, 3.45, s), k = mix(mix(1.0, 1.09, sm(-.4, 2.7, s)), 1, mv), w = pw * k, h = ph * k, px = mix(W / 2, cx, mv), y = mix(H * (phone ? .5 : .485), cy, mv), X = px - w / 2, Y = y - h / 2, vw = w * (phone ? 2.0 : 2.05), vh = vw * 540 / 960;
+    gl.uniform4f(U.B, X, Y, w, h); gl.uniform4f(U.M, px - vw / 2, Y + h * .84 - vh * .735, vw, vh);
+    if (v && key !== 'plain' && vd.readyState > 1){ gl.activeTexture(33985); try { vx.drawImage(vd, 0, 0, 1024, 512); gl.texImage2D(3553, 0, 6408, 6408, 5121, vc); } catch (e) {} }
+    const out = sm(2.45, 3.7, s); u('T', s < 2.6 ? A0 / .34 - 2.6 + s : A0 / .34 + s - 2.6); u('fl', Math.max(.0001, sm(0, .5, s) * (1 - out))); u('pk', st > 2 ? 0 : 1); if (st > 1) st = 3; u('bi', sm(.2, .75, s) * (1 - sm(2.15, 3.0, s))); u('bw', mix(1, 2.4, sm(2.0, 3.0, s)));
+    u('bx', mix(px - pw * (phone ? .75 : .85), px + pw * .66, mix(cl((s - .15) / 2.35), sm(.1, 2.6, s), .5))); u('am', .42 * sm(1.0, 2.2, s) + .58 * sm(2.0, 3.05, s)); u('gw', sm(2.05, 3.8, s)); u('gt', cl((s - 2.35) / .95)); draw();
+    if (st < 1 && s > 2.98){ st = 1; root.classList.add('rv-t'); tell(); } if (st < 2 && s > 3.75){ st = 2; root.classList.add('rv-p'); }
+    if (s > 4.4){ vd.pause(); done(); return bg(now - (s - 2.6) * 1000); } requestAnimationFrame(tick); });
+});
+})();
+</script>
+<script id="sd-calm">
+(() => { const c = document.getElementById('cmp'); if (!c) return; const h = c.querySelector('.cmp-h'), o = c.querySelector('.cmp-t.o'), n = c.querySelector('.cmp-t.n'); let v = 50, held = false, used = false, raf = 0;
+const set = k => { v = Math.min(100, Math.max(0, k)); c.style.setProperty('--x', v + '%'); h.setAttribute('aria-valuenow', Math.round(v)); o.style.opacity = v < 16 ? 0 : 1; n.style.opacity = v > 84 ? 0 : 1; };
+const at = e => { const r = c.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); };
+c.addEventListener('pointerdown', e => { if (e.button) return; used = true; cancelAnimationFrame(raf); held = true; try { c.setPointerCapture(e.pointerId); } catch (_) {} if (e.pointerType === 'mouse' || e.target.closest('.cmp-h')) at(e); });
+c.addEventListener('pointermove', e => { if (held) at(e); }); ['pointerup', 'pointercancel'].forEach(t => c.addEventListener(t, () => { held = false; }));
+h.addEventListener('keydown', e => { const d = {ArrowLeft:-4, ArrowDown:-4, ArrowRight:4, ArrowUp:4}[e.key]; if (d){ e.preventDefault(); used = true; cancelAnimationFrame(raf); set(v + d); } });
+if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;   // the first time it is seen, it slides across once to show what it does
+const io = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; io.disconnect(); let t0 = 0; const K = [[0, 50], [.9, 82], [2.1, 20], [3, 50]]; raf = requestAnimationFrame(function run(t){ if (used) return; t0 = t0 || t; const s = (t - t0) / 1000 - .35; if (s < 0){ raf = requestAnimationFrame(run); return; } const i = K.findIndex(k => k[0] > s); if (i < 0) return set(50); const [a, p] = K[i - 1], [b, q] = K[i], u = (s - a) / (b - a); set(p + (q - p) * u * u * (3 - 2 * u)); raf = requestAnimationFrame(run); }); }, {threshold:.55}); io.observe(c); })();
+</script>
+<script id="sd-five">
+/* headings: centred by what the eye sees (the letters themselves), not by their boxes */
+(() => { const root = document.documentElement, still = matchMedia('(prefers-reduced-motion:reduce)').matches, X = document.createElement('canvas').getContext('2d');
+const ink = el => { const c = getComputedStyle(el), t = el.textContent.replace(/\s+/g, ' ').trim(); if (!t) return null; X.font = `${c.fontWeight} ${c.fontSize} ${c.fontFamily}`; if ('fontKerning' in X) X.fontKerning = 'normal'; const a = X.measureText(t[0]), z = X.measureText(t[t.length - 1]); const o = {l:-a.actualBoundingBoxLeft, r:z.width - z.actualBoundingBoxRight, s:parseFloat(c.letterSpacing) || 0}; if (!el.matches('.tx-head:not(.ph-head) .tx-big')) return o;
+  const S = 100, k = parseFloat(c.fontSize) / S, seen = (ch, adv) => { const v = document.createElement('canvas'); v.width = 200; v.height = 160; const q = v.getContext('2d'); q.font = `${c.fontWeight} ${S}px ${c.fontFamily}`; q.fillText(ch, 40, 120); const d = q.getImageData(0, 0, 200, 100).data; let x0 = 200, x1 = 0; for (let y = 0; y < 100; y++) for (let x = 0; x < 200; x++) if (d[(y * 200 + x) * 4 + 3] > 120){ if (x < x0) x0 = x; if (x > x1) x1 = x; } return x1 ? [(x0 - 40) * k, adv - (x1 + 1 - 40) * k] : null; };   // the foot of the big word fades away, so the bright part above it counts for half
+  const A = seen(t[0], a.width), Z = seen(t[t.length - 1], z.width); if (A) o.l = (o.l + A[0]) / 2; if (Z) o.r = (o.r + Z[1]) / 2; return o; };
+const span = el => { const w = document.createTreeWalker(el, 4), n = []; let q; while ((q = w.nextNode())) if (q.data.trim()) n.push(q); if (!n.length) return null; const R = document.createRange(), a = n[0], z = n[n.length - 1], i = a.data.search(/\S/), k = z.data.trimEnd().length; R.setStart(a, i); R.setEnd(a, i + 1); const A = R.getBoundingClientRect(); R.setStart(z, k - 1); R.setEnd(z, k); const B = R.getBoundingClientRect(); return [A.left, B.right, A.top, B.top]; };
+const fix = () => { const phone = innerWidth <= 860, mid = document.documentElement.clientWidth / 2; document.querySelectorAll('.tx-head').forEach(h => { const hero = h.classList.contains('ph-head'); h.querySelectorAll('.tx-big,.tx-sub').forEach(e => {
+  e.style.translate = ''; e.style.marginLeft = ''; if (hero && !phone) return; const was = [...e.querySelectorAll('i')].concat(e).map(n => [n, n.style.cssText]); was.forEach(([n]) => { n.style.setProperty('transition', 'none', 'important'); n.style.setProperty('transform', 'none', 'important'); n.style.setProperty('animation', 'none', 'important'); });
+  const b = span(e), k = ink(e); was.forEach(([n, s]) => { n.style.cssText = s; }); if (!b || !k || Math.abs(b[2] - b[3]) > 4) return; const l = b[0] + k.l, r = b[1] - k.s - k.r, big = !hero && e.classList.contains('tx-big'), d = mid - (l + r) / 2 + (big ? parseFloat(getComputedStyle(e).fontSize) * (/y$/.test(e.textContent.trim()) ? .026 : .011) : 0); if (Math.abs(d) < 60) e.style.translate = `${d.toFixed(2)}px 0`; }); }); };
+let w = 0; const run = () => { if (innerWidth !== w){ w = innerWidth; fix(); } }; (document.fonts && document.fonts.ready || Promise.resolve()).then(() => { fix(); w = innerWidth; }); addEventListener('load', fix); addEventListener('resize', run);
+
+/* process pictures: laid down one after another, like sheets on a table */
+const once = (el, t, f) => { const o = new IntersectionObserver(es => { if (es[0].isIntersecting){ o.disconnect(); f(); } }, {threshold:t}); o.observe(el); };
+const pr = document.querySelector('.pr'); if (pr && !still){ pr.classList.add('lay'); const row = pr.querySelector('.pr-row'), it = [...row.children], T = [-7, 6, -5, 8, -6, 5, -8, 6]; it.forEach((f, i) => f.style.setProperty('--t', T[i % 8] + 'deg'));
+  if (innerWidth <= 860) once(row, .3, () => it.forEach((f, i) => { f.style.setProperty('--d', Math.min(i, 3) * .16 + 's'); f.classList.add('on'); }));
+  else { let q = 0, at = 0; const o = new IntersectionObserver(es => es.filter(e => e.isIntersecting).sort((a, b) => it.indexOf(a.target) - it.indexOf(b.target)).forEach(e => { o.unobserve(e.target); const n = performance.now(); at = Math.max(n, at + 190); e.target.style.setProperty('--d', ((at - n) / 1000).toFixed(2) + 's'); e.target.classList.add('on'); }), {threshold:.25}); it.forEach(f => o.observe(f)); } }
+
+/* why it is better: a stack that spreads into four cards */
+const why = document.querySelector('.why'); if (why && !still){ why.classList.add('go'); const h = why.querySelector('h3'), ol = why.querySelector('ol'), li = [...ol.children], last = why.querySelector('.last');
+  const cut = (el, tag) => { let n = 0; const walk = p => [...p.childNodes].forEach(c => { if (c.nodeType === 3){ const f = document.createDocumentFragment(); c.data.split(/(\s+)/).forEach(t => { if (!t.trim()) return f.append(t); const s = document.createElement(tag); s.textContent = t; s.style.setProperty('--i', n++); f.append(s); }); c.replaceWith(f); } else walk(c); }); walk(el); return n; };
+  cut(h, 'i'); const N = last ? cut(last, 'u') : 0, W = last ? [...last.querySelectorAll('u')] : []; once(h, .8, () => h.classList.add('on'));
+  const place = () => { if (innerWidth <= 860 || ol.classList.contains('on')) return; const c = [ol.offsetWidth / 2, ol.offsetHeight / 2]; li.forEach((e, i) => { e.style.setProperty('--x', c[0] - e.offsetLeft - e.offsetWidth / 2 + 'px'); e.style.setProperty('--y', c[1] - e.offsetTop - e.offsetHeight / 2 + 'px'); e.style.setProperty('--r', [-5, 3, -2, 5][i] + 'deg'); }); };
+  place(); addEventListener('resize', place); if (innerWidth <= 860) li.forEach(e => once(e, .3, () => e.classList.add('on'))); else once(ol, .35, () => { place(); ol.classList.add('on'); li.forEach(e => e.classList.add('on')); });
+  let tk = 0; const lit = () => { tk = 0; if (!last) return; const r = last.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight * .90 - r.top) / (innerHeight * .34 + r.height))); W.forEach((u, i) => u.classList.toggle('on', i < p * N)); }; addEventListener('scroll', () => { tk = tk || requestAnimationFrame(lit); }, {passive:true}); lit(); }
 })();
 </script>
 </body></html>

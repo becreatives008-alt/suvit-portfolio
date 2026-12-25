@@ -71,7 +71,7 @@ h1 .w{display:inline-block}
 .count{font-weight:600;font-size:14px;color:var(--ink2);white-space:nowrap}
 
 /* the library grid */
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1440px;margin:18px auto 0;padding:0 44px 120px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1440px;margin:18px auto 0;padding:0 44px 120px}
 .tile{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#1c1c1e;cursor:pointer;isolation:isolate;outline:none;transform:translateZ(0)}
 .tile img,.tile .cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .tile:hover img,.tile:hover .cv,.tile:focus-visible img{transform:scale(1.045)}
@@ -93,13 +93,19 @@ h1 .w{display:inline-block}
 .tile.was{box-shadow:0 0 0 3px var(--red);transition:box-shadow .6s ease}
 .tile{transition:box-shadow .9s ease}
 
+/* half-width covers fill the rows, so the last row is never left short */
+.grid{grid-template-columns:repeat(6,1fr)}.tile{grid-column:span 2}.tile.hf{grid-column:span 3;aspect-ratio:1/1}
+.grid.has{padding-bottom:40px}
+.ch{max-width:1440px;margin:0 auto;padding:24px 44px 120px}.ch[hidden],.grid[hidden]{display:none!important}
+.ch .grid{padding:0;margin:0 auto}
+@media (min-width:761px){.ch.one .tile{grid-column:1/-1;aspect-ratio:16/7}}
+.ch.solo{padding-top:18px}
 /* the cover that grows to fill the screen when a project is opened */
 .zoom{position:fixed;z-index:100;overflow:hidden;border-radius:18px;pointer-events:none;background:#000}
 .zoom img,.zoom .cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .toast{position:fixed;z-index:120;left:50%;bottom:34px;translate:-50% 20px;padding:14px 20px;border-radius:14px;background:#1c1c1e;color:var(--ink);font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s,translate .3s;box-shadow:0 20px 40px -10px rgba(0,0,0,.6)}
 .toast.on{opacity:1;translate:-50% 0}
 
-@media (max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){
   .hd{padding:100px 20px 0}
   .pn{padding:0 20px;height:68px}
@@ -112,6 +118,7 @@ h1 .w{display:inline-block}
   .seg button{padding:8px 14px;font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:760px){.tile{grid-column:auto}.tile.hf{grid-column:1/-1}.grid.has{padding-bottom:20px}.ch{padding:14px 20px 90px}.ch.solo{padding-top:18px}}
 </style>
 <style id="sd-noscrollbar">html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}</style></head>
 <body>
@@ -127,13 +134,16 @@ h1 .w{display:inline-block}
   <section class="hd">
     <div class="eyebrow">Suvit Dashora · Portfolio</div>
     <h1><span class="ln"><span class="w">All</span> <span class="w red">Projects.</span></span></h1>
-    <p class="sub">Every project, in one library. Tap any cover to open it.</p>
+    <p class="sub">Open any cover to see the story behind the pack.</p>
   </section>
   <div class="bar">
     <div class="seg" id="seg" role="group" aria-label="Filter projects"><span class="pill" id="pill"></span></div>
     <div class="count" id="count"></div>
   </div>
   <section class="grid" id="grid" aria-label="Projects"></section>
+  <section class="ch" id="ch" aria-label="Design challenges" hidden>
+    <div class="grid" id="chg"></div>
+  </section>
 </main>
 <div class="toast" id="toast" role="status"></div>
 
@@ -144,29 +154,39 @@ var SDA = window.SD || {}, PROJECTS = SDA.projects || [], TAGS = SDA.tags || [];
   var g = window.gsap, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var grid = document.getElementById('grid'), seg = document.getElementById('seg'), pill = document.getElementById('pill'), count = document.getElementById('count'), toast = document.getElementById('toast'), pn = document.getElementById('pn');
   var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
-  var cover = function(p, k){ return p.thumb ? '<img src="'+esc(p.thumb)+'" alt="'+esc(p.alt || '')+'" draggable="false">' : '<span class="cv c'+(k % 6)+'">'+esc((p.title || '?').trim()[0])+'</span>'; };
-  grid.innerHTML = PROJECTS.map(function(p, i){
-    var tags = p.tags || [];
+  var cover = function(p, k){ return p.thumb ? (p.wide && nCh === 1 ? '<picture><source media="(min-width:761px)" srcset="'+esc(p.wide)+'">' : '')+'<img src="'+esc(p.thumb)+'"'+(p.small ? ' srcset="'+esc(p.small)+' 480w, '+esc(p.thumb)+' 900w" sizes="(max-width:760px) 92vw, 50vw"' : '')+(k > 2 ? ' loading="lazy"' : '')+' decoding="async" alt="'+esc(p.alt || '')+'" draggable="false">'+(p.wide && nCh === 1 ? '</picture>' : '') : '<span class="cv c'+(k % 6)+'">'+esc((p.title || '?').trim()[0])+'</span>'; };
+  var CH = 'Design Challenges', ch = document.getElementById('ch'), chg = document.getElementById('chg');
+  var tile = function(p, i){
+    var tags = p.challenge ? [CH] : p.tags || [];
     return '<a class="tile" href="'+esc(p.url || '#')+'" data-i="'+i+'" data-tags="'+esc(tags.join('|'))+'" aria-label="'+esc(p.title)+'">'+cover(p, i)+
-      (p.featured ? '<span class="tag on">On the iPad</span>' : '')+
-      '<span class="meta"><b>'+esc(p.title)+'</b>'+(tags.length ? '<span>'+esc(tags.join(' · '))+'</span>' : '')+'</span></a>';
-  }).join('');
-  var tiles = [].slice.call(grid.children);
+      '<span class="meta"><b>'+esc(p.title)+'</b>'+(tags.length ? (p.challenge ? '' : '<span>'+esc(tags.join(' · '))+'</span>') : '')+'</span></a>';
+  };
+  PROJECTS = PROJECTS.filter(function(p){ return !p.challenge; }).concat(PROJECTS.filter(function(p){ return p.challenge; }));   // design challenges have their own part, below the packaging projects
+  var nCh = PROJECTS.filter(function(p){ return p.challenge; }).length;
+  grid.innerHTML = chg.innerHTML = '';
+  PROJECTS.forEach(function(p, i){ (p.challenge ? chg : grid).insertAdjacentHTML('beforeend', tile(p, i)); });
+  ch.hidden = !nCh; ch.classList.toggle('one', nCh === 1); grid.classList.toggle('has', !!nCh);
+  var tiles = [].slice.call(grid.children).concat([].slice.call(chg.children));
 
   /* filters: All = every project; a tag shows only the projects that have that tag */
+  if (nCh) TAGS = TAGS.concat(CH);
   var names = ['All'].concat(TAGS);
+  if (TAGS.length < 2) seg.style.display = 'none';   // one type only: nothing to filter
+  /* rows stay full: 3 in a row, and where the count does not divide by 3 the first covers go two in a row (phones: 2 in a row, the first one alone if odd) */
+  function fit(vis){ var ph = matchMedia('(max-width:760px)').matches; tiles.forEach(function(t){ t.classList.remove('hf'); }); [grid, chg].forEach(function(gr){ var v = vis.filter(function(t){ return t.parentNode === gr; }), n = v.length, k = ph ? n % 2 : n === 2 ? 2 : n < 3 ? 0 : [0, 4, 2][n % 3]; v.slice(0, k).forEach(function(t){ t.classList.add('hf'); }); }); }
+  addEventListener('resize', function(){ fit(tiles.filter(function(t){ return !t.classList.contains('hide'); })); });
   seg.insertAdjacentHTML('beforeend', names.map(function(c, i){ return '<button type="button" aria-pressed="'+(i ? 'false' : 'true')+'">'+esc(c)+'</button>'; }).join(''));
   var btns = [].slice.call(seg.querySelectorAll('button'));
   function movePill(b){ if (b){ pill.style.left = b.offsetLeft + 'px'; pill.style.width = b.offsetWidth + 'px'; } }
-  function setCount(n){ count.textContent = n + (n === 1 ? ' project' : ' projects'); }
+  function setCount(vis){ var c = vis.filter(function(t){ return t.parentNode === chg; }).length, n = vis.length - c, o = []; if (n) o.push(n + (n === 1 ? ' project' : ' projects')); if (c) o.push(c + (c === 1 ? ' challenge' : ' challenges')); count.textContent = o.join(' · '); }
   function filter(c){
     var vis = tiles.filter(function(t){ return c === 'All' || t.dataset.tags.split('|').indexOf(c) > -1; });
     tiles.forEach(function(t){ t.classList.toggle('hide', vis.indexOf(t) < 0); });
-    setCount(vis.length);
+    setCount(vis); fit(vis); grid.hidden = c === CH; ch.hidden = !nCh || (c !== 'All' && c !== CH); ch.classList.toggle('solo', c === CH);
     if (g && !reduce && vis.length) g.fromTo(vis, {opacity:0, y:18, scale:.97}, {opacity:1, y:0, scale:1, duration:.5, ease:'power3.out', stagger:.04});
   }
   btns.forEach(function(b, k){ b.addEventListener('click', function(){ btns.forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); movePill(b); filter(names[k]); }); });
-  setCount(tiles.length);
+  setCount(tiles); fit(tiles);
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function(){ movePill(btns[0]); });
   addEventListener('resize', function(){ movePill(btns.filter(function(b){ return b.getAttribute('aria-pressed') === 'true'; })[0]); });
 
@@ -195,7 +215,7 @@ var SDA = window.SD || {}, PROJECTS = SDA.projects || [], TAGS = SDA.tags || [];
   /* open a project: the cover gives a small press, the page fades to black, then the project page opens */
   var busy = false;
   function say(tx){ toast.textContent = tx; toast.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(function(){ toast.classList.remove('on'); }, 2600); }
-  grid.addEventListener('click', function(e){
+  document.querySelector('main').addEventListener('click', function(e){
     var t = e.target.closest('.tile'); if (!t) return;
     e.preventDefault(); if (busy) return;
     var i = +t.dataset.i, p = PROJECTS[i];
@@ -220,10 +240,15 @@ var SDA = window.SD || {}, PROJECTS = SDA.projects || [], TAGS = SDA.tags || [];
 <script id="sd-guard">
 /* Light protection for this site. It stops casual copying; it can't stop a determined person (nothing on the web can). */
 (function(){
-  var ALLOWED = ['localhost','127.0.0.1','suvit-portfolio.be-creatives008.workers.dev'];   // add the real domain here when it is bought, e.g. 'suvitdashora.com'
+  var ALLOWED = ['localhost','127.0.0.1','suvitdesign.com','suvit-portfolio.be-creatives008.workers.dev'];   // add the real domain here when it is bought, e.g. 'suvitdashora.com'
   var h = location.hostname.toLowerCase();
   var ok = ALLOWED.some(function(a){ return h === a || h.slice(-(a.length + 1)) === '.' + a; }) || /\.be-creatives008\.workers\.dev$/.test(h);
-  if (!ok){ document.documentElement.innerHTML = '<body style="margin:0;display:grid;place-items:center;min-height:100vh;font:16px system-ui;color:#555">This is an unauthorised copy of a site by Suvit Dashora.</body>'; return; }
+  if (!ok){
+    try { // a copy on another address writes to Suvit once per browser: only the address of that page and the time, nothing about the visitor
+      if (h && !/^[\d.]+$|(^|\.)(translate\.goog|googleusercontent\.com|archive\.(org|ph|today|is)|bing\.com)$/.test(h) && !localStorage.getItem('sd-c')){ localStorage.setItem('sd-c', '1');
+        fetch('https://api.web3forms.com/submit', {method:'POST', keepalive:true, headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify({access_key:'e2d48e48-cfbf-4344-9b44-e47e367c9234', subject:'Your website may have been copied: ' + h, from_name:'Website copy alert', message:'A page with the code of your portfolio opened on an address that is not yours.\n\nAddress: ' + location.href.split(/[?#]/)[0] + '\nTime: ' + new Date().toISOString() + '\n\nThe copy shows "This is an unauthorised copy" instead of your work. Open the address, take a screenshot, and send it to Claude to prepare a takedown notice.'})}).catch(function(){}); }
+    } catch(_){}
+    document.documentElement.innerHTML = '<body style="margin:0;display:grid;place-items:center;min-height:100vh;font:16px system-ui;color:#555">This is an unauthorised copy of a site by Suvit Dashora.</body>'; return; }
   /* download watermark: an invisible copy with "© Suvit Dashora" sits on top of each project picture.
      Visitors see the clean picture; "Save image" / long-press "Download image" gets the watermarked copy. */
   var WM = window.__WM || {};
@@ -244,7 +269,9 @@ var SDA = window.SD || {}, PROJECTS = SDA.projects || [], TAGS = SDA.tags || [];
       var u = wmFor(img.currentSrc || img.src); if (!u) return;
       img.__wm = 1;
       var par = img.parentElement; if (getComputedStyle(par).position === 'static') par.style.position = 'relative';
-      var sh = document.createElement('img'); sh.className = 'wm-shield'; sh.src = u; sh.alt = img.alt || ''; sh.setAttribute('aria-hidden', 'true'); sh.loading = 'lazy';
+      var sh = document.createElement('img'); sh.className = 'wm-shield'; sh.alt = '';
+      ['pointerenter','pointerdown','touchstart','contextmenu'].forEach(function(ev){ par.addEventListener(ev, function(){ if (!sh.src) sh.src = u; }, {passive:true}); });   // the watermarked copy only loads when a pointer reaches the picture
+      sh.setAttribute('aria-hidden', 'true'); sh.loading = 'lazy';
       par.appendChild(sh); fit(img, sh);
       if (window.ResizeObserver) new ResizeObserver(function(){ fit(img, sh); }).observe(img);
       img.addEventListener('load', function(){ fit(img, sh); });
@@ -253,16 +280,16 @@ var SDA = window.SD || {}, PROJECTS = SDA.projects || [], TAGS = SDA.tags || [];
     var go = function(){ scan(document); new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(n){ if (n.nodeType === 1) scan(n); }); if (m.type === 'attributes' && m.target.tagName === 'IMG'){ m.target.__wm = 0; arm(m.target); } }); }).observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:['src']}); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   }
-  var typing = function(t){ return t && t.closest && t.closest('input,textarea,[contenteditable="true"],.wm-shield'); };
+  var typing = function(t){ return t && t.closest && t.closest('input,textarea,[contenteditable="true"]'); };
   document.addEventListener('contextmenu', function(e){ if (!typing(e.target)) e.preventDefault(); }, true);
-  document.addEventListener('dragstart', function(e){ if (e.target && e.target.tagName === 'IMG' && !e.target.classList.contains('wm-shield')) e.preventDefault(); }, true);
   document.addEventListener('keydown', function(e){
-    var k = (e.key || '').toLowerCase(), c = e.ctrlKey || e.metaKey;
+    var k = (e.key || '').toLowerCase(), c = e.ctrlKey || e.metaKey, d = e.code || '';
     if (e.key === 'F12' ||
-        (c && e.shiftKey && 'ijcke'.indexOf(k) > -1 && k.length === 1) ||
-        (c && e.altKey && 'iujc'.indexOf(k) > -1 && k.length === 1) ||
-        (c && !e.shiftKey && 'usp'.indexOf(k) > -1 && k.length === 1)) { e.preventDefault(); e.stopPropagation(); }
+        (c && e.shiftKey && (/^[ijcke]$/.test(k) || /^Key[IJCKE]$/.test(d))) ||
+        (c && e.altKey && (/^[iujc]$/.test(k) || /^Key[IUJC]$/.test(d))) ||
+        (c && !e.shiftKey && !e.altKey && /^[usp]$/.test(k))) { e.preventDefault(); e.stopPropagation(); }
   }, true);
+  document.addEventListener('dragstart', function(e){ if (e.target && e.target.tagName === 'IMG' && !e.target.classList.contains('wm-shield')) e.preventDefault(); }, true);
   addEventListener('beforeprint', function(){ document.documentElement.style.display = 'none'; });
   addEventListener('afterprint', function(){ document.documentElement.style.display = ''; });
 })();

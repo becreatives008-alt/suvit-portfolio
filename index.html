@@ -66,13 +66,6 @@ html.ph-locked,html.ph-locked body{overflow:hidden;height:100%;overscroll-behavi
   .ph-h .ln{display:inline}.ph-h .ln + .ln{margin-left:.28em}
   .ph-sub{max-width:72ch}
 }
-.ph.side{height:100svh;min-height:320px}
-.ph.side .ph-copy{right:auto;width:48%;text-align:left;padding-left:clamp(16px,4vw,48px)}
-.ph.side .ph-sub{margin-left:0}
-.ph.side .ph-h{font-size:clamp(30px,min(5.4vw,11.5vh),108px)}
-.ph.side .ph-sub{font-size:clamp(14px,min(1.25vw,2.6vh),21px)}
-.ph.side .ph-copy{max-width:50%}
-.ph.side .ph-kb{-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 45%);mask-image:linear-gradient(90deg,transparent 30%,#000 45%)}
 html.sd-return .ph,html.sd-return .ph-wipe{display:none}
 /* ================= NAV (shown after ENTER) ================= */
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:clamp(12px,1.8vw,22px) clamp(16px,3vw,44px);transform:translateY(-110%);font-family:"Plus Jakarta Sans",sans-serif}
@@ -243,6 +236,7 @@ html.zoom-active .nav::before{-webkit-backdrop-filter:none;backdrop-filter:none}
 .pj-more .pj-text p{max-width:22ch}
 .pj-grid .mt-e{background:#e9e6ec;box-shadow:inset 0 0 0 1.5px rgba(23,19,28,.06)}
 .pj-grid .mt-n{background:#17131c;color:#fff;font-size:2.2cqw;letter-spacing:-.03em}
+.pj-grid .mt-n{align-content:center;gap:.15em;line-height:1}.mt-n b{font-size:4.2cqw;font-weight:800}.mt-n small{font-size:max(9px,1.5cqw);font-weight:600;letter-spacing:0;color:#cfcbd4}
 .pj-ph{width:100%;height:100%;display:grid;place-items:center;font-weight:800;font-size:5.2cqw;letter-spacing:-.05em;color:#fff}
 .pj-ph.c0{background:linear-gradient(150deg,#c02324,#7a0f12)}
 .pj-ph.c1{background:linear-gradient(150deg,#2b2635,#0f0c14)}
@@ -502,7 +496,7 @@ html:has(.lc.focus),html:has(.lc.focus) body{overflow-x:hidden}
 
 /* main site: no sheet, no shadow — calm white space between sections instead */
 :root{--sec-gap:clamp(96px,15vh,180px)}
-/* computers: a longer scroll for the move, so 'Liked what you saw?' and 'Let's make the next one together.' each get time on screen */
+/* computers: a longer scroll for the move, so 'Liked what you saw?' and 'Let's make the next one.' each get time on screen */
 @media (min-width:761px){.lc-bridge .lc{margin-top:calc(var(--sec-gap) + 45vh)!important}}
 @media (max-width:760px){:root{--sec-gap:12px}}
 
@@ -550,6 +544,7 @@ html:has(.lc.focus),html:has(.lc.focus) body{overflow-x:hidden}
 
 /* until the iPad is in its keyboard, Let's Connect shows only what the move itself brings in */
 .duo.wait .lc,.duo.wait .lc *{pointer-events:none!important}
+.duo.wait .lc-screen>form,.duo.wait #lcScreen>#lcForm{z-index:2;position:relative}
 .duo.wait .lc-big{visibility:hidden!important}
 .duo.wait .lc-depth,.duo.wait .lc-cap,.duo.wait .lc-plain,.duo.wait .tips,.duo.wait .lc-stage::before{opacity:0!important}
 .duo .lc-depth,.duo .lc-cap,.duo .lc-plain{transition:opacity .5s ease}
@@ -643,7 +638,7 @@ html.zoom-active .duo .lc{visibility:hidden}
 .fs2-kick{margin:0 0 14px;font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#c02324}
 .fs2-title{margin:0;font-weight:800;font-size:clamp(46px,5.4vw,92px);line-height:.98;letter-spacing:-.045em}
 .fs2-title em{font-style:normal;color:#c02324}
-.fs2-sub{margin:20px 0 0;font-size:clamp(16px,1.35vw,20px);font-weight:500;color:#6e6874;max-width:36ch;line-height:1.45}
+.fs2-sub{margin:20px 0 0;font-size:clamp(16px,1.35vw,20px);font-weight:500;color:#6e6874;max-width:36ch;line-height:1.45;text-wrap:balance}
 .fs2-social{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
 .fs2-social a{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px 0 7px;border-radius:999px;border:1px solid #e7e3ea;background:#fff;font-size:15px;font-weight:600;color:#2b2630;transition:border-color .2s,color .2s,transform .2s}
 .fs2-social a:hover{border-color:#c02324;color:#c02324;transform:translateY(-2px)}
@@ -697,6 +692,39 @@ html.zoom-active .duo .lc{visibility:hidden}
 }
 
 </style>
+<style id="sd-v2">
+/* bigger work on the Showcase iPad: the picture fills the left of the screen, the words are easy to read */
+.pj-thumb{left:3.2cqw;top:3.7cqw;width:21.4cqw;height:26.6cqw}
+.pj-text{left:27.4cqw;right:4.4cqw;top:6.6cqw}
+.pj-text h3{font-size:calc(max(16px,2.5cqw) * var(--k,1))}
+.pj-more .pj-text h3{font-size:calc(max(16px,2.5cqw) * var(--k,1))}
+.pj-text p{font-size:calc(max(13px,1.26cqw) * var(--k,1));line-height:1.45}
+.pj-go{font-size:calc(max(13px,1.16cqw) * var(--k,1));padding:.8cqw 1.7cqw}
+.pj-dots{left:37cqw}
+.pj-arrow{box-shadow:0 .3cqw 1.2cqw -.2cqw rgba(23,19,28,.55)}
+.pj-grid.n1{grid-template:1fr/1fr}.pj-grid.n2{grid-template:1fr 1fr/1fr}
+.pj-grid.n3{grid-template:1.25fr 1fr/1fr 1fr}.pj-grid.n3 .mt:first-child{grid-column:1/-1}
+@media (max-width:760px){
+  .pj-thumb{left:2.4cqw;top:4.7cqw;width:20cqw;height:25.6cqw}
+  .pj-text{left:24.2cqw;right:2.6cqw;top:5cqw}
+  .pj-text h3,.pj-more .pj-text h3{font-size:calc(max(14px,2.3cqw) * var(--k,1))}
+  .pj-text p{font-size:calc(max(11.5px,1.3cqw) * var(--k,1));line-height:1.36;margin-top:.8cqw}
+  .pj-go{font-size:calc(max(11.5px,1.2cqw) * var(--k,1));padding:.7cqw 1.7cqw}
+  .pj-dots{left:35cqw}
+}
+/* one neat row under the words: arrow, slider, arrow */
+.pj-pager{position:absolute;z-index:4;left:27.4cqw;bottom:max(1.7cqw,12px);height:max(26px,2.5cqw);display:flex;align-items:center;gap:max(9px,1cqw)}
+.pj-pager .pj-dots{position:static;transform:none;align-items:center}
+.pj-pager .pj-arrow{position:static;margin:0;width:max(26px,2.5cqw);height:max(26px,2.5cqw);background:#fff;border:1.5px solid #17131c;box-shadow:none}
+.pj-pager .pj-arrow:hover{background:#17131c;color:#fff;transform:none}
+.pj-pager .pj-arrow[disabled]{opacity:.25}
+.pj-text::before,.pj-text .tz{display:none!important}
+.pj-text{top:5.2cqw}
+@media (max-width:760px){.pj-pager{left:24.2cqw}.pj-text{top:5cqw}}
+@media (min-width:761px){.pj-more .pj-go{font-size:calc(max(11.5px,1.16cqw) * var(--k,1));padding:.8cqw 1.4cqw;gap:.5em}.pj-more .pj-text p{font-size:calc(max(12px,1.26cqw) * var(--k,1))}}
+/* short, wide windows and phones held sideways: everything still fits, text centred on top */
+@media (max-height:640px) and (min-aspect-ratio:13/10){.ph{height:100svh!important;min-height:300px!important}.ph-h .ln{display:inline}.ph-h .ln + .ln{margin-left:.28em}.ph-h{font-size:clamp(26px,9vh,60px)}.ph-sub{max-width:80ch;margin-top:6px;font-size:clamp(13px,2.6vh,16px)}}
+</style>
 <style id="sd-hd">
 /* Showcase heading: every letter rises out of its baseline, one after another (same as "Let's Connect") */
 .pj-hd{position:absolute;left:0;right:0;top:6%;z-index:6;pointer-events:none;text-align:center;white-space:nowrap}
@@ -704,7 +732,8 @@ html.zoom-active .duo .lc{visibility:hidden}
 .pj-hd .ln{display:block;overflow:hidden;padding:.02em .08em .3em;margin:-.02em -.08em -.3em;clip-path:inset(-60% -5% 0 -5%)}
 .pj-hd .ch{display:inline-block;will-change:transform}
 .pj-hd .ch.hl{color:#c02324}
-.duo .pj-art,.duo .pj::after{transition:opacity .9s ease}
+.duo .pj-art,.duo .pj::after{transition:opacity .5s ease}
+html.sd-hold,html.sd-hold body{overflow:hidden!important;overscroll-behavior:none}
 .duo.hd-wait .pj-art,.duo.hd-wait .pj::after{opacity:0;pointer-events:none}
 @media (prefers-color-scheme:dark){.pj-hd .hd-txt{color:#f5f5f7}.pj-hd .ch.hl{color:#e0353a}}
 </style>
@@ -852,7 +881,7 @@ body{background:#0b0b0d;color:#f5f5f7}
 <div class="duo" id="duo"><div class="duo-pin"><div class="pj-hd" id="pjHd"><h2 class="hd-txt" id="pjHdTxt" aria-label="My work, in your hands."></h2></div><section class="pj" id="showcase" aria-label="Showcase">
   <div class="pj-art" id="pjArt">
     <div class="pj-device" id="pjDevice">
-      <img src="assets/showcase2/ipad.webp" alt="" width="2400" height="1089" loading="lazy">
+      <img src="assets/showcase2/ipad.webp" alt="" width="2400" height="1089" decoding="async" fetchpriority="low">
       <div class="pj-screen" id="pjScreen" aria-roledescription="carousel" aria-label="Projects">
         <div class="pj-track" id="pjTrack"></div>
         <div class="pj-status" aria-hidden="true">
@@ -866,12 +895,10 @@ body{background:#0b0b0d;color:#f5f5f7}
         <div class="pj-glass" aria-hidden="true"></div>
         <div class="pj-app" id="pjApp" aria-hidden="true"><div class="pj-app-in" id="pjAppIn"></div></div>
         <div class="pj-wake" id="pjWake" aria-hidden="true"></div>
-        <button class="pj-arrow prev" id="pjPrev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button class="pj-arrow next" id="pjNext" type="button" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="pj-dots" id="pjDots" aria-hidden="true"></div>
+        <div class="pj-pager"><button class="pj-arrow prev" id="pjPrev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="pj-dots" id="pjDots" aria-hidden="true"></div><button class="pj-arrow next" id="pjNext" type="button" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       </div>
-      <img class="pj-shadow" src="assets/showcase2/shadow.webp" alt="" width="2400" height="1089" loading="lazy">
-      <img class="pj-hands" src="assets/showcase2/hands.webp" alt="Suvit's hands holding an iPad" width="2400" height="1089" loading="lazy">
+      <img class="pj-shadow" src="assets/showcase2/shadow.webp" alt="" width="2400" height="1089" decoding="async" fetchpriority="low">
+      <img class="pj-hands" src="assets/showcase2/hands.webp" alt="Suvit's hands holding an iPad" width="2400" height="1089" decoding="async" fetchpriority="low">
     </div>
   </div>
 </section>
@@ -987,25 +1014,14 @@ $('#phTitle').setAttribute('aria-label', heroContent.title);
 const ART_CX = 1430 / 2880, RATIO = 2880 / 1320;
 function layout(){
   if (entered) return;
-  const ar = innerWidth / innerHeight;
-  const side = ar > 1.45 && innerHeight < 560;   // phones held sideways
-  hero.classList.toggle('side', side);
   const vw = hero.clientWidth, vh = hero.clientHeight;
   copy.style.paddingTop = '0px';
-  if (side){
-    const W = Math.min(vh * .97 * RATIO, vw * .5 / .54);
-    const cx = vw * .71;
-    stage.style.width = Math.max(W, (vw - cx) / (1 - ART_CX) * 1.04) + 'px';   // keyboard always runs off the right edge
-    stage.style.left = (cx - stage.offsetWidth * ART_CX) + 'px';
-    copy.style.paddingTop = Math.max(56, (vh - copy.offsetHeight) / 2) + 'px';
-    return;
-  }
-  const top = Math.max(64, vh * .09);
+  const top = vh < 620 ? Math.max(18, vh * .045) : Math.max(64, vh * .09);   // always centred on top; short windows start higher
   const textH = copy.offsetHeight;
   const avail = vh - top - textH - Math.max(12, vh * .02);
   const portrait = vw < vh;
   let W = Math.min(avail * RATIO, vw * (portrait ? 2.15 : 1.6));
-  W = Math.max(W, Math.min(vw * 1.15, 520));
+  W = Math.max(W, Math.min(vw * 1.15, vh < 480 ? 420 : 520));
   const H = W / RATIO;
   const free = Math.max(0, vh - top - textH - H);
   copy.style.paddingTop = (top + free * .45) + 'px';
@@ -1290,16 +1306,17 @@ const arrowIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14
 // title: on tablets and computers the last word ("Packaging") gets its own line, the rest stays together
 const titleHTML = t => { const w = t.trim().split(/\s+/); if (w.length < 2) return esc(t);
   const last = w.pop(); return `<span class="t1">${esc(w.join(' '))}</span> <span class="t2">${esc(last)}</span>`; };
-const tileHTML = (m, k) => m.thumb ? `<span class="mt"><img src="${esc(m.thumb)}" alt="" loading="lazy" draggable="false"></span>` : `<span class="mt pj-ph c${k % 3}">${esc(((m.title || '?').match(/\d+/) || [(m.title || '?').trim()[0]])[0])}</span>`;
-const moreSlide = i => { const src = MORE;   // only the projects that are not on the iPad (none yet = empty slots)
-  const extra = src.length > 4 ? src.length - 3 : 0, shown = extra ? src.slice(0, 3) : src.slice(0, 4);
+const tileHTML = (m, k) => m.thumb ? `<span class="mt"><img src="${esc(m.thumb)}" alt="" decoding="async" fetchpriority="low" draggable="false"></span>` : `<span class="mt pj-ph c${k % 3}">${esc(((m.title || '?').match(/\d+/) || [(m.title || '?').trim()[0]])[0])}</span>`;
+const moreSlide = i => {   // up to 3 pictures, only of projects that are not already on the iPad, then how many more are on the All projects page
+  const shown = MORE.slice(0, 3);
+  const total = Math.max(showcaseContent.total || 0, MORE.length + showcaseContent.projects.length), extra = total - shown.length;
   return `<article class="pj-slide pj-more" aria-label="${i + 1} of ${N}" aria-hidden="true">
-  <div class="pj-thumb pj-grid">${shown.map(tileHTML).join('')}${extra ? `<span class="mt mt-n">+${extra}</span>` : ''}${'<span class="mt mt-e"></span>'.repeat(Math.max(0, 4 - shown.length - (extra ? 1 : 0)))}</div>
-  <div class="pj-text"><span class="tz" aria-hidden="true"></span><h3>${titleHTML('More Projects')}</h3><p>${MORE.length ? `${MORE.length} more project${MORE.length > 1 ? 's' : ''}, and every project in one place.` : 'Every project in one place.'}</p>
+  <div class="pj-thumb pj-grid n${shown.length + (extra > 0 ? 1 : 0)}">${shown.map(tileHTML).join('')}${extra > 0 ? `<span class="mt mt-n"><b>+${extra}</b><small>more</small></span>` : ''}</div>
+  <div class="pj-text"><span class="tz" aria-hidden="true"></span><h3>${titleHTML('More Projects')}</h3><p>All ${total} projects in one place.</p>
   <button class="pj-go" type="button" data-i="${i}" tabindex="-1">View All Projects${arrowIcon}</button>
 </article>`; };
 track.innerHTML = P.map((p, i) => p.all ? moreSlide(i) : `<article class="pj-slide" aria-label="${i + 1} of ${N}"${i ? ' aria-hidden="true"' : ''}>
-  <div class="pj-thumb">${p.thumb ? `<img src="${esc(p.thumb)}" alt="${esc(p.title)}" loading="lazy" draggable="false">` : `<div class="pj-ph c${i % 3}">${String(i + 1).padStart(2, '0')}</div>`}</div>
+  <div class="pj-thumb">${p.thumb ? `<img src="${esc(p.thumb)}" alt="${esc(p.title)}" decoding="async" fetchpriority="low" draggable="false">` : `<div class="pj-ph c${i % 3}">${String(i + 1).padStart(2, '0')}</div>`}</div>
   <div class="pj-text"><span class="tz" aria-hidden="true"></span><h3>${titleHTML(p.title)}</h3><p>${esc(p.description)}</p>
   <button class="pj-go" type="button" data-i="${i}"${i ? ' tabindex="-1"' : ''}>${esc(matchMedia('(hover:none) and (pointer:coarse)').matches ? String(showcaseContent.button).replace(/^Click\b/i, 'Tap') : showcaseContent.button)}${arrowIcon}</button></div>
 </article>`).join('');
@@ -1357,11 +1374,11 @@ function parallax(){
 }
 // keep every project's text above the dots and home bar: shrink the type a little only when needed
 function fitText(){
-  const sh = screen.clientHeight, limit = $('.pj-homebar').offsetTop - 8;   // stay clear of the home bar
+  const sh = screen.clientHeight, limit = Math.min($('.pj-homebar').offsetTop, $('.pj-pager').offsetTop) - Math.max(6, sh * .022);   // stay clear of the red slider and the home bar
   texts.forEach(t => {
     const btn = t.querySelector('.pj-go'), bottom = () => t.offsetTop + btn.offsetTop + btn.offsetHeight;
     let k = 1; t.style.setProperty('--k', k);
-    while (k > .8 && bottom() > limit){ k -= .04; t.style.setProperty('--k', k.toFixed(2)); }
+    while (k > .62 && bottom() > limit){ k -= .04; t.style.setProperty('--k', k.toFixed(2)); }
   });
 }
 fitText(); addEventListener('resize', fitText); if (document.fonts) document.fonts.ready.then(fitText);
@@ -2105,7 +2122,7 @@ function flyAway(){
 <script>
 // Showcase → Let's Connect, rebuilt as one pinned scene.
 // One real iPad the whole way: the hands let go, the project gives way to "Liked what you saw?" and
-// "Let's make the next one together.", a solid keyboard rises from below to meet the iPad, the mail opens,
+// "Let's make the next one.", a solid keyboard rises from below to meet the iPad, the mail opens,
 // and "Let's Connect" appears. The scene is held still by the browser (position:sticky); scrolling only sets
 // how far along the story is, so nothing can lag behind the scroll or shake.
 (() => {
@@ -2126,7 +2143,7 @@ const out3 = t => 1 - Math.pow(1 - t, 3);
 
 // the words shown on the screen while it travels
 const cover = document.createElement('div'); cover.className = 'st-cover'; cover.setAttribute('aria-hidden', 'true');
-cover.innerHTML = '<p>Liked what you saw?</p><p>Let’s make the <em>next one</em> together.</p>';
+cover.innerHTML = '<p>Liked what you saw?</p><p>Let’s make the <em>next one.</em></p>';
 lcScr.insertBefore(cover, lcScr.firstChild);
 const [m1, m2] = cover.children;
 
@@ -2154,6 +2171,11 @@ function layout(){
     const h0 = need(400), h1 = need(700), k = (h1 - h0) / 300;
     const maxW = innerWidth <= 760 ? innerWidth - 40 : Math.min(1100, innerWidth * .8);
     duo.style.setProperty('--lcaw', Math.max(240, Math.min(maxW, 400 + (H - h0) / k)).toFixed(1) + 'px'); }
+  { // the Showcase iPad is as big as the screen allows under its heading
+    const lcaw = parseFloat(duo.style.getPropertyValue('--lcaw')), hh = (document.getElementById('pjHd') || {offsetHeight:100}).offsetHeight;
+    const room = (H - (nav ? nav.offsetHeight : 76) - hh - 34) / 1.12 * 3086 / 1400;
+    const W = innerWidth <= 760 ? Math.min(lcaw * 1.82, innerWidth * 1.66) : Math.max(lcaw * 1.59, Math.min(room, innerWidth * 1.2));
+    pjArt.style.setProperty('--W', W.toFixed(1) + 'px'); }
   R = Math.round(innerHeight * (innerWidth <= 760 ? 1.15 : 1.4));   // how much scrolling the story takes
   duo.style.height = (H + R) + 'px';
   // Showcase rests with its Pencil a short, even gap below the last thing in About (About peeks in above it)
@@ -2164,8 +2186,8 @@ function layout(){
     const visible = Math.max(...lis, sr.top + sy + sr.height * .8);
     const duoTop0 = about.offsetTop + about.offsetHeight;
     const pencil = duoTop0 + H - pjArt.offsetHeight + pjArt.offsetHeight * .019;
-    const want = Math.max(innerWidth <= 760 ? 96 : 140, window.__hdNeed || 0);   // clear breathing room between About and Showcase
-    duo.style.marginTop = Math.min(0, want - (pencil - visible)) + 'px';
+    if (innerWidth <= 760 || innerHeight > innerWidth){ const want = Math.max(innerWidth <= 760 ? 96 : 140, window.__hdNeed || 0); duo.style.marginTop = Math.min(0, want - (pencil - visible)) + 'px'; }
+    else duo.style.marginTop = Math.min(0, visible + 30 - duoTop0) + 'px';   // wide screens: About has fully left when Showcase rests
   }
   const Q = off(pjScr, pin), qw = pjScr.offsetWidth;
   const P = off(padL, pin); P.y -= tilt.offsetHeight * .026;                // (the keyboard art sits 2.6% up, in CSS)
@@ -2212,7 +2234,8 @@ function frame(){
   padL.style.opacity = swapped ? 1 : 0;
 
   // 4. the words
-  const a1 = seg(p, .19, .26), b1 = seg(p, .38, .43), a2 = seg(p, .43, .5);
+  const a1 = seg(p, .19, .26), b1 = seg(p, .37, .42), a2 = seg(p, .435, .5);
+  m1.style.visibility = p > .19 && p < .42 ? 'visible' : 'hidden'; m2.style.visibility = p > .435 ? 'visible' : 'hidden';   // never both on the screen
   m1.style.opacity = a1 * (1 - b1); m1.style.transform = `translateY(${((1 - out3(a1)) * 25 - b1 * 15).toFixed(1)}%)`;
   m2.style.opacity = a2;           m2.style.transform = `translateY(${((1 - out3(a2)) * 25).toFixed(1)}%)`;
 
@@ -2229,10 +2252,11 @@ function frame(){
   envs.style.opacity = seg(p, .42, .8).toFixed(3);
 
   // 6. the mail slides up over the words
-  const ml = io3(seg(p, .5, .74));
+  const ml = io3(seg(p, .58, .77));   // it rises as the little letter lands
   if (form && form.parentNode === lcScr) form.style.translate = (p < .8 && !landed) ? `0 ${((1 - ml) * G.scrH).toFixed(1)}px` : '';
   cover.style.display = (p < .8 && !landed) ? '' : 'none';
 
+  window.scHint && window.scHint(p);   // the note beside the travelling iPad
   // 7a. the heading: rises once the iPad is (almost) home, and is only put back after scrolling clearly away.
   //     The wide gap stops touch scrolling / the iPad toolbar resizing from stopping it half-way.
   if (p >= .8 && !headUp){ headUp = true; window.lcPlayHeading && window.lcPlayHeading(.1); }
@@ -2396,7 +2420,17 @@ var rows=[],mode=null,waved=false,done=false,tl=null,vis=false,GAP=0;
 var oneLine=function(){return !matchMedia('(max-width:760px)').matches};
 var back=window.__sdReturn&&(window.__sdReturn.zoom!=null||window.__sdReturn.slide!=null);if(back)done=true;   /* back from a project: heading already in place, the iPad zoom-out plays */
 var waitOn=!reduce&&!!g&&!back;if(waitOn)duo.classList.add('hd-wait');
-function release(){duo.classList.remove('hd-wait')}
+var padReady=Promise.race([new Promise(function(r){setTimeout(r,12000)}),Promise.all([].slice.call(document.querySelectorAll('.pj-device>img,.pj-slide:first-child img')).map(function(i){return i.decode?i.decode().catch(function(){}):0}))]);
+/* the page waits at the Showcase until the iPad is there (3 seconds at most). Menu links and coming back are never held. */
+var out=!waitOn,holding=false,lastIn=0,freeTill=0,hT;
+function release(){duo.classList.remove('hd-wait');out=true;setTimeout(letGo,650)}   /* a short beat, so the iPad is seen before the page moves on */
+function letGo(){if(!holding)return;holding=false;clearTimeout(hT);document.documentElement.classList.remove('sd-hold')}
+function finish(){if(done&&out)return;done=true;if(tl)tl.kill();tl=null;if(g){g.set(rows.flat(),{yPercent:0,rotation:0});g.set(hd,{y:0})}release()}
+function hold(){if(holding){if(Math.abs(scrollY-duo.offsetTop)>2)scrollTo({top:duo.offsetTop,behavior:'instant'});return}if(out||holding||Date.now()<freeTill||Date.now()-lastIn>2500)return;var y=duo.offsetTop;if(scrollY<y-2)return;
+  holding=true;document.documentElement.classList.add('sd-hold');scrollTo({top:y,behavior:'instant'});hT=setTimeout(finish,3000)}
+['wheel','touchmove','keydown'].forEach(function(ev){addEventListener(ev,function(e){lastIn=Date.now();if(holding&&ev!=='keydown'&&e.cancelable)e.preventDefault()},{passive:false})});
+addEventListener('touchend',function(){lastIn=Date.now()},{passive:true});
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a[data-sec],.fs2-esc,.fs2-logo')){freeTill=Date.now()+4000;letGo()}},true);
 function build(){
   mode=oneLine();txt.innerHTML='';rows=[];
   var lines=mode?[[['My work, in your ',0],['hands.',1]]]:[[['My work,',0]],[['in your ',0],['hands.',1]]];
@@ -2409,7 +2443,7 @@ function off(el,anc){var x=0,y=0;while(el&&el!==anc){x+=el.offsetLeft;y+=el.offs
 function place(){
   var H=hd.offsetHeight;GAP=Math.round(art.offsetHeight*.12)+8;
   var y=off(art,pin).y;hd.style.top=(y-H-GAP)+'px';
-  if(g){var top=y-H-GAP;if(done)g.set(hd,{y:0});else g.set(hd,{y:Math.max(0,pin.offsetHeight*.4-(top+H/2))})}
+  if(g){var top=y-H-GAP;if(tl&&tl.isActive()){}else if(done)g.set(hd,{y:0});else g.set(hd,{y:Math.max(0,pin.offsetHeight*.4-(top+H/2))})}
 }
 function need(){ /* tell the Showcase how much room the heading needs above the iPad, then let it re-measure */
   var H=hd.offsetHeight,n=H+GAP+44;
@@ -2419,9 +2453,9 @@ function play(){
   if(reduce||!g){rows.flat().forEach(function(c){c.style.transform='none'});release();done=true;return}
   if(done){g.set(rows.flat(),{yPercent:0,rotation:0});return}
   if(tl)tl.kill();g.set(rows.flat(),{yPercent:140,rotation:7,transformOrigin:'0% 100%'});
-  tl=g.timeline({defaults:{duration:1.05,ease:'expo.out'}});
-  rows.forEach(function(r,i){tl.to(r,{yPercent:0,rotation:0,stagger:.07},i?.28:0)});
-  tl.to(hd,{y:0,duration:.95,ease:'power3.inOut'},'+=.55').call(function(){done=true;release();setTimeout(wave,350)},null,'<+=.2');
+  tl=g.timeline({defaults:{duration:.8,ease:'expo.out'}});
+  rows.forEach(function(r,i){tl.to(r,{yPercent:0,rotation:0,stagger:.03},i?.18:0)});
+  tl.to(hd,{y:0,duration:.6,ease:'power3.inOut'},'+=.12').call(function(){done=true;padReady.then(function(){release();setTimeout(wave,350)})});   /* the iPad only appears once the heading is in its place */
 }
 function wave(){
   if(reduce||!g||waved||!rows.length)return;waved=true;
@@ -2439,10 +2473,14 @@ function fade(){var d=scrollY-duo.offsetTop,k=Math.min(1,Math.max(0,d/(innerHeig
 function check(){
   var r=hd.getBoundingClientRect(),o=parseFloat(hd.style.opacity||1),inView=r.top>=0&&r.bottom<=innerHeight&&scrollY>=duo.offsetTop-innerHeight*.9&&o>.8;
   if(inView&&!vis){vis=true;play()}else if(!inView&&vis&&(r.top>innerHeight||r.bottom<0||o<.3)){vis=false;stop()}}
-addEventListener('scroll',function(){fade();check();if(!done&&scrollY>duo.offsetTop+innerHeight*.6){release();done=true;if(g)g.set(rows.flat(),{yPercent:0,rotation:0});place()}},{passive:true});
+addEventListener('scroll',function(){hold();fade();check();if(!holding&&!out&&scrollY>duo.offsetTop+innerHeight*.6){finish();place()}},{passive:true});
 var rp=function(){if(oneLine()!==mode){build()}place()};addEventListener('resize',function(){requestAnimationFrame(function(){requestAnimationFrame(rp)})});
 /* safety net: if the iPad moved for any other reason (phone toolbar, late images), follow it */
-var lastY=-1;setInterval(function(){var y=off(art,pin).y+art.offsetHeight;if(Math.abs(y-lastY)>1){lastY=y;place()}},400);
+function follow(){   /* the heading always sits above the iPad: checked against the real iPad, so it can never stay behind when the iPad changes size */
+  var top=off(art,pin).y-hd.offsetHeight-(Math.round(art.offsetHeight*.12)+8);
+  if(Math.abs(top-(parseFloat(hd.style.top)||0))>1||(done&&g&&!(tl&&tl.isActive())&&Math.abs(g.getProperty(hd,'y'))>.5))place()}
+setInterval(follow,300);
+if(window.ResizeObserver){var ro=new ResizeObserver(follow);[art,pin,hd].forEach(function(e){ro.observe(e)})}
 build();
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){place();need();setTimeout(function(){place();need();fade();check()},500)});
 })();
@@ -2461,14 +2499,25 @@ build();
 @media (prefers-color-scheme:dark){.lc-cap b{color:#e0353a}}
 .hint.show{opacity:1}
 .hint-lc{z-index:40}
+.hint.hint-sc{display:block;inset:0;z-index:41;transition:opacity .3s ease;--sc:#17131c}
+.hint-sc .sc-w{position:absolute;display:block;font-size:clamp(15px,1.75vw,26px);line-height:1.12}
+.hint-sc i{display:inline-block;font-style:normal;opacity:0;transform:translateY(-.7em) rotate(-8deg);transition:opacity .3s ease,transform .55s cubic-bezier(.2,1.5,.4,1);transition-delay:calc(var(--i) * 32ms)}
+.hint-sc.show i{opacity:1;transform:none}
+.hint-sc svg{position:absolute;left:0;top:0;margin:0;overflow:visible}
+.hint-sc .sc-l{width:100%;height:100%}
+.hint-sc .sc-l path{stroke:var(--sc);stroke-width:2.2}.hint-sc .sc-l .sc-g{opacity:.26;stroke-dasharray:1 9;stroke-width:2.4}
+.hint-sc .sc-e{height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.28));will-change:transform}
+.hint-sc .sc-e rect{fill:#c8282d}.hint-sc .sc-e path{stroke:rgba(255,255,255,.82);stroke-width:1.7}
+@media (prefers-color-scheme:dark){.hint.hint-sc{--sc:#f5f5f7}}
 /* the heading steps aside while the iPad zooms into (or back out of) a project */
 html.zoom-active .pj-hd{opacity:0!important;transition:none}
 .pj-hd{transition:opacity .35s}
 /* Let's Connect words: the same letter size as "My work, in your hands." (one-line layout) */
 @media (min-width:761px){.lc-big{width:min(calc(6.545 * clamp(40px, 6.4vw, 92px)), 94vw)!important}
-  .duo .lc-art{margin-top:calc(.1213 * min(calc(6.545 * clamp(40px, 6.4vw, 92px)), 94vw) + var(--aw) * .012)!important}}   /* the iPad starts just under the bigger words */
+  .duo .lc-art{margin-top:calc(.1213 * min(calc(6.545 * clamp(40px, 6.4vw, 92px)), 94vw) + var(--aw) * .034)!important}}   /* the iPad starts just under the bigger words */
 html.zoom-active .hint,.duo.moving .hint-pj,.duo:has(.lc.focus) .hint,html.locked .hint{opacity:0!important;transition-delay:0s}
 @media (prefers-color-scheme:dark){.hint{color:#f5f5f7}.hint b{color:#e0353a}.hint path{stroke:#f5f5f7}}
+.ph-h:not(:has(.ln)),.ph-sub:not(:has(.sw)){opacity:0}
 </style>
 <script id="sd-hint-js">
 (function(){
@@ -2480,8 +2529,48 @@ html.zoom-active .hint,.duo.moving .hint-pj,.duo:has(.lc.focus) .hint,html.locke
   var hl=mk('hint-pj hp-l','<b>Swipe</b> to see<br>the projects'),
       hr=mk('hint-pj hp-r',(touch?'<b>Tap here</b>':'<b>Click here</b>')+' to view<br>the project',true),
       hp=mk('hint-pj hp-p','<b>Swipe</b> to see the projects'),
-      hc=mk('hint-lc',(touch?'<b>Tap</b>':'<b>Click</b>')+' the screen<br>to send me a message');
+      hc=mk('hint-lc',(touch?'<b>Tap</b>':'<b>Click</b>')+' the screen<br>to send me a mail'),
+      hs=mk('hint-sc','<b>Scroll</b> below');
   hp.classList.remove('flip');hp.classList.add('down');hp.innerHTML='<span>'+(touch?'<b>Swipe</b> to see the projects':'<b>Swipe</b> to see the projects')+'</span>'+SQ;
+  // while the iPad travels: a hand-drawn line draws itself beside it with the scroll, a small letter rides along it,
+  // and at the end the letter flies into the iPad just as the mail opens (not on phones, there is no room beside the iPad)
+  var NS='http://www.w3.org/2000/svg',cut=function(w,k){return w.split('').map(function(c,i){return '<i style="--i:'+(i+k)+'">'+c+'</i>'}).join('')};
+  hs.innerHTML='<span class="sc-w"><b>'+cut('Scroll',0)+'</b><br>'+cut('below',6)+'</span><svg class="sc-l"><path class="sc-g"/><path class="sc-d"/><path class="sc-t"/></svg><svg class="sc-e" viewBox="0 0 44 32"><rect x="1" y="1" width="42" height="30" rx="4"/><path d="M2.5 4 L22 18.5 L41.5 4 M2.5 28.5 L16.5 15 M41.5 28.5 L27.5 15"/></svg>';
+  var scW=hs.querySelector('.sc-w'),scL=hs.querySelector('.sc-l'),scG=hs.querySelector('.sc-g'),scD=hs.querySelector('.sc-d'),scT=hs.querySelector('.sc-t'),scE=hs.querySelector('.sc-e');
+  var sc={k:0,to:0,fly:0,on:false,raf:0,len:0,t:0,key:''},calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var sg=function(p,a,b){return Math.min(1,Math.max(0,(p-a)/(b-a)))},sm=function(t){return t*t*(3-2*t)};
+  var CURL=(function(){var N=1400,m=.42,a=[],T=0,i,x=0,y=0,o=[];for(i=0;i<N;i++){var z=(i/(N-1)-m)/.115;T+=1+4.4*Math.exp(-z*z);a.push(T)}
+    for(i=0;i<N;i++){var u=(70+470*(a[i]-a[0])/(T-a[0]))*Math.PI/180;x+=Math.cos(u);y+=Math.sin(u);o.push([x,y])}
+    return o.filter(function(q,k){return k%10===0||k===N-1}).map(function(q){return[(q[0]-x)/y,q[1]/y]})})();   // the shape: ends at 0,1 and is 1 high
+  function scPath(p){   // everything is measured from the travelling iPad, so the arrow always points at it
+    var q=(p<.18||!lcScr?document.getElementById('pjScreen'):lcScr).getBoundingClientRect(),pr=pin.getBoundingClientRect(),W=pin.offsetWidth,edge=q.right-pr.left+q.width*.037,x0=edge+Math.max(12,q.width*.03),room=W-x0-14,qt=q.top-pr.top,qh=q.height,key=[W,edge.toFixed(1),qt.toFixed(1),qh.toFixed(1)].join();
+    if(key===sc.key)return sc.ok;sc.key=key;sc.ok=!phone()&&room>=scW.offsetWidth;if(!sc.ok)return false;
+    var y0=qt+qh*.02,w=Math.min(room,210),e=Math.max(22,Math.min(42,w*.24)),tw=scW.offsetWidth,th=scW.offsetHeight,wide=edge+qh*.62<W-12,top=y0+(wide?th*.62:th+6),ey=qt+qh*.9,ex=edge+9,h=Math.max(50,ey-top),kx=Math.max(1,(tw+24)/(h*.512)),P=[],i,n;
+    scW.style.left=(wide?ex+CURL[0][0]*h*kx-tw-11:x0).toFixed(1)+'px';scW.style.top=y0.toFixed(1)+'px';scE.style.width=e+'px';
+    // one stroke of the pen: it always turns the same way (down, round the loop, down, and left into the side of the iPad), so it has no joints
+    if(wide){for(i=0;i<CURL.length;i++)P.push([ex+CURL[i][0]*h*kx,top+CURL[i][1]*h])}
+    else{var sx=x0+scW.offsetWidth*.55,bx=W-14-e*.35;for(i=0;i<=60;i++){var t=i/60,g=1-t;P.push([g*g*g*sx+3*g*g*t*(bx+(bx-sx)*.35)+3*g*t*t*(bx+(bx-sx)*.10)+t*t*t*ex,g*g*g*top+3*g*g*t*(top+h*.34)+3*g*t*t*ey+t*t*t*ey])}}
+    var c2=[ex+10,ey];
+    n=P.length-1;var d='M'+P[0][0].toFixed(1)+' '+P[0][1].toFixed(1);for(i=1;i<n;i++)d+=' Q'+P[i][0].toFixed(1)+' '+P[i][1].toFixed(1)+' '+((P[i][0]+P[i+1][0])/2).toFixed(1)+' '+((P[i][1]+P[i+1][1])/2).toFixed(1);d+=' L'+ex.toFixed(1)+' '+ey.toFixed(1);
+    scG.setAttribute('d',d);scD.setAttribute('d',d);sc.len=scD.getTotalLength();scD.style.strokeDasharray=sc.len+' '+(sc.len+9);
+    var v=Math.atan2(ey-c2[1],ex-c2[0]),T=function(z){return (ex-Math.cos(v+z)*13).toFixed(1)+' '+(ey-Math.sin(v+z)*13).toFixed(1)};
+    scT.setAttribute('d','M'+T(.6)+' L'+ex.toFixed(1)+' '+ey.toFixed(1)+' L'+T(-.6));return true;
+  }
+  function scDraw(now){
+    sc.raf=0;var idle=calm?0:sg(now-sc.t,350,900),beat=idle*(.5-.5*Math.cos((now-sc.t-350)/1000*4.4))*.07*(1-sc.to);   // nobody is scrolling: the letter tugs forward, as if to say "this way"
+    sc.k+=(Math.min(1,sc.to+beat)-sc.k)*(calm?1:.16);
+    var L=sc.len*(.05+.95*sc.k),c=scD.getPointAtLength(L),b=scD.getPointAtLength(Math.max(0,L-7)),f=sm(sc.fly),x=c.x,y=c.y,turn=Math.max(-26,Math.min(26,(c.x-b.x)*4.5)),z=1;
+    if(f>0&&lcScr){var r=lcScr.getBoundingClientRect(),pr=pin.getBoundingClientRect(),tx=r.left-pr.left+r.width*.5,ty=r.top-pr.top+r.height*.55,mx=x-(x-tx)*.55,my=y-r.height*.05,g=1-f;x=g*g*x+2*g*f*mx+f*f*tx;y=g*g*y+2*g*f*my+f*f*ty;turn=turn*g+f*g*46;z=1+f*.9-Math.max(0,f-.8)*4.5}
+    scD.style.strokeDashoffset=(sc.len-L).toFixed(1);scT.style.opacity=.3+.7*sg(sc.k,.9,1);scL.style.opacity=(1-f).toFixed(3);scW.style.opacity=(1-sg(f,0,.5)).toFixed(3);
+    scE.style.opacity=(1-sg(f,.88,1)).toFixed(3);scE.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) translate(-50%,-50%) rotate('+turn.toFixed(1)+'deg) scale('+Math.max(.2,z).toFixed(3)+')';
+    if(sc.on&&!document.hidden)sc.raf=requestAnimationFrame(scDraw);
+  }
+  window.scHint=function(p){
+    var on=p>.17&&p<.655&&!document.documentElement.classList.contains('zoom-active')&&scPath(p);
+    sc.t=performance.now();sc.to=sg(p,.17,.53);sc.fly=sg(p,.535,.65);
+    if(on&&!sc.on)sc.k=sc.to;sc.on=on;hs.classList.toggle('show',on);if(on&&!sc.raf)sc.raf=requestAnimationFrame(scDraw);
+  };
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&sc.on&&!sc.raf)sc.raf=requestAnimationFrame(scDraw)});
   var off=function(el,anc){var x=0,y=0;while(el&&el!==anc){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return{x:x,y:y}};
   function place(){
     var W=art.offsetWidth,Hh=art.offsetHeight,o=off(art,pin),ph=phone(),side=!ph&&(o.x+W*.205)>=190;
@@ -2525,7 +2614,12 @@ html.zoom-active .hint,.duo.moving .hint-pj,.duo:has(.lc.focus) .hint,html.locke
   var ALLOWED = ['localhost','127.0.0.1','suvitdesign.com','suvit-portfolio.be-creatives008.workers.dev'];   // add the real domain here when it is bought, e.g. 'suvitdashora.com'
   var h = location.hostname.toLowerCase();
   var ok = ALLOWED.some(function(a){ return h === a || h.slice(-(a.length + 1)) === '.' + a; }) || /\.be-creatives008\.workers\.dev$/.test(h);
-  if (!ok){ document.documentElement.innerHTML = '<body style="margin:0;display:grid;place-items:center;min-height:100vh;font:16px system-ui;color:#555">This is an unauthorised copy of a site by Suvit Dashora.</body>'; return; }
+  if (!ok){
+    try { // a copy on another address writes to Suvit once per browser: only the address of that page and the time, nothing about the visitor
+      if (h && !/^[\d.]+$|(^|\.)(translate\.goog|googleusercontent\.com|archive\.(org|ph|today|is)|bing\.com)$/.test(h) && !localStorage.getItem('sd-c')){ localStorage.setItem('sd-c', '1');
+        fetch('https://api.web3forms.com/submit', {method:'POST', keepalive:true, headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify({access_key:'e2d48e48-cfbf-4344-9b44-e47e367c9234', subject:'Your website may have been copied: ' + h, from_name:'Website copy alert', message:'A page with the code of your portfolio opened on an address that is not yours.\n\nAddress: ' + location.href.split(/[?#]/)[0] + '\nTime: ' + new Date().toISOString() + '\n\nThe copy shows "This is an unauthorised copy" instead of your work. Open the address, take a screenshot, and send it to Claude to prepare a takedown notice.'})}).catch(function(){}); }
+    } catch(_){}
+    document.documentElement.innerHTML = '<body style="margin:0;display:grid;place-items:center;min-height:100vh;font:16px system-ui;color:#555">This is an unauthorised copy of a site by Suvit Dashora.</body>'; return; }
   /* download watermark: an invisible copy with "© Suvit Dashora" sits on top of each project picture.
      Visitors see the clean picture; "Save image" / long-press "Download image" gets the watermarked copy. */
   var WM = window.__WM || {};
@@ -2546,7 +2640,9 @@ html.zoom-active .hint,.duo.moving .hint-pj,.duo:has(.lc.focus) .hint,html.locke
       var u = wmFor(img.currentSrc || img.src); if (!u) return;
       img.__wm = 1;
       var par = img.parentElement; if (getComputedStyle(par).position === 'static') par.style.position = 'relative';
-      var sh = document.createElement('img'); sh.className = 'wm-shield'; sh.src = u; sh.alt = img.alt || ''; sh.setAttribute('aria-hidden', 'true'); sh.loading = 'lazy';
+      var sh = document.createElement('img'); sh.className = 'wm-shield'; sh.alt = '';
+      ['pointerenter','pointerdown','touchstart','contextmenu'].forEach(function(ev){ par.addEventListener(ev, function(){ if (!sh.src) sh.src = u; }, {passive:true}); });   // the watermarked copy only loads when a pointer reaches the picture
+      sh.setAttribute('aria-hidden', 'true'); sh.loading = 'lazy';
       par.appendChild(sh); fit(img, sh);
       if (window.ResizeObserver) new ResizeObserver(function(){ fit(img, sh); }).observe(img);
       img.addEventListener('load', function(){ fit(img, sh); });
@@ -2555,16 +2651,16 @@ html.zoom-active .hint,.duo.moving .hint-pj,.duo:has(.lc.focus) .hint,html.locke
     var go = function(){ scan(document); new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(n){ if (n.nodeType === 1) scan(n); }); if (m.type === 'attributes' && m.target.tagName === 'IMG'){ m.target.__wm = 0; arm(m.target); } }); }).observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:['src']}); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   }
-  var typing = function(t){ return t && t.closest && t.closest('input,textarea,[contenteditable="true"],.wm-shield'); };
+  var typing = function(t){ return t && t.closest && t.closest('input,textarea,[contenteditable="true"]'); };
   document.addEventListener('contextmenu', function(e){ if (!typing(e.target)) e.preventDefault(); }, true);
-  document.addEventListener('dragstart', function(e){ if (e.target && e.target.tagName === 'IMG' && !e.target.classList.contains('wm-shield')) e.preventDefault(); }, true);
   document.addEventListener('keydown', function(e){
-    var k = (e.key || '').toLowerCase(), c = e.ctrlKey || e.metaKey;
+    var k = (e.key || '').toLowerCase(), c = e.ctrlKey || e.metaKey, d = e.code || '';
     if (e.key === 'F12' ||
-        (c && e.shiftKey && 'ijcke'.indexOf(k) > -1 && k.length === 1) ||
-        (c && e.altKey && 'iujc'.indexOf(k) > -1 && k.length === 1) ||
-        (c && !e.shiftKey && 'usp'.indexOf(k) > -1 && k.length === 1)) { e.preventDefault(); e.stopPropagation(); }
+        (c && e.shiftKey && (/^[ijcke]$/.test(k) || /^Key[IJCKE]$/.test(d))) ||
+        (c && e.altKey && (/^[iujc]$/.test(k) || /^Key[IUJC]$/.test(d))) ||
+        (c && !e.shiftKey && !e.altKey && /^[usp]$/.test(k))) { e.preventDefault(); e.stopPropagation(); }
   }, true);
+  document.addEventListener('dragstart', function(e){ if (e.target && e.target.tagName === 'IMG' && !e.target.classList.contains('wm-shield')) e.preventDefault(); }, true);
   addEventListener('beforeprint', function(){ document.documentElement.style.display = 'none'; });
   addEventListener('afterprint', function(){ document.documentElement.style.display = ''; });
 })();
