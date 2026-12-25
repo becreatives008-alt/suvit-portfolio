@@ -6,7 +6,9 @@
     "build": "node cms/build.mjs"
   },
   "dependencies": {
+    "@hyzyla/pdfium": "^3.0.1",
     "linkedom": "^0.18.5",
+    "pdfjs-dist": "^5.7.284",
     "sharp": "^0.34.4",
     "terser": "^5.36.0"
   }

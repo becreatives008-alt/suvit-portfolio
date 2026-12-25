@@ -5,6 +5,7 @@ export const PROJECT_ID = '6g3io49l', DATASET = 'production';
 
 // ---------- images: Sanity CDN, cropped to the slot's shape around the focus point you set ----------
 export function img(image, {w, h, fit = 'crop', q = 82} = {}) {
+  if (image?.local) return {url: image.local, full: image.full, w: image.w, h: image.h, alt: image.alt || ''};      // a picture taken out of a PDF by the build
   const ref = image && image.asset && image.asset._ref;
   if (!ref) return null;
   const [, id, dims, ext] = ref.split('-');
@@ -133,7 +134,7 @@ export function autoLook(p) {
     vars: `;--cd:${hsl(h, .28, .09)};--bw:${hsl(h, .55, .40)};--mt:${hsl(h, .14, .76)};--ln:${hsl(a, .85, .78)}38;--lit:${hsl(h, .62, .20)};--fl:${hsl(h, .62, .34)}`};
 }
 export function world(p) { const s = slugOf(p), w = WORLDS.find((x) => s.includes(x[0])); return w ? w.slice(1) : autoLook(p).base; }
-export const isChallenge = (p) => p?.section === 'challenge';   // set in Sanity: interview assignments, shown in their own part
+export const isChallenge = (p) => p?.section === 'challenge' || (p?.tagNames || []).some((t) => /design\s*challenge/i.test(t || ''));   // set in Sanity: interview assignments, shown in their own part
 // every project: the 3 on the iPad first (in iPad order), then the rest (newest first)
 export function allProjects(projects = [], home = {}) {
   const fids = (home.featured || []).map((r) => r._ref);
@@ -205,6 +206,19 @@ export function renderHome(doc, {home = {}, settings = {}, projects = [], site =
 
 // ---------- project page ----------
 // ---------- the project page fields (layout of the Sanity form) → what the page needs ----------
+// a PDF dropped into a Design Challenge: its pieces fill every part of the page that is still empty in Sanity (what is typed in Sanity always wins)
+const plainBlock = (t) => [{children: [{text: t}]}];
+export function fillFromPdf(p, d, base) {
+  const pic = (x, alt) => x && {asset: {_ref: 'pdf'}, local: base + x.file, full: x.full && base + x.full, w: x.w, h: x.h, alt}, has = (x) => x?.asset?._ref, name = p.heroHeading || p.showcaseTitle || d.title || 'Design Challenge', o = {...p, fromPdf: true, heroHeading: name, showcaseTitle: p.showcaseTitle || name};
+  if (!has(o.heroImage)) o.heroImage = pic(d.hero, `${name} by Suvit Dashora`); if (!has(o.storyImage)) o.storyImage = pic(d.story, `${name}, a closer look`); if (!has(o.showcaseImage)) o.showcaseImage = pic(d.thumb, `${name} by Suvit Dashora`);
+  if (!richToText(o.heroDescription) && d.lead) o.heroDescription = plainBlock(d.lead);
+  if (![1, 2, 3].some((n) => richToText(p[`card${n}Description`])) && d.cards.length) { [1, 2, 3].forEach((n) => { const c = d.cards[n - 1]; o[`card${n}Heading`] = c ? c.title : ''; o[`card${n}Description`] = c ? plainBlock(c.text) : null; }); if (!(p.moreCards || []).length) o.moreCards = d.cards.slice(3).map((c) => ({heading: c.title, description: plainBlock(c.text)})); }
+  if (![p.render1, p.render2, p.render3, ...(p.moreRenders || [])].some(has)) { const up = d.shots.filter((x) => x.w / x.h < 1.35), use = (up.length > 1 ? up : d.shots.length ? d.shots : d.slides).slice(0, 6); o.moreRenders = use.map((x, i) => pic(x, `${name}, picture ${i + 1}`)); if (/^Output The final render$/i.test(p.outputHeading || 'Output The final render')) o.outputHeading = 'Output The final design'; }
+  if (!(p.processImages || []).some((x) => has(x.image))) { o.processImages = d.slides.map((x, i) => ({image: pic(x, `${name}, slide ${i + 1}`)})); o.processHeading = 'Slides Page by page'; }
+  if (/^Story Behind the box$/i.test(p.storyHeading || 'Story Behind the box')) o.storyHeading = 'Story Behind the design';
+  if (d.color) { const c = {vibrant: {background: d.color}, lightVibrant: {background: d.color}}; if (!has(p.heroImage)) o.heroPalette = c; if (!p.palette) o.palette = c; }
+  return o;
+}
 const cap = (w) => (w ? w.charAt(0).toUpperCase() + w.slice(1) : w);
 export function splitHeading(text, {section = false} = {}) {          // first word = big grey word, the rest = white line
   const w = String(text || '').trim().split(/\s+/).filter(Boolean);
@@ -313,7 +327,6 @@ export function renderProject(doc, {project: p, home = {}, settings = {}, projec
   if (h.title) set(hs, words(h.title));
   { const a = h.bigWord || '', b = (h.title || '').trim(); const e = doc.querySelector('.ph-head'); if (e) { e.setAttribute('style', `--mn:${Math.max(3, a.length)};--mm:${Math.max(3, b.length)}`); if (/[gjpqy]/.test(a)) e.classList.add('desc'); } }   // phone title: both lines sized to fit
   doc.querySelector('.ph-head')?.setAttribute('aria-label', [h.bigWord, h.title].filter(Boolean).join(' '));
-  if (isChallenge(p)) { const e = doc.createElement('span'), hd = doc.querySelector('.ph-head'), n = p.challengeNote || 'Interview assignment'; e.className = 'ph-kick'; e.textContent = 'Design challenge · ' + n; hd.prepend(e); hd.setAttribute('aria-label', `${hd.getAttribute('aria-label')}, design challenge, ${n}`); }
   if (R.descHtml) set(doc.querySelector('.ph-desc'), R.descHtml);
   const hero = img(h.image, {w: 2000});
   if (hero) {
@@ -350,7 +363,7 @@ export function renderProject(doc, {project: p, home = {}, settings = {}, projec
     doc.querySelector('.pd-box').setAttribute('style', `--ar:${(st.w / st.h).toFixed(4)}`); }
   // process: sketches and real photos, each in its own shape. No pictures in Sanity = no section
   if (p.compareOld?.asset && p.compareNew?.asset) compareSection(doc, {old: img(p.compareOld, {w: 1200}), now: img(p.compareNew, {w: 1200}), heading: p.compareHeading, points: (p.betterPoints || []).map((x) => richToHtml(x.text)), last: p.betterLast ? richToHtml(p.betterLast) : ''});
-  processSection(doc, R.process.slice(0, 8).map((r) => { const t = img(r.image, {w: 1000}), b = img(r.image, {w: 2000}); return t && {...t, full: b.url, caption: r.caption}; }).filter(Boolean));
+  processSection(doc, R.process.slice(0, p.fromPdf ? 24 : 8).map((r) => { const t = img(r.image, {w: 1000}), b = img(r.image, {w: 2000}); return t && {...t, full: t.full || b.url, caption: r.caption}; }).filter(Boolean));
   head('#process .tx-head', R.processHead);
   // final renders: any number, each cropped to the card shape around its focus point
   const stack = doc.querySelector('.dk-stack');
@@ -380,7 +393,7 @@ export function renderProject(doc, {project: p, home = {}, settings = {}, projec
   const seo = p.seo || {};
   const title = seo.title || designName([h.bigWord, h.title].filter(Boolean).join(' ')) + ' — Suvit Dashora';
   const desc = seo.description || clip(R.descText, 155);
-  const share = img(seo.image, {w: 1200, h: 630}) || img(h.image, {w: 1200, h: 630, fit: 'fill'});
+  const share = img(seo.image, {w: 1200, h: 630}) || img(h.image, {w: 1200, h: 630, fit: 'fill'}); if (share && share.url[0] === '/') share.url = site + share.url;
   meta(doc, {title, description: desc, image: share && share.url + (share.url.includes('fit=fill') ? '&bg=000000' : ''), url: site && slugOf(p) ? `${site}/${slugOf(p)}/` : ''});
   if (site && slugOf(p)) workData(doc, {name: designName(full), description: desc, image: share && share.url, url: `/${slugOf(p)}/`, site, date: p._updatedAt});
   doc.querySelectorAll('.tx-head .tx-sub').forEach((e) => { if (e.previousSibling?.nodeType !== 3) e.before(' '); }); doc.querySelector('.ph-kick')?.after(' ');   // so the headings read as separate words

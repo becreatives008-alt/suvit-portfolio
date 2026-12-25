@@ -5,13 +5,13 @@ import sharp from 'sharp';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {protect} from './protect.mjs';
-import {img, renderHome, renderProject, renderCalm, renderAll, ALL_PATH, EXTRA, paths, hasPage, slugOf, PROJECT_ID, DATASET} from './render.mjs';
+import {img, fillFromPdf, isChallenge, renderHome, renderProject, renderCalm, renderAll, ALL_PATH, EXTRA, paths, hasPage, slugOf, PROJECT_ID, DATASET} from './render.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const OUT = path.join(ROOT, 'dist');
 // The public address: set SITE_URL in the host's build settings when the own domain is ready (no code change needed).
 const SITE = (process.env.SITE_URL || process.env.URL || 'https://suvit-portfolio.be-creatives008.workers.dev').replace(/\/$/, '');
-const QUERY = `{"home": *[_id == "homePage"][0], "settings": *[_id == "siteSettings"][0], "projects": *[_type == "project" && !(_id in path("drafts.**"))]{..., "palette": showcaseImage.asset->metadata.palette, "heroPalette": heroImage.asset->metadata.palette, "tagNames": tags[]->title}, "tags": *[_type == "tag" && !(_id in path("drafts.**"))] | order(_createdAt asc){_id, title}}`;
+const QUERY = `{"home": *[_id == "homePage"][0], "settings": *[_id == "siteSettings"][0], "projects": *[_type == "project" && !(_id in path("drafts.**"))]{..., "palette": showcaseImage.asset->metadata.palette, "heroPalette": heroImage.asset->metadata.palette, "pdfUrl": pdf.asset->url, "tagNames": tags[]->title}, "tags": *[_type == "tag" && !(_id in path("drafts.**"))] | order(_createdAt asc){_id, title}}`;
 
 async function fetchContent() {
   const url = `https://${PROJECT_ID}.api.sanity.io/v2024-01-01/data/query/${DATASET}?query=${encodeURIComponent(QUERY)}&perspective=published`;
@@ -40,6 +40,12 @@ catch (e) { console.warn('⚠ Using the saved copy:', e.message); data = JSON.pa
 
 await fs.rm(OUT, {recursive: true, force: true});
 await copyStatic(ROOT, OUT);
+// Design Challenges that come as a PDF: the PDF is read here and fills the page
+data.projects = (await Promise.all((data.projects || []).map(async (p) => {
+  if (!p.pdfUrl || !isChallenge(p)) return p;
+  try { const key = p._id.replace(/[^a-z0-9-]/gi, ''); const {readPdf} = await import('./pdf.mjs'); return fillFromPdf(p, await readPdf(p.pdfUrl, path.join(OUT, 'assets', 'pdf', key)), `/assets/pdf/${key}/`); }
+  catch (e) { console.warn('⚠ this PDF could not be turned into a page:', p.showcaseTitle || p._id, e.message); return hasPage(p) || p.showcaseImage?.asset ? p : null; }      // nothing to show yet: left out, so no empty tile appears
+}))).filter(Boolean);
 const ctx = {...data, site: SITE};
 const P = paths(data.settings || {});
 
@@ -50,7 +56,7 @@ const ready = (data.projects || []).filter((p) => hasPage(p) && slugOf(p));
 // story pictures often have a lot of empty space around the pack: find where the pack really is, so it can be shown large
 await Promise.all(ready.map(async (p) => {
   try {
-    const t = img(p.storyImage, {w: 600}); if (!t) return;
+    const t = img(p.storyImage, {w: 600}); if (!t || t.url[0] === '/') return;
     const {data, info} = await sharp(Buffer.from(await (await fetch(t.url.replace('auto=format', 'fm=png'))).arrayBuffer())).ensureAlpha().raw().toBuffer({resolveWithObject: true});
     let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
     for (let y = 0; y < info.height; y++) for (let x = 0; x < info.width; x++) if (data[(y * info.width + x) * 4 + 3] > 40) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
