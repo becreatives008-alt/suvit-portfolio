@@ -58,10 +58,23 @@ await Promise.all(ready.map(async (p) => {
     p.storyRect = [l, u, Math.min(t.w - l, Math.ceil((x1 - x0 + 5) * k)), Math.min(t.h - u, Math.ceil((y1 - y0 + 3) * k))];
   } catch (e) { console.warn('story picture not trimmed:', p.heroHeading, e.message); }
 }));
+// The opening animation has to read the pixels of the pack picture, and browsers only allow that for pictures that live on this site.
+// So each pack picture is copied here; the colours of the final renders (for the glow behind them) are worked out here too.
+const PACKS = path.join(OUT, 'assets', 'pack');
+await fs.mkdir(PACKS, {recursive: true});
+const grab = async (url) => { for (let i = 0; ; i++) { try { const r = await fetch(url, {signal: AbortSignal.timeout(30000)}); if (!r.ok) throw new Error('answered ' + r.status); return Buffer.from(await r.arrayBuffer()); } catch (e) { if (i > 1) throw e; } } };
+async function ownPictures(doc) {
+  const hero = doc.querySelector('.ph-box img'), src = hero && hero.getAttribute('src'), id = (/\/production\/([0-9a-f]{40})-/.exec(src || '') || [])[1];
+  if (id) try { await fs.writeFile(path.join(PACKS, id + '.webp'), await grab(src.replace('auto=format', 'fm=webp'))); hero.setAttribute('src', `/assets/pack/${id}.webp`); hero.removeAttribute('srcset'); }
+    catch (e) { console.warn('⚠ pack picture not copied, this page opens without its animation:', src, e.message); }
+  await Promise.all([...doc.querySelectorAll('.dk-c img')].map(async (el) => { const u = el.getAttribute('src') || ''; if (!u.startsWith('https://cdn.sanity.io/')) return;
+    try { const {channels} = await sharp(await grab(u.replace('auto=format', 'fm=jpg').replace(/w=\d+&h=\d+/, 'w=120&h=171'))).stats(); el.setAttribute('data-tint', channels.slice(0, 3).map((c) => Math.round(c.mean)).join(',')); } catch {} }));
+  return doc;
+}
 for (const p of ready) {
   const dir = path.join(OUT, slugOf(p));
   await fs.mkdir(dir, {recursive: true});
-  await fs.writeFile(path.join(dir, 'index.html'), html(renderProject(await page('templates/project.html'), {...ctx, project: p})));
+  await fs.writeFile(path.join(dir, 'index.html'), html(await ownPictures(renderProject(await page('templates/project.html'), {...ctx, project: p}))));
 }
 // Calm Within: made from the same template
 await fs.mkdir(path.join(OUT, 'calm-within'), {recursive: true});

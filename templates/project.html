@@ -1277,7 +1277,7 @@ function stack(){
 // final output: a deck of renders; every few seconds the front card drops away and the next one comes forward,
 // the glow behind takes the colour of the render in front
 const tiles = $$('.dk-c'), dk = $('.dk'), glow = $('.dk-glow'); let k = 0, dkOn = false, dkHold = false, dkT;
-const tint = img => { try { const c = document.createElement('canvas'); c.width = c.height = 8; const x = c.getContext('2d'); x.drawImage(img, 0, 0, 8, 8);
+const tint = img => { if (img.dataset.tint) return img.dataset.tint; try { const c = document.createElement('canvas'); c.width = c.height = 8; const x = c.getContext('2d'); x.drawImage(img, 0, 0, 8, 8);
   const d = x.getImageData(0, 0, 8, 8).data; let r = 0, g = 0, b = 0; for (let i = 0; i < d.length; i += 4){ r += d[i]; g += d[i+1]; b += d[i+2]; }
   const n = d.length / 4; return [r / n, g / n, b / n].map(v => Math.round(v)).join(','); } catch(e){ return '120,140,160'; } };
 const tints = tiles.map(() => '120,140,160');
@@ -1559,7 +1559,7 @@ const bg = t => { born = t; lw = innerWidth; size(.5); requestAnimationFrame(glo
 if (still){ tell(); size(.5); u('fl', 0); u('pk', 0); u('T', 0); const s = () => { u('gw', near()); draw(); }; s(); addEventListener('scroll', s, {passive:true}); addEventListener('resize', () => { size(.5); s(); }); return; }
 /* the reveal */
 size(Math.min(devicePixelRatio || 1, phone ? 2 : 1.25)); u('gw', 0); u('fl', 0); u('pk', 0); draw();
-const pic = new Image(); pic.crossOrigin = 'anonymous'; pic.src = img.currentSrc || img.src; const vd = document.createElement('video'); vd.muted = true; vd.playsInline = true; vd.setAttribute('playsinline', ''); vd.crossOrigin = 'anonymous'; vd.preload = 'auto'; if (key === 'tanishq' || pow) vd.src = key === 'spices' ? '/assets/reveal/powder.mp4' : key === 'cocoa' ? '/assets/reveal/chocolate.mp4' : '/assets/reveal/smoke.mp4';
+const pic = new Image(); pic.crossOrigin = 'anonymous'; pic.src = img.currentSrc || img.src; const vd = document.createElement('video'); vd.muted = true; vd.playsInline = true; vd.setAttribute('playsinline', ''); vd.crossOrigin = 'anonymous'; vd.preload = 'auto'; const film = key === 'tanishq' || pow ? key === 'spices' ? '/assets/reveal/powder.mp4' : key === 'cocoa' ? '/assets/reveal/chocolate.mp4' : '/assets/reveal/smoke.mp4' : '';
 const sp = new Image(); if (obj === 'makhana' || obj === 'petals') sp.src = obj === 'petals' ? '/assets/reveal/petals.webp' : '/assets/reveal/makhana.webp';
 const lim = (p, ms) => Promise.race([p.then(() => 1, () => 0), new Promise(r => setTimeout(r, ms, 0))]);
 EV.forEach(e => addEventListener(e, done, {passive:true}));
@@ -1600,7 +1600,9 @@ function sky(){ const x = layer(), bc = document.createElement('canvas'); bc.wid
     x.clearRect(0, 0, W, H); x.globalCompositeOperation = 'lighter'; for (const e of rain){ const t = s - e.t; if (t < 0 || t > e.l) continue; const o = Math.sin(t / e.l * 3.1416) * (.6 + .4 * Math.sin(s * 24 + e.s)) * out, X = (e.x + e.d * t + Math.sin(e.s + t * 2) * .006) * W, Y = (e.y + e.v * t) * H; if (o <= 0) continue; x.fillStyle = `rgba(255,${196 + 30 * Math.sin(e.s) | 0},110,${o})`; x.beginPath(); x.arc(X, Y, e.r, 0, 6.3); x.fill(); x.fillStyle = `rgba(255,140,40,${.17 * o})`; x.beginPath(); x.arc(X, Y, e.r * 4.5, 0, 6.3); x.fill(); } x.globalCompositeOperation = 'source-over';
     return [bc, lc]; }; }
 const mix3 = (a, k) => a.map(v => v + (255 - v) * k);
-Promise.all([lim(pic.decode(), 3500), obj === 'sky' || key === 'plain' ? 1 : obj ? lim(sp.decode(), 3000) : lim(new Promise((r, j) => { vd.oncanplaythrough = r; vd.onerror = j; vd.load(); }), 3000)]).then(([a, v]) => {
+Promise.all([lim(pic.decode(), 3500), obj === 'sky' || key === 'plain' ? 1 : obj ? lim(sp.decode(), 3000) : lim(new Promise((r, j) => { vd.oncanplaythrough = r; vd.onerror = j;
+  /* the whole film is fetched first and played from memory: iPhone and iPad refuse to stream it from hosts that can't send it in pieces */
+  fetch(film).then(q => q.ok ? q.blob() : Promise.reject()).then(b => { vd.src = URL.createObjectURL(b); vd.load(); }).catch(() => { vd.src = film; vd.load(); }); }), 4500)]).then(([a, v]) => {
   if (over || !a){ done(); return bg(performance.now()); }
   let good = false;
   try { // the picture is copied into a square of plain pixels first: some graphics chips cut or stretch odd-sized pictures when they are loaded directly
